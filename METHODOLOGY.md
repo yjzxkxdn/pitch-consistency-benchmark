@@ -47,9 +47,10 @@ pitch-benchmark v2.1.
 | Pairwise testing | single-step max-\|t\| studentized bootstrap, FWER α = 0.05 |
 | Trackers evaluated | AstraF0, Nebula (Rust AVX), FCPE (CUDA GPU), SwiftF0, Praat, RAPT, SWIPE, SHS (8) |
 
-The full machine-readable design is `data/design.json` and the source manifest
-`data/source_manifest.json`.  `environment.json` records library versions and
-SHA-256 hashes of the evaluated external weight/binary artefacts.
+The full machine-readable design is embedded under `design` in
+`data/source_manifest.json`, alongside the source manifest.  `environment.json`
+records library versions and SHA-256 hashes of the evaluated external
+weight/binary artefacts.
 
 ## 3. Source audio and splits
 
@@ -290,5 +291,4 @@ rate-shift probes do not gain weight when resampling makes audio longer.
    private baseline hashes are redistributed.
 6. Dataset audio and third-party models keep their own licenses; see
    `THIRD_PARTY.md`.  Dataset is research-only CC BY-NC-SA 4.0.
-
 

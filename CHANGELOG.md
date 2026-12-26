@@ -1,5 +1,36 @@
 # Changelog
 
+## [1.2.0] — 2026-12-27
+
+### Added
+- **RMVPE (CUDA GPU)** as the ninth evaluated tracker: the official
+  pitch-benchmark v2.1 E2E0 DeepU-Net + BiGRU architecture, verified official
+  `rmvpe.pt` checkpoint, original 10 ms model clock, 32.7–1200 Hz band mask,
+  local weighted-average cents decoder, alignment/chunking rules and default
+  aligned-periodicity threshold 0.425 (`>=`) are retained. Only the model and
+  mel front-end execution moves to CUDA float32.
+- Complete RMVPE results: 30 cells (clean control + 29 probes) × 251 clips,
+  zero clip errors; added to paired-bootstrap scoring, dominance tables,
+  report and figures.
+- `PCB_RMVPE_WEIGHTS` (or `third_party/rmvpe/rmvpe.pt`) locates the external
+  checkpoint; its SHA-256 is verified before loading. The 181,184,272-byte
+  checkpoint is not redistributed in the repository or release archive.
+
+### Fixed
+- Restored UTF-8 text and mathematical/typographic symbols in
+  `METHODOLOGY.md` (the v1.1.0 archive had been saved from a GBK/CP936
+  misdecode); repaired its Section 5 heading and escaped the pipes in the
+  pairwise-testing table row.
+- Removed accidentally duplicated README sentences/commands and the stale
+  run-log mention; regenerated from `pcb/readme.py`.
+- Corrected documentation references to the machine-readable design: it is
+  embedded under `design` in `data/source_manifest.json`, not a separate file.
+- Refreshed `SHA256SUMS.txt` and the release archive.
+
+### Unchanged
+- Protocol, source manifest digest, transformations, metrics, bootstrap seed
+  and the eight previously evaluated tracker result cells are unchanged.
+
 ## [1.1.0] — 2026-12-27
 
 ### Added
@@ -44,4 +75,3 @@
 ### Notes
 - PCB measures consistency, not accuracy; no pitch/voicing annotations are read.
 - Dataset audio is not redistributed.
-

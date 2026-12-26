@@ -1,4 +1,4 @@
-# Reproduce PCB v1.0 on Windows with the reference environment.
+# Reproduce PCB on Windows with the reference environment.
 param(
     [string]$Python = "python",
     [string]$Root = (Split-Path -Parent $PSScriptRoot)
@@ -24,6 +24,7 @@ if ($LASTEXITCODE -ne 0) { throw "manifest step failed" }
 # process footprint) and makes each cell resumable from disk.
 $plan = @(
     @{ Tracker = "fcpe";   Workers = 1 },   # CUDA GPU (FP32), one worker
+    @{ Tracker = "rmvpe";  Workers = 2 },   # CUDA GPU (FP32), official checkpoint
     @{ Tracker = "swift";  Workers = 2 },   # ONNX Runtime CPU, one ONNX thread
     @{ Tracker = "nebula"; Workers = 6 },
     @{ Tracker = "swipe";  Workers = 2 },

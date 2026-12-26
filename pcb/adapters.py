@@ -46,6 +46,13 @@ def nebula_dll_path() -> Path:
     return project_root() / "third_party" / "nebula-win-x64-avx" / "nebula.dll"
 
 
+def rmvpe_weights_path() -> Path:
+    env = os.environ.get("PCB_RMVPE_WEIGHTS")
+    if env:
+        return Path(env)
+    return project_root() / "third_party" / "rmvpe" / "rmvpe.pt"
+
+
 def _ensure_official_on_path() -> None:
     s = str(official_src())
     if s not in sys.path:
@@ -186,6 +193,125 @@ def torchfcpe_spawn(device: str):
     return spawn_bundled_infer_model(device=device)
 
 
+class RMVPEGPUTracker(BaseTracker):
+    """Official benchmark RMVPE extractor with its forward pass on CUDA.
+
+    Keeps the official pitch-benchmark v2.1 E2E0 architecture, state-dict
+    verification, 10 ms model clock, 32.7-1200 Hz band mask, local weighted
+    cents decoder, alignment/chunking rules and default aligned-periodicity
+    threshold 0.425 (>=).  The model and its mel front-end run in float32 on
+    CUDA; no threshold or decoding rule is changed.
+    """
+
+    name = "rmvpe"
+    _model = None
+    _device = None
+    _weights_sha256 = "6d62215f4306e3ca278246188607209f09af3dc77ed4232efdd069798c4ec193"
+
+    def _load(self):
+        if RMVPEGPUTracker._model is None:
+            import hashlib
+            import torch
+            if not torch.cuda.is_available():
+                raise RuntimeError("RMVPE GPU run requested but torch.cuda is unavailable")
+            path = rmvpe_weights_path()
+            if not path.is_file():
+                raise FileNotFoundError(
+                    f"RMVPE checkpoint not found: {path}; set PCB_RMVPE_WEIGHTS")
+            h = hashlib.sha256()
+            with path.open("rb") as f:
+                for block in iter(lambda: f.read(8 * 1024 * 1024), b""):
+                    h.update(block)
+            if h.hexdigest() != self._weights_sha256:
+                raise RuntimeError(f"RMVPE checkpoint digest mismatch: {h.hexdigest()}")
+            _ensure_official_on_path()
+            from algorithms.rmvpe import E2E0
+            device = torch.device(os.environ.get("PCB_RMVPE_DEVICE", "cuda"))
+            model = E2E0()
+            state = torch.load(str(path), map_location="cpu", weights_only=True)
+            missing, _unexpected = model.load_state_dict(state, strict=False)
+            if missing:
+                raise RuntimeError(
+                    f"RMVPE checkpoint does not fit E2E0: {len(missing)} missing parameters")
+            model = model.eval().to(device)
+            RMVPEGPUTracker._model = model
+            RMVPEGPUTracker._device = device
+        return RMVPEGPUTracker._model
+
+    def _raw(self, audio: np.ndarray, sr: int):
+        """RMVPE raw path: 16 kHz mel -> GPU E2E0 -> official cents decode."""
+        import torch
+        from algorithms.base import resample_audio, salience_band_mask
+        from algorithms.rmvpe import (
+            CENTS_MAPPING, MODEL_HOP_LENGTH, MODEL_SAMPLE_RATE, frame_times,
+            to_local_average_cents,
+        )
+        audio16 = resample_audio(np.asarray(audio, dtype=np.float32), int(sr), MODEL_SAMPLE_RATE)
+        xt = torch.from_numpy(np.ascontiguousarray(audio16, dtype=np.float32)).to(self._device)
+        with torch.inference_mode():
+            salience = self._model(xt).squeeze(0).detach().cpu().numpy()
+        salience = np.where(salience_band_mask(CENTS_MAPPING, config.FMIN, config.FMAX),
+                            salience, 0.0)
+        cents = to_local_average_cents(salience)
+        f0 = np.where(cents != 0, 10.0 * 2.0 ** (cents / 1200.0), 0.0)
+        periodicity = np.max(salience, axis=1)
+        times = frame_times(len(f0), MODEL_HOP_LENGTH, MODEL_SAMPLE_RATE)
+        return times, f0, periodicity
+
+    def extract(self, audio: np.ndarray, sr: int = config.SR) -> PitchTrack:
+        import torch
+        _ensure_official_on_path()
+        from resampling import resample_to_grid
+        self._load()
+        sr = int(sr)
+        x = np.ascontiguousarray(audio, dtype=np.float32)
+        if x.ndim != 1 or x.size == 0:
+            raise ValueError("RMVPE expects non-empty mono audio")
+        if not np.isfinite(x).all() or np.any(np.abs(x) > 1.0):
+            raise ValueError("RMVPE audio must be finite and normalised to [-1, 1]")
+        # Same 20 s windows / 1 s context overlap as the official ContinuousPitchAlgorithm.
+        chunk = max(config.HOP, int(20.0 * sr) // config.HOP * config.HOP)
+        overlap = max(config.HOP, int(1.0 * sr) // config.HOP * config.HOP)
+        n = len(x)
+        if n <= chunk:
+            times, pitch, periodicity = self._raw(x, sr)
+        else:
+            all_t, all_p, all_q = [], [], []
+            start = 0
+            while start < n:
+                end = min(start + chunk, n)
+                cs = max(0, start - overlap)
+                ce = min(n, end + overlap)
+                t, p, q = self._raw(x[cs:ce], sr)
+                t = np.asarray(t, dtype=float) + cs / float(sr)
+                ts = t * sr
+                lo = start - 0.5
+                hi = np.inf if end >= n else end - 0.5
+                keep = (ts >= lo) & (ts < hi)
+                all_t.append(t[keep]); all_p.append(np.asarray(p)[keep]); all_q.append(np.asarray(q)[keep])
+                start = end
+            times = np.concatenate(all_t)
+            pitch = np.concatenate(all_p)
+            periodicity = np.concatenate(all_q)
+        # Official PitchAlgorithm._sanity_check, then ContinuousPitchAlgorithm alignment.
+        pitch = np.asarray(pitch, dtype=np.float64).copy()
+        periodicity = np.asarray(periodicity, dtype=np.float64).copy()
+        unusable = ~(np.isfinite(pitch) & np.isfinite(periodicity))
+        pitch[unusable] = 0.0
+        periodicity[unusable] = 0.0
+        voiced_native = (periodicity > 0) & (pitch > 0)
+        pitch[~voiced_native] = 0.0
+        periodicity[~voiced_native] = 0.0
+        pitch[voiced_native] = np.clip(pitch[voiced_native], config.FMIN, config.FMAX)
+        periodicity = np.clip(periodicity, 0.0, 1.0)
+        n_out = n // config.HOP
+        target = np.arange(n_out, dtype=np.float64) * config.GRID_S
+        ap, ac = resample_to_grid(pitch, periodicity, times, target, voicing_kind="linear")
+        # RMVPE official default threshold = 0.425, applied as confidence >= threshold.
+        voiced = (ac >= 0.425) & (ap > 0)
+        return _canonical_clip(ap, voiced)
+
+
 
 class NebulaTracker(BaseTracker):
     name = "nebula"
@@ -288,6 +414,11 @@ TRACKER_METADATA: dict[str, TrackerMeta] = {
         "torchfcpe 0.0.4 bundled fcpe_c_v001.pt",
         "official pitch-benchmark v2.1 FCPE adapter: local_argmax decoder, band mask 32.7-1200 Hz, default aligned-confidence threshold 0.50; CUDA float32 forward pass and mel frontend on GPU; linear confidence alignment",
         "torchfcpe.spawn_bundled_infer_model on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126)"),
+    "rmvpe": TrackerMeta(
+        "rmvpe", "RMVPE (CUDA GPU)", "neural",
+        "lj1995 RMVPE rmvpe.pt (SHA-256 6d62215f...c4ec193)",
+        "official pitch-benchmark v2.1 RMVPE adapter: E2E0 DeepU-Net+BiGRU, 10 ms native frames, band mask 32.7-1200 Hz, local weighted-average cents decoder, official default aligned-periodicity threshold 0.425 (>=), linear alignment; CUDA float32 forward pass and mel frontend on GPU",
+        "algorithms.rmvpe.E2E0 loaded from the official checkpoint on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126)"),
     "swift": TrackerMeta(
         "swift", "SwiftF0", "lightweight neural",
         "swift-f0 0.3.0 (ONNX Runtime 1.32.0)",
@@ -326,6 +457,7 @@ EVALUATED_TRACKERS: tuple[str, ...] = tuple(k for k, v in TRACKER_METADATA.items
 
 _CUSTOM: dict[str, Callable[[], BaseTracker]] = {
     "astra": AstraTracker, "nebula": NebulaTracker, "fcpe": FCPEGPUTracker,
+    "rmvpe": RMVPEGPUTracker,
 }
 
 

@@ -1,14 +1,14 @@
 """Frozen benchmark design constants (PCB v1.0.0).
 
-Everything that can influence a score is listed here and is serialised into
-``data/design.json`` by the manifest builder, so a result can be tied to an
-exact protocol.
+Everything that can influence a score is listed here and is embedded as the
+``design`` block of ``data/source_manifest.json`` by the manifest builder, so
+a result can be tied to an exact protocol.
 """
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 # ---------------------------------------------------------------------------
 # Audio / scoring grid

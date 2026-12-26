@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce PCB v1.0 on a POSIX machine with the same third-party trackers.
+# Reproduce PCB on a POSIX machine with the same third-party trackers.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PY="${PYTHON:-python}"
@@ -17,6 +17,7 @@ run_one() {
     > "results/run_${tracker}_reproduce.log" 2>&1
 }
 run_one fcpe 1      # CUDA GPU (FP32), one worker
+run_one rmvpe 2     # CUDA GPU (FP32), official RMVPE checkpoint
 run_one swift 2     # ONNX Runtime CPU, one ONNX thread
 run_one nebula 6
 run_one swipe 2

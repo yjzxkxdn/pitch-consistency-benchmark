@@ -139,7 +139,8 @@ def render_readme(summary: dict) -> str:
     A("python -m pip install -e '.[classical]'")
     A("```")
     A("")
-    A("AstraF0 and the externally supplied Nebula Rust AVX DLL are external artefacts (hashes in `environment.json`). FCPE runs the official adapter's bundled `torchfcpe` model on CUDA GPU in float32; SwiftF0 runs the package's ONNX model on CPU with one thread. "
+    A("AstraF0, the externally supplied Nebula Rust AVX DLL and the official RMVPE checkpoint are external artefacts (hashes in `environment.json`). FCPE runs the official adapter's bundled `torchfcpe` model on CUDA GPU in float32; SwiftF0 runs the package's ONNX model on CPU with one thread. RMVPE runs the official pitch-benchmark v2.1 E2E0 architecture and decoding rules on CUDA GPU in float32 with the separately downloaded, SHA-256-verified checkpoint; no weights are redistributed. "
+      "Place the RMVPE checkpoint at `third_party/rmvpe/rmvpe.pt` or set `PCB_RMVPE_WEIGHTS` to its path. "
       "Set `PCB_ASTRA_SRC`, `PCB_NEBULA_DLL`, `PCB_PITCH_BENCHMARK_SRC` and `PCB_DATASET` if paths differ from the "
       "local defaults. Get the original audio from Hugging Face `lars1234/pitch-benchmark` (`eval.tar`, research-only).")
     A("")
@@ -151,6 +152,7 @@ def render_readme(summary: dict) -> str:
     A("# run trackers in isolated pools (cached baselines/cells are skipped)")
     A("python -m pcb run --trackers fcpe --workers 1      # CUDA GPU (FP32)")
     A("python -m pcb run --trackers swift --workers 2     # ONNX Runtime CPU")
+    A("python -m pcb run --trackers rmvpe --workers 2    # CUDA GPU (FP32), official RMVPE checkpoint")
     A("python -m pcb run --trackers nebula --workers 6")
     A("python -m pcb run --trackers swipe --workers 2")
     A("python -m pcb run --trackers astra --workers 3")
@@ -170,7 +172,7 @@ def render_readme(summary: dict) -> str:
     A("")
     A("```")
     A("pcb/                  reference implementation (config, manifest, transforms, adapters, metrics, runner, scoring, report)")
-    A("data/                 source_manifest.json (251 clip hashes), design.json (frozen protocol)")
+    A("data/                 source_manifest.json (251 clip hashes; embedded frozen protocol design)")
     A("results/              cells/<tracker>/<condition>.json, baselines/*.npz, summary.json, tables/*.csv")
     A("reports/              REPORT.md, report.html, figures/*.png|svg")
     A("tests/                23 automated tests")
@@ -193,7 +195,7 @@ def render_readme(summary: dict) -> str:
     A("## Citation and license")
     A("")
     A("PCB code: MIT (`LICENSE`). The source audio retains CC BY-NC-SA 4.0 (research-only) and is not redistributed. "
-      "AstraF0, Nebula, Praat/Parselmouth, WORLD/pyworld, SPro/PySPTK, librosa and official wrappers retain their own "
+      "AstraF0, Nebula, RMVPE, Praat/Parselmouth, WORLD/pyworld, SPro/PySPTK, librosa and official wrappers retain their own "
       "licenses; see `THIRD_PARTY.md`. If you use the benchmark, cite pitch-benchmark v2.1 and the evaluated trackers; "
       "metadata is in `CITATION.cff`. To propose a new tracker, implement the adapter interface and submit a results "
       "cell set with a fixed default operating point; do not tune on the probe grid.")
@@ -222,4 +224,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

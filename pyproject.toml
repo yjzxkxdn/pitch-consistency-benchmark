@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pitch-consistency-benchmark"
-version = "1.1.0"
+version = "1.2.0"
 description = "Annotation-free equivariance and interference-stability benchmark for monophonic F0 trackers."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -33,4 +33,3 @@ packages = ["pcb"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
-

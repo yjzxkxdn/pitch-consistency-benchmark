@@ -1,6 +1,6 @@
 {
   "schema": "pcb-source-manifest-v1",
-  "benchmark_version": "1.1.0",
+  "benchmark_version": "1.2.0",
   "source": {
     "name": "lars76/pitch-benchmark v2.1 eval, clean test split",
     "snapshot_commit": "9d6bab2",
@@ -2829,7 +2829,7 @@
   ],
   "design": {
     "name": "Pitch Consistency Benchmark",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "sr": 16000,
     "hop": 256,
     "grid_s": 0.016,

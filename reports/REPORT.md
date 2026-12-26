@@ -1,25 +1,26 @@
-# Pitch Consistency Benchmark — Report (v1.1.0)
+# Pitch Consistency Benchmark — Report (v1.2.0)
 
-*Generated 2026-12-26 17:09 UTC from the frozen result cells in `results/`.*
+*Generated 2026-12-26 17:49 UTC from the frozen result cells in `results/`.*
 
 > **What this benchmark measures.** PCB measures **consistency / equivariance**, not pitch accuracy. It asks whether a tracker's own clean output is transported according to known physical laws when the audio is directly resampled or reversed, and whether that output stays stable when noise, competing speech or instrumental music is added. No reference pitch labels are used for scoring. The benchmark reuses only the official clean test audio of lars76/pitch-benchmark v2.1. An extractor that is stably wrong (for example, all-unvoiced or constant) can look consistent; clean voiced coverage is reported separately and degenerate no-output trackers are flagged, but PCB is a complement to, not a replacement for, an annotated accuracy benchmark.
 
 ## Abstract
 
-We introduce an annotation-free **metamorphic consistency benchmark** built on the 251 clean test clips (10 corpora, 27.3 min, 16 kHz mono) of pitch-benchmark v2.1. Direct band-limited resampling (six symmetric playback-rate shifts) and time reversal probe mathematical equivariance of a tracker's own F0 trajectory; additive white/pink noise, competing speech and instrumental accompaniment at five target-to-background ratios probe stability under interference. Eight publicly available trackers covering neural, probabilistic and classical signal-processing families are evaluated at fixed provider/default operating points. The co-headline **PCB Score** is the balanced mean of the Geometric Equivariance Index (GEI) and the Interference Stability Index (ISI), with paired clip-cluster bootstrap 95% confidence intervals (20,000 replicates) and multiple-comparison-adjusted pairwise dominance.
+We introduce an annotation-free **metamorphic consistency benchmark** built on the 251 clean test clips (10 corpora, 27.3 min, 16 kHz mono) of pitch-benchmark v2.1. Direct band-limited resampling (six symmetric playback-rate shifts) and time reversal probe mathematical equivariance of a tracker's own F0 trajectory; additive white/pink noise, competing speech and instrumental accompaniment at five target-to-background ratios probe stability under interference. Nine publicly available trackers covering neural, probabilistic and classical signal-processing families are evaluated at fixed provider/default operating points. The co-headline **PCB Score** is the balanced mean of the Geometric Equivariance Index (GEI) and the Interference Stability Index (ISI), with paired clip-cluster bootstrap 95% confidence intervals (20,000 replicates) and multiple-comparison-adjusted pairwise dominance.
 
 ## Results at a glance
 
 | # | Tracker | PCB Score [95% CI] | GEI [95% CI] | ISI [95% CI] | Rate avg | Reversal | Noise avg | Speech | Music | Clean voiced coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | AstraF0 | 91.93 [91.53, 92.28] | 96.50 [96.06, 96.86] | 87.36 [86.78, 87.94] | 97.7 | 94.7 | 95.1 | 73.6 | 85.6 | 60.7 |
-| 2 | SwiftF0 | 89.71 [89.25, 90.14] | 97.09 [96.79, 97.33] | 82.34 [81.57, 83.07] | 96.9 | 99.1 | 92.2 | 84.3 | 60.7 | 57.6 |
-| 3 | FCPE (CUDA GPU) | 87.56 [86.76, 88.21] | 96.02 [95.53, 96.43] | 79.10 [77.87, 80.11] | 96.4 | 96.3 | 88.9 | 74.4 | 64.3 | 56.3 |
-| 4 | Nebula (Rust AVX) | 80.54 [79.58, 81.52] | 93.98 [93.04, 94.84] | 67.11 [65.88, 68.39] | 93.6 | 97.4 | 70.3 | 68.5 | 59.3 | 64.7 |
-| 5 | Praat | 78.83 [78.29, 79.22] | 96.35 [96.02, 96.60] | 61.31 [60.44, 61.98] | 96.0 | 99.1 | 61.6 | 70.3 | 51.8 | 59.3 |
-| 6 | SHS | 77.62 [76.68, 78.33] | 90.49 [89.51, 91.25] | 64.75 [63.70, 65.60] | 90.0 | 97.7 | 62.2 | 73.7 | 61.0 | 63.0 |
-| 7 | RAPT | 74.14 [73.37, 74.80] | 89.02 [88.10, 89.79] | 59.27 [58.38, 60.06] | 89.3 | 89.4 | 57.3 | 69.8 | 52.6 | 59.0 |
-| 8 | SWIPE | 70.85 [69.89, 71.72] | 85.02 [84.00, 85.95] | 56.68 [55.54, 57.68] | 84.9 | 90.1 | 50.6 | 66.7 | 58.9 | 64.8 |
+| 2 | RMVPE (CUDA GPU) | 90.46 [89.91, 90.94] | 95.88 [95.43, 96.25] | 85.05 [84.28, 85.75] | 96.5 | 95.2 | 92.8 | 73.2 | 81.4 | 56.9 |
+| 3 | SwiftF0 | 89.71 [89.25, 90.14] | 97.09 [96.79, 97.33] | 82.34 [81.57, 83.07] | 96.9 | 99.1 | 92.2 | 84.3 | 60.7 | 57.6 |
+| 4 | FCPE (CUDA GPU) | 87.56 [86.76, 88.21] | 96.02 [95.53, 96.43] | 79.10 [77.87, 80.11] | 96.4 | 96.3 | 88.9 | 74.4 | 64.3 | 56.3 |
+| 5 | Nebula (Rust AVX) | 80.54 [79.58, 81.52] | 93.98 [93.04, 94.84] | 67.11 [65.88, 68.39] | 93.6 | 97.4 | 70.3 | 68.5 | 59.3 | 64.7 |
+| 6 | Praat | 78.83 [78.29, 79.22] | 96.35 [96.02, 96.60] | 61.31 [60.44, 61.98] | 96.0 | 99.1 | 61.6 | 70.3 | 51.8 | 59.3 |
+| 7 | SHS | 77.62 [76.68, 78.33] | 90.49 [89.51, 91.25] | 64.75 [63.70, 65.60] | 90.0 | 97.7 | 62.2 | 73.7 | 61.0 | 63.0 |
+| 8 | RAPT | 74.14 [73.37, 74.80] | 89.02 [88.10, 89.79] | 59.27 [58.38, 60.06] | 89.3 | 89.4 | 57.3 | 69.8 | 52.6 | 59.0 |
+| 9 | SWIPE | 70.85 [69.89, 71.72] | 85.02 [84.00, 85.95] | 56.68 [55.54, 57.68] | 84.9 | 90.1 | 50.6 | 66.7 | 58.9 | 64.8 |
 
 All scores are percentages (higher is better). **PCB = 0.5·GEI + 0.5·ISI**; GEI averages the nine geometric probes (six rate shifts, reversal, two reversal×rate probes); ISI averages the 20 interference cells (4 interference types × 5 TBR levels). Rate/reversal/noise/speech/music columns are arithmetic means of their respective E2E@50 condition rates. CI: 95% percentile interval from paired clip-cluster bootstrap. **Clean voiced coverage** is the percentage of valid clean frames on which a tracker emits voiced pitch; it is an activity diagnostic, not an accuracy measure, and is not part of the score.
 
@@ -35,35 +36,43 @@ All scores are percentages (higher is better). **PCB = 0.5·GEI + 0.5·ISI**; GE
 
 ## Key observations
 
-- **Headline.** AstraF0 (91.93) > SwiftF0 (89.71) > FCPE (CUDA GPU) (87.56) > Nebula (Rust AVX) (80.54) > Praat (78.83) > SHS (77.62) > RAPT (74.14) > SWIPE (70.85) on the balanced PCB Score. The spread from best to worst is 21.1 percentage points.
-  - AstraF0 vs SwiftF0: Δ = +2.21 pp; simultaneous interval [+1.63, +2.80] pp; **AstraF0 beats SwiftF0**.
-  - AstraF0 vs FCPE (CUDA GPU): Δ = +4.36 pp; simultaneous interval [+3.38, +5.35] pp; **AstraF0 beats FCPE (CUDA GPU)**.
-  - AstraF0 vs Nebula (Rust AVX): Δ = +11.38 pp; simultaneous interval [+10.03, +12.73] pp; **AstraF0 beats Nebula (Rust AVX)**.
-  - AstraF0 vs Praat: Δ = +13.10 pp; simultaneous interval [+12.42, +13.77] pp; **AstraF0 beats Praat**.
-  - AstraF0 vs SHS: Δ = +14.31 pp; simultaneous interval [+13.16, +15.45] pp; **AstraF0 beats SHS**.
-  - AstraF0 vs RAPT: Δ = +17.78 pp; simultaneous interval [+16.86, +18.71] pp; **AstraF0 beats RAPT**.
-  - AstraF0 vs SWIPE: Δ = +21.08 pp; simultaneous interval [+19.78, +22.38] pp; **AstraF0 beats SWIPE**.
-  - SwiftF0 vs FCPE (CUDA GPU): Δ = +2.15 pp; simultaneous interval [+1.29, +3.01] pp; **SwiftF0 beats FCPE (CUDA GPU)**.
-  - SwiftF0 vs Nebula (Rust AVX): Δ = +9.17 pp; simultaneous interval [+7.66, +10.68] pp; **SwiftF0 beats Nebula (Rust AVX)**.
-  - SwiftF0 vs Praat: Δ = +10.88 pp; simultaneous interval [+10.12, +11.65] pp; **SwiftF0 beats Praat**.
-  - SwiftF0 vs SHS: Δ = +12.09 pp; simultaneous interval [+10.90, +13.28] pp; **SwiftF0 beats SHS**.
-  - SwiftF0 vs RAPT: Δ = +15.57 pp; simultaneous interval [+14.55, +16.59] pp; **SwiftF0 beats RAPT**.
-  - SwiftF0 vs SWIPE: Δ = +18.86 pp; simultaneous interval [+17.53, +20.20] pp; **SwiftF0 beats SWIPE**.
-  - FCPE (CUDA GPU) vs Nebula (Rust AVX): Δ = +7.02 pp; simultaneous interval [+5.30, +8.73] pp; **FCPE (CUDA GPU) beats Nebula (Rust AVX)**.
-  - FCPE (CUDA GPU) vs Praat: Δ = +8.73 pp; simultaneous interval [+7.66, +9.80] pp; **FCPE (CUDA GPU) beats Praat**.
-  - FCPE (CUDA GPU) vs SHS: Δ = +9.94 pp; simultaneous interval [+8.49, +11.39] pp; **FCPE (CUDA GPU) beats SHS**.
-  - FCPE (CUDA GPU) vs RAPT: Δ = +13.42 pp; simultaneous interval [+12.32, +14.51] pp; **FCPE (CUDA GPU) beats RAPT**.
-  - FCPE (CUDA GPU) vs SWIPE: Δ = +16.71 pp; simultaneous interval [+15.29, +18.13] pp; **FCPE (CUDA GPU) beats SWIPE**.
-  - Nebula (Rust AVX) vs Praat: Δ = +1.71 pp; simultaneous interval [+0.28, +3.15] pp; **Nebula (Rust AVX) beats Praat**.
-  - Nebula (Rust AVX) vs SHS: Δ = +2.92 pp; simultaneous interval [+1.36, +4.48] pp; **Nebula (Rust AVX) beats SHS**.
-  - Nebula (Rust AVX) vs RAPT: Δ = +6.40 pp; simultaneous interval [+4.91, +7.89] pp; **Nebula (Rust AVX) beats RAPT**.
-  - Nebula (Rust AVX) vs SWIPE: Δ = +9.69 pp; simultaneous interval [+8.11, +11.28] pp; **Nebula (Rust AVX) beats SWIPE**.
-  - Praat vs SHS: Δ = +1.21 pp; simultaneous interval [+0.19, +2.23] pp; **Praat beats SHS**.
-  - Praat vs RAPT: Δ = +4.69 pp; simultaneous interval [+3.84, +5.53] pp; **Praat beats RAPT**.
-  - Praat vs SWIPE: Δ = +7.98 pp; simultaneous interval [+6.70, +9.26] pp; **Praat beats SWIPE**.
-  - SHS vs RAPT: Δ = +3.48 pp; simultaneous interval [+2.21, +4.75] pp; **SHS beats RAPT**.
-  - SHS vs SWIPE: Δ = +6.77 pp; simultaneous interval [+5.46, +8.09] pp; **SHS beats SWIPE**.
-  - RAPT vs SWIPE: Δ = +3.29 pp; simultaneous interval [+1.99, +4.60] pp; **RAPT beats SWIPE**.
+- **Headline.** AstraF0 (91.93) > RMVPE (CUDA GPU) (90.46) > SwiftF0 (89.71) > FCPE (CUDA GPU) (87.56) > Nebula (Rust AVX) (80.54) > Praat (78.83) > SHS (77.62) > RAPT (74.14) > SWIPE (70.85) on the balanced PCB Score. The spread from best to worst is 21.1 percentage points.
+  - AstraF0 vs RMVPE (CUDA GPU): Δ = +1.46 pp; simultaneous interval [+0.94, +1.99] pp; **AstraF0 beats RMVPE (CUDA GPU)**.
+  - AstraF0 vs SwiftF0: Δ = +2.21 pp; simultaneous interval [+1.61, +2.81] pp; **AstraF0 beats SwiftF0**.
+  - AstraF0 vs FCPE (CUDA GPU): Δ = +4.36 pp; simultaneous interval [+3.35, +5.37] pp; **AstraF0 beats FCPE (CUDA GPU)**.
+  - AstraF0 vs Nebula (Rust AVX): Δ = +11.38 pp; simultaneous interval [+10.00, +12.76] pp; **AstraF0 beats Nebula (Rust AVX)**.
+  - AstraF0 vs Praat: Δ = +13.10 pp; simultaneous interval [+12.41, +13.79] pp; **AstraF0 beats Praat**.
+  - AstraF0 vs SHS: Δ = +14.31 pp; simultaneous interval [+13.14, +15.47] pp; **AstraF0 beats SHS**.
+  - AstraF0 vs RAPT: Δ = +17.78 pp; simultaneous interval [+16.84, +18.72] pp; **AstraF0 beats RAPT**.
+  - AstraF0 vs SWIPE: Δ = +21.08 pp; simultaneous interval [+19.75, +22.40] pp; **AstraF0 beats SWIPE**.
+  - RMVPE (CUDA GPU) vs SwiftF0: Δ = +0.75 pp; simultaneous interval [+0.02, +1.49] pp; **RMVPE (CUDA GPU) beats SwiftF0**.
+  - RMVPE (CUDA GPU) vs FCPE (CUDA GPU): Δ = +2.90 pp; simultaneous interval [+1.94, +3.86] pp; **RMVPE (CUDA GPU) beats FCPE (CUDA GPU)**.
+  - RMVPE (CUDA GPU) vs Nebula (Rust AVX): Δ = +9.92 pp; simultaneous interval [+8.51, +11.33] pp; **RMVPE (CUDA GPU) beats Nebula (Rust AVX)**.
+  - RMVPE (CUDA GPU) vs Praat: Δ = +11.64 pp; simultaneous interval [+10.81, +12.46] pp; **RMVPE (CUDA GPU) beats Praat**.
+  - RMVPE (CUDA GPU) vs SHS: Δ = +12.84 pp; simultaneous interval [+11.57, +14.12] pp; **RMVPE (CUDA GPU) beats SHS**.
+  - RMVPE (CUDA GPU) vs RAPT: Δ = +16.32 pp; simultaneous interval [+15.37, +17.27] pp; **RMVPE (CUDA GPU) beats RAPT**.
+  - RMVPE (CUDA GPU) vs SWIPE: Δ = +19.62 pp; simultaneous interval [+18.29, +20.94] pp; **RMVPE (CUDA GPU) beats SWIPE**.
+  - SwiftF0 vs FCPE (CUDA GPU): Δ = +2.15 pp; simultaneous interval [+1.27, +3.03] pp; **SwiftF0 beats FCPE (CUDA GPU)**.
+  - SwiftF0 vs Nebula (Rust AVX): Δ = +9.17 pp; simultaneous interval [+7.63, +10.71] pp; **SwiftF0 beats Nebula (Rust AVX)**.
+  - SwiftF0 vs Praat: Δ = +10.88 pp; simultaneous interval [+10.10, +11.67] pp; **SwiftF0 beats Praat**.
+  - SwiftF0 vs SHS: Δ = +12.09 pp; simultaneous interval [+10.88, +13.31] pp; **SwiftF0 beats SHS**.
+  - SwiftF0 vs RAPT: Δ = +15.57 pp; simultaneous interval [+14.53, +16.61] pp; **SwiftF0 beats RAPT**.
+  - SwiftF0 vs SWIPE: Δ = +18.86 pp; simultaneous interval [+17.50, +20.22] pp; **SwiftF0 beats SWIPE**.
+  - FCPE (CUDA GPU) vs Nebula (Rust AVX): Δ = +7.02 pp; simultaneous interval [+5.27, +8.77] pp; **FCPE (CUDA GPU) beats Nebula (Rust AVX)**.
+  - FCPE (CUDA GPU) vs Praat: Δ = +8.73 pp; simultaneous interval [+7.64, +9.83] pp; **FCPE (CUDA GPU) beats Praat**.
+  - FCPE (CUDA GPU) vs SHS: Δ = +9.94 pp; simultaneous interval [+8.46, +11.42] pp; **FCPE (CUDA GPU) beats SHS**.
+  - FCPE (CUDA GPU) vs RAPT: Δ = +13.42 pp; simultaneous interval [+12.30, +14.54] pp; **FCPE (CUDA GPU) beats RAPT**.
+  - FCPE (CUDA GPU) vs SWIPE: Δ = +16.71 pp; simultaneous interval [+15.26, +18.16] pp; **FCPE (CUDA GPU) beats SWIPE**.
+  - Nebula (Rust AVX) vs Praat: Δ = +1.71 pp; simultaneous interval [+0.25, +3.18] pp; **Nebula (Rust AVX) beats Praat**.
+  - Nebula (Rust AVX) vs SHS: Δ = +2.92 pp; simultaneous interval [+1.33, +4.51] pp; **Nebula (Rust AVX) beats SHS**.
+  - Nebula (Rust AVX) vs RAPT: Δ = +6.40 pp; simultaneous interval [+4.88, +7.92] pp; **Nebula (Rust AVX) beats RAPT**.
+  - Nebula (Rust AVX) vs SWIPE: Δ = +9.69 pp; simultaneous interval [+8.08, +11.31] pp; **Nebula (Rust AVX) beats SWIPE**.
+  - Praat vs SHS: Δ = +1.21 pp; simultaneous interval [+0.17, +2.25] pp; **Praat beats SHS**.
+  - Praat vs RAPT: Δ = +4.69 pp; simultaneous interval [+3.83, +5.55] pp; **Praat beats RAPT**.
+  - Praat vs SWIPE: Δ = +7.98 pp; simultaneous interval [+6.67, +9.29] pp; **Praat beats SWIPE**.
+  - SHS vs RAPT: Δ = +3.48 pp; simultaneous interval [+2.18, +4.78] pp; **SHS beats RAPT**.
+  - SHS vs SWIPE: Δ = +6.77 pp; simultaneous interval [+5.43, +8.12] pp; **SHS beats SWIPE**.
+  - RAPT vs SWIPE: Δ = +3.29 pp; simultaneous interval [+1.96, +4.63] pp; **RAPT beats SWIPE**.
 - **Geometric equivariance**: best SwiftF0 (97.1% E2E@50); lowest SWIPE (85.0%).
 - **Time reversal**: best SwiftF0 (99.1% E2E@50); lowest RAPT (89.4%).
 - **Noise stability**: best AstraF0 (95.1% E2E@50); lowest SWIPE (50.6%).
@@ -74,6 +83,7 @@ All scores are percentages (higher is better). **PCB = 0.5·GEI + 0.5·ISI**; GE
 ### What the curves show
 
 - **AstraF0**: rate-shift E2E@50 ranges 97.1–97.8% (all six shifts); reversal 94.7%; noise avg 95.1%, speech 73.6%, music 85.6%. Clean voiced coverage 60.7%.
+- **RMVPE (CUDA GPU)**: rate-shift E2E@50 ranges 95.5–97.0% (all six shifts); reversal 95.2%; noise avg 92.8%, speech 73.2%, music 81.4%. Clean voiced coverage 56.9%.
 - **SwiftF0**: rate-shift E2E@50 ranges 96.3–97.2% (all six shifts); reversal 99.1%; noise avg 92.2%, speech 84.3%, music 60.7%. Clean voiced coverage 57.6%.
 - **FCPE (CUDA GPU)**: rate-shift E2E@50 ranges 95.8–96.8% (all six shifts); reversal 96.3%; noise avg 88.9%, speech 74.4%, music 64.3%. Clean voiced coverage 56.3%.
 - **Nebula (Rust AVX)**: rate-shift E2E@50 ranges 92.1–94.5% (all six shifts); reversal 97.4%; noise avg 70.3%, speech 68.5%, music 59.3%. Clean voiced coverage 64.7%.
@@ -82,7 +92,7 @@ All scores are percentages (higher is better). **PCB = 0.5·GEI + 0.5·ISI**; GE
 - **RAPT**: rate-shift E2E@50 ranges 87.3–90.2% (all six shifts); reversal 89.4%; noise avg 57.3%, speech 69.8%, music 52.6%. Clean voiced coverage 59.0%.
 - **SWIPE**: rate-shift E2E@50 ranges 84.1–85.4% (all six shifts); reversal 90.1%; noise avg 50.6%, speech 66.7%, music 58.9%. Clean voiced coverage 64.8%.
 
-At the lowest target-to-background ratio (-5 dB), mean E2E@50 across trackers by interference family: White noise 43.2%, Pink noise 40.4%, Competing speech 50.5%, Instrumental accompaniment 29.9%.
+At the lowest target-to-background ratio (-5 dB), mean E2E@50 across trackers by interference family: White noise 48.3%, Pink noise 44.6%, Competing speech 50.4%, Instrumental accompaniment 33.2%.
 
 ## 1. Geometric equivariance
 
@@ -92,6 +102,7 @@ Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every fr
 | Tracker | -4 st | -2 st | -1 st | +1 st | +2 st | +4 st | Mean |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | AstraF0 | 97.8 | 97.7 | 97.7 | **97.8** | 97.8 | 97.1 | 97.7 |
+| RMVPE (CUDA GPU) | 95.5 | 96.9 | 97.0 | 97.0 | **97.0** | 95.6 | 96.5 |
 | SwiftF0 | 96.7 | 97.0 | **97.2** | 97.0 | 97.1 | 96.3 | 96.9 |
 | FCPE (CUDA GPU) | 96.0 | 96.4 | 96.6 | 96.5 | **96.8** | 95.8 | 96.4 |
 | Nebula (Rust AVX) | 93.5 | 93.9 | **94.5** | 94.4 | 93.4 | 92.1 | 93.6 |
@@ -104,6 +115,7 @@ Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every fr
 | Tracker | reversal | reverse + -2 st | reverse + +2 st |
 |---|---:|---:|---:|
 | AstraF0 | **94.7** | 94.0 | 93.8 |
+| RMVPE (CUDA GPU) | **95.2** | 94.3 | 94.4 |
 | SwiftF0 | **99.1** | 96.8 | 96.7 |
 | FCPE (CUDA GPU) | **96.3** | 94.8 | 95.0 |
 | Nebula (Rust AVX) | **97.4** | 93.7 | 93.0 |
@@ -116,6 +128,7 @@ Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every fr
 | Tracker | rate -4 st | rate -2 st | rate -1 st | rate +1 st | rate +2 st | rate +4 st | Reversal |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | AstraF0 | 99.04 | 98.98 | **99.17** | 99.16 | 99.07 | 98.67 | 96.25 |
+| RMVPE (CUDA GPU) | 99.32 | 99.48 | **99.62** | 99.41 | 99.35 | 98.63 | 99.02 |
 | SwiftF0 | 99.13 | 99.21 | 99.18 | 99.09 | 99.08 | 98.63 | **99.74** |
 | FCPE (CUDA GPU) | 99.44 | 99.59 | **99.62** | 99.50 | 99.38 | 99.00 | 99.51 |
 | Nebula (Rust AVX) | 96.51 | 96.52 | 96.94 | 96.70 | 96.26 | 96.12 | **98.54** |
@@ -130,6 +143,7 @@ Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every fr
 | Tracker | rate -4 st | rate -2 st | rate -1 st | rate +1 st | rate +2 st | rate +4 st | Reversal |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | AstraF0 | 98.7 | **98.7** | 98.6 | 98.7 | 98.7 | 98.4 | 98.3 |
+| RMVPE (CUDA GPU) | 96.1 | 97.4 | 97.4 | 97.6 | **97.6** | 96.9 | 96.2 |
 | SwiftF0 | 97.5 | 97.8 | 98.0 | 97.8 | 98.0 | 97.6 | **99.3** |
 | FCPE (CUDA GPU) | 96.5 | 96.8 | 97.0 | 97.0 | **97.4** | 96.7 | 96.7 |
 | Nebula (Rust AVX) | 96.4 | 97.0 | 97.3 | 97.4 | 96.7 | 95.4 | **98.8** |
@@ -143,6 +157,7 @@ Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every fr
 | Tracker | rate -4 st | rate -2 st | rate -1 st | rate +1 st | rate +2 st | rate +4 st | Reversal |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | AstraF0 | 95.6 | 96.1 | **96.7** | 96.0 | 96.3 | 94.9 | 95.1 |
+| RMVPE (CUDA GPU) | **97.5** | 97.3 | 97.0 | 96.3 | 96.0 | 94.8 | 94.2 |
 | SwiftF0 | 97.2 | 97.5 | 97.6 | 96.8 | 96.9 | 95.9 | **98.9** |
 | FCPE (CUDA GPU) | 95.2 | 94.7 | 95.4 | 94.7 | 94.2 | 91.9 | **96.8** |
 | Nebula (Rust AVX) | 94.0 | 94.5 | 95.4 | 95.3 | 94.9 | 94.9 | **98.2** |
@@ -155,6 +170,7 @@ Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every fr
 | Tracker | -4 st | -2 st | -1 st | +1 st | +2 st | +4 st | Reversal |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | AstraF0 | 1.92 | 1.83 | **1.70** | 1.89 | 2.20 | 2.78 | 5.62 |
+| RMVPE (CUDA GPU) | 2.63 | **2.06** | 2.30 | 2.63 | 2.64 | 7.42 | 3.32 |
 | SwiftF0 | 3.50 | 3.07 | 3.44 | 3.71 | 3.27 | 4.09 | **0.84** |
 | FCPE (CUDA GPU) | 7.88 | 2.03 | **1.97** | 2.27 | 2.69 | 8.34 | 3.21 |
 | Nebula (Rust AVX) | 3.29 | 2.82 | 2.72 | 3.39 | 4.21 | 10.28 | **1.23** |
@@ -171,6 +187,7 @@ Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every fr
 | Tracker | reverse + -2 st | reverse + +2 st |
 |---|---:|---:|
 | AstraF0 | 95.85 | **95.91** |
+| RMVPE (CUDA GPU) | **98.93** | 98.66 |
 | SwiftF0 | **99.20** | 98.93 |
 | FCPE (CUDA GPU) | **99.19** | 98.99 |
 | Nebula (Rust AVX) | **96.58** | 96.29 |
@@ -184,6 +201,7 @@ Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every fr
 | Tracker | reverse + -2 st | reverse + +2 st |
 |---|---:|---:|
 | AstraF0 | **0.10** | 0.11 |
+| RMVPE (CUDA GPU) | 0.22 | **0.16** |
 | SwiftF0 | **0.11** | 0.12 |
 | FCPE (CUDA GPU) | **0.20** | 0.22 |
 | Nebula (Rust AVX) | 0.09 | **0.03** |
@@ -203,6 +221,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | AstraF0 | **99.1** | 98.2 | 97.1 | 95.3 | 91.9 | 95.1 |
+| RMVPE (CUDA GPU) | **98.5** | 97.5 | 96.0 | 93.8 | 88.5 | 92.8 |
 | SwiftF0 | **98.3** | 97.4 | 96.2 | 93.9 | 86.9 | 92.2 |
 | FCPE (CUDA GPU) | **96.3** | 94.3 | 93.1 | 90.2 | 81.0 | 88.9 |
 | Nebula (Rust AVX) | **91.6** | 86.5 | 81.6 | 72.4 | 53.9 | 70.3 |
@@ -216,6 +235,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | AstraF0 | **98.7** | 97.1 | 95.2 | 92.1 | 86.0 | 95.1 |
+| RMVPE (CUDA GPU) | **98.1** | 96.0 | 93.6 | 88.3 | 77.7 | 92.8 |
 | SwiftF0 | **97.7** | 95.7 | 93.5 | 87.6 | 74.3 | 92.2 |
 | FCPE (CUDA GPU) | **96.0** | 94.1 | 91.2 | 84.7 | 67.7 | 88.9 |
 | Nebula (Rust AVX) | **88.8** | 79.9 | 69.1 | 50.7 | 28.4 | 70.3 |
@@ -229,6 +249,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | AstraF0 | **98.5** | 92.1 | 80.2 | 59.0 | 38.4 | 73.6 |
+| RMVPE (CUDA GPU) | **95.1** | 84.5 | 74.4 | 62.1 | 50.0 | 73.2 |
 | SwiftF0 | **97.5** | 91.2 | 85.9 | 78.0 | 68.7 | 84.3 |
 | FCPE (CUDA GPU) | **95.4** | 84.8 | 75.3 | 63.5 | 52.7 | 74.4 |
 | Nebula (Rust AVX) | **88.1** | 75.8 | 68.0 | 59.7 | 51.0 | 68.5 |
@@ -242,6 +263,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | AstraF0 | **98.4** | 95.9 | 92.3 | 82.4 | 59.1 | 85.6 |
+| RMVPE (CUDA GPU) | **95.9** | 90.8 | 85.1 | 75.3 | 59.8 | 81.4 |
 | SwiftF0 | **94.7** | 76.8 | 60.6 | 43.4 | 28.1 | 60.7 |
 | FCPE (CUDA GPU) | **92.7** | 80.3 | 68.0 | 50.3 | 30.3 | 64.3 |
 | Nebula (Rust AVX) | **84.0** | 69.2 | 59.3 | 48.1 | 36.1 | 59.3 |
@@ -254,6 +276,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | Noise (white+pink avg) | Competing speech | Instrumental music | ISI (all 20 cells) |
 |---|---:|---:|---:|---:|
 | AstraF0 | **95.09** | 73.63 | 85.62 | 87.36 |
+| RMVPE (CUDA GPU) | **92.80** | 73.20 | 81.39 | 85.05 |
 | SwiftF0 | **92.18** | 84.26 | 60.73 | 82.34 |
 | FCPE (CUDA GPU) | **88.86** | 74.35 | 64.33 | 79.10 |
 | Nebula (Rust AVX) | **70.29** | 68.51 | 59.34 | 67.11 |
@@ -269,6 +292,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB |
 |---|---:|---:|---:|---:|---:|
 | AstraF0 | **99.8** | 99.4 | 98.7 | 97.5 | 95.1 |
+| RMVPE (CUDA GPU) | **99.7** | 99.5 | 99.1 | 98.5 | 97.6 |
 | SwiftF0 | **99.6** | 99.2 | 98.7 | 98.0 | 96.9 |
 | FCPE (CUDA GPU) | **99.5** | 99.3 | 99.0 | 98.6 | 97.6 |
 | Nebula (Rust AVX) | **97.9** | 96.5 | 95.8 | 94.5 | 91.0 |
@@ -282,6 +306,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB |
 |---|---:|---:|---:|---:|---:|
 | AstraF0 | **99.6** | 98.7 | 97.5 | 95.6 | 92.2 |
+| RMVPE (CUDA GPU) | **99.7** | 99.2 | 98.7 | 97.8 | 95.6 |
 | SwiftF0 | **99.6** | 99.0 | 98.5 | 97.6 | 96.7 |
 | FCPE (CUDA GPU) | **99.5** | 99.1 | 98.7 | 98.0 | 95.8 |
 | Nebula (Rust AVX) | **97.6** | 95.8 | 93.9 | 86.8 | 74.2 |
@@ -295,6 +320,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB |
 |---|---:|---:|---:|---:|---:|
 | AstraF0 | **99.3** | 94.1 | 83.9 | 66.0 | 48.2 |
+| RMVPE (CUDA GPU) | **98.3** | 92.0 | 85.0 | 74.3 | 62.6 |
 | SwiftF0 | **98.8** | 93.4 | 88.5 | 81.6 | 73.8 |
 | FCPE (CUDA GPU) | **99.0** | 95.0 | 89.8 | 80.2 | 68.9 |
 | Nebula (Rust AVX) | **93.0** | 83.2 | 76.8 | 69.0 | 60.4 |
@@ -308,6 +334,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB |
 |---|---:|---:|---:|---:|---:|
 | AstraF0 | **99.4** | 97.7 | 94.4 | 84.6 | 61.0 |
+| RMVPE (CUDA GPU) | **99.4** | 98.4 | 96.1 | 90.2 | 78.8 |
 | SwiftF0 | **96.6** | 78.8 | 62.3 | 44.4 | 28.6 |
 | FCPE (CUDA GPU) | **98.8** | 94.7 | 87.1 | 71.4 | 47.2 |
 | Nebula (Rust AVX) | **88.5** | 74.3 | 64.8 | 53.9 | 41.6 |
@@ -323,6 +350,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | AstraF0 | **99.3** | 98.8 | 98.3 | 97.8 | 96.6 | 98.2 |
+| RMVPE (CUDA GPU) | **98.8** | 98.0 | 96.9 | 95.2 | 90.7 | 95.9 |
 | SwiftF0 | **98.7** | 98.2 | 97.5 | 95.8 | 89.6 | 96.0 |
 | FCPE (CUDA GPU) | **96.8** | 94.9 | 94.0 | 91.4 | 82.9 | 92.0 |
 | Nebula (Rust AVX) | **93.3** | 89.5 | 85.0 | 76.5 | 59.1 | 80.7 |
@@ -336,6 +364,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | AstraF0 | **99.1** | 98.3 | 97.7 | 96.3 | 93.2 | 96.9 |
+| RMVPE (CUDA GPU) | **98.4** | 96.8 | 94.8 | 90.3 | 81.1 | 92.3 |
 | SwiftF0 | **98.1** | 96.7 | 95.0 | 89.8 | 76.9 | 91.3 |
 | FCPE (CUDA GPU) | **96.5** | 95.0 | 92.4 | 86.4 | 70.7 | 88.2 |
 | Nebula (Rust AVX) | **90.9** | 83.3 | 73.6 | 58.0 | 38.5 | 68.9 |
@@ -349,6 +378,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | AstraF0 | **99.2** | 97.8 | 95.0 | 88.0 | 77.5 | 91.5 |
+| RMVPE (CUDA GPU) | **96.6** | 91.3 | 86.8 | 82.9 | 78.8 | 87.3 |
 | SwiftF0 | **98.7** | 97.7 | 97.0 | 95.6 | 92.8 | 96.4 |
 | FCPE (CUDA GPU) | **96.4** | 89.3 | 83.8 | 79.0 | 76.0 | 84.9 |
 | Nebula (Rust AVX) | **94.4** | 90.8 | 88.3 | 86.2 | 83.9 | 88.7 |
@@ -362,6 +392,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | +20 dB | +10 dB | +5 dB | +0 dB | -5 dB | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | AstraF0 | **99.0** | 98.1 | 97.6 | 97.2 | 96.5 | 97.7 |
+| RMVPE (CUDA GPU) | **96.4** | 92.2 | 88.0 | 81.6 | 73.2 | 86.3 |
 | SwiftF0 | 98.0 | 97.5 | 97.2 | 97.7 | **98.2** | 97.7 |
 | FCPE (CUDA GPU) | **93.9** | 84.6 | 77.7 | 69.9 | 64.3 | 78.1 |
 | Nebula (Rust AVX) | **94.7** | 93.0 | 91.5 | 89.4 | 87.4 | 91.2 |
@@ -377,6 +408,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | Family | Fixed operating point | Clean voiced coverage | Clips with ≥1 voiced frame | Clean control E2E@50 |
 |---|---:|---:|---:|---:|---:|
 | AstraF0 | neural | provider default threshold 0.06 (>), period_weight=0.0; confidence linearly aligned to 16 ms | 60.7% | 99.6% | 100.0 |
+| RMVPE (CUDA GPU) | neural | official pitch-benchmark v2.1 RMVPE adapter: E2E0 DeepU-Net+BiGRU, 10 ms native frames, band mask 32.7-1200 Hz, local weighted-average cents decoder, official default aligned-periodicity threshold 0.425 (>=), linear alignment; CUDA float32 forward pass and mel frontend on GPU | 56.9% | 99.2% | 100.0 |
 | SwiftF0 | lightweight neural | official pitch-benchmark v2.1 SwiftF0 adapter: SAMPLE_RATE 16 kHz, ONNX CPU threads=1, default aligned-confidence threshold 0.50; linear confidence alignment | 57.6% | 99.6% | 100.0 |
 | FCPE (CUDA GPU) | neural | official pitch-benchmark v2.1 FCPE adapter: local_argmax decoder, band mask 32.7-1200 Hz, default aligned-confidence threshold 0.50; CUDA float32 forward pass and mel frontend on GPU; linear confidence alignment | 56.3% | 98.4% | 100.0 |
 | Nebula (Rust AVX) | probabilistic DSP | native binary voiced decision (Hz>0); no confidence; nearest-neighbour alignment | 64.7% | 100.0% | 100.0 |
@@ -391,9 +423,10 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 
 *The next table pools diagnostics only across the 9 geometric + 20 interference E2E cells; residual quantiles are clip-macro means. These columns are not the headline score.*
 
-| Tracker | Cond. @50c (%) | Voiced retention (%) | Unvoiced retention (%) | Voicing agreement (%) | Median |δ| (c) | P95 |δ| (c) | Signed bias (c) | Octave inconsistency (%) |
+| Tracker | Cond. @50c (%) | Voiced retention (%) | Unvoiced retention (%) | Voicing agreement (%) | Median \|δ\| (c) | P95 \|δ\| (c) | Signed bias (c) | Octave inconsistency (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | AstraF0 | 92.59 | 96.8 | 86.5 | 93.3 | 41.63 | 197.5 | – | 0.72 |
+| RMVPE (CUDA GPU) | 94.94 | 92.4 | 88.3 | 90.8 | 27.27 | 185.0 | – | 0.74 |
 | SwiftF0 | 90.44 | 96.1 | 78.3 | 89.5 | 71.91 | 363.0 | – | 0.93 |
 | FCPE (CUDA GPU) | 93.50 | 89.2 | 81.7 | 86.7 | 35.57 | 247.0 | – | 1.14 |
 | Nebula (Rust AVX) | 86.20 | 86.9 | 79.2 | 84.6 | 96.70 | 384.0 | – | 1.63 |
@@ -406,6 +439,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | APLAWD | AVID | Bach10Synth | FDA | KEELE | OSFGlottis | SVD | SpeechSynth | URMP | Vocadito |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | AstraF0 | 91.1 | 92.6 | 90.3 | 92.7 | 92.7 | 93.4 | 90.2 | **95.2** | 87.1 | 94.0 |
+| RMVPE (CUDA GPU) | 91.2 | 91.8 | 87.0 | 91.2 | 91.9 | 92.1 | 89.8 | **94.9** | 81.4 | 93.5 |
 | SwiftF0 | 86.7 | 88.5 | **93.2** | 88.4 | 88.9 | 89.5 | 87.2 | 92.4 | 90.3 | 92.0 |
 | FCPE (CUDA GPU) | 84.7 | 87.7 | 89.9 | 87.4 | 89.2 | 87.9 | 85.2 | **92.2** | 81.3 | 90.1 |
 | Nebula (Rust AVX) | 83.0 | 80.8 | 84.7 | 80.4 | 85.5 | 55.7 | 83.4 | **89.3** | 78.3 | 84.4 |
@@ -427,6 +461,16 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | AstraF0 | SpeechSynth | 98.2 | 92.3 |
 | AstraF0 | URMP | 96.1 | 78.1 |
 | AstraF0 | Vocadito | 98.9 | 89.1 |
+| RMVPE (CUDA GPU) | APLAWD | 98.4 | 83.9 |
+| RMVPE (CUDA GPU) | AVID | 95.3 | 88.3 |
+| RMVPE (CUDA GPU) | Bach10Synth | 98.6 | 75.5 |
+| RMVPE (CUDA GPU) | FDA | 94.3 | 88.1 |
+| RMVPE (CUDA GPU) | KEELE | 94.6 | 89.1 |
+| RMVPE (CUDA GPU) | OSFGlottis | 94.8 | 89.4 |
+| RMVPE (CUDA GPU) | SVD | 94.8 | 84.8 |
+| RMVPE (CUDA GPU) | SpeechSynth | 98.1 | 91.6 |
+| RMVPE (CUDA GPU) | URMP | 91.5 | 71.2 |
+| RMVPE (CUDA GPU) | Vocadito | 98.4 | 88.6 |
 | SwiftF0 | APLAWD | 98.1 | 75.2 |
 | SwiftF0 | AVID | 96.4 | 80.5 |
 | SwiftF0 | Bach10Synth | 99.8 | 86.6 |
@@ -503,6 +547,7 @@ Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech
 | Tracker | Max range-excluded % of baseline voiced (any probe) | Worst probe | Clean in-domain voiced frames |
 |---|---:|---:|---:|
 | AstraF0 | 0.33% | rate +4 st | 60102 |
+| RMVPE (CUDA GPU) | 0.00% | rate +4 st | 56380 |
 | SwiftF0 | 0.14% | rate +4 st | 57138 |
 | FCPE (CUDA GPU) | 0.07% | rate +4 st | 55864 |
 | Nebula (Rust AVX) | 0.00% | rate +4 st | 64182 |
@@ -522,47 +567,56 @@ Frames whose clean trajectory, after applying the probe's exact rate factor, fal
 
 | Pair | Δ (pp) | 95% simultaneous interval (pp) | Significant | Verdict |
 |---|---:|---:|---|---|
-| AstraF0 − SwiftF0 | +2.21 | [+1.63, +2.80] | yes | first better |
-| AstraF0 − FCPE (CUDA GPU) | +4.36 | [+3.38, +5.35] | yes | first better |
-| AstraF0 − Nebula (Rust AVX) | +11.38 | [+10.03, +12.73] | yes | first better |
-| AstraF0 − Praat | +13.10 | [+12.42, +13.77] | yes | first better |
-| AstraF0 − SHS | +14.31 | [+13.16, +15.45] | yes | first better |
-| AstraF0 − RAPT | +17.78 | [+16.86, +18.71] | yes | first better |
-| AstraF0 − SWIPE | +21.08 | [+19.78, +22.38] | yes | first better |
-| SwiftF0 − FCPE (CUDA GPU) | +2.15 | [+1.29, +3.01] | yes | first better |
-| SwiftF0 − Nebula (Rust AVX) | +9.17 | [+7.66, +10.68] | yes | first better |
-| SwiftF0 − Praat | +10.88 | [+10.12, +11.65] | yes | first better |
-| SwiftF0 − SHS | +12.09 | [+10.90, +13.28] | yes | first better |
-| SwiftF0 − RAPT | +15.57 | [+14.55, +16.59] | yes | first better |
-| SwiftF0 − SWIPE | +18.86 | [+17.53, +20.20] | yes | first better |
-| FCPE (CUDA GPU) − Nebula (Rust AVX) | +7.02 | [+5.30, +8.73] | yes | first better |
-| FCPE (CUDA GPU) − Praat | +8.73 | [+7.66, +9.80] | yes | first better |
-| FCPE (CUDA GPU) − SHS | +9.94 | [+8.49, +11.39] | yes | first better |
-| FCPE (CUDA GPU) − RAPT | +13.42 | [+12.32, +14.51] | yes | first better |
-| FCPE (CUDA GPU) − SWIPE | +16.71 | [+15.29, +18.13] | yes | first better |
-| Nebula (Rust AVX) − Praat | +1.71 | [+0.28, +3.15] | yes | first better |
-| Nebula (Rust AVX) − SHS | +2.92 | [+1.36, +4.48] | yes | first better |
-| Nebula (Rust AVX) − RAPT | +6.40 | [+4.91, +7.89] | yes | first better |
-| Nebula (Rust AVX) − SWIPE | +9.69 | [+8.11, +11.28] | yes | first better |
-| Praat − SHS | +1.21 | [+0.19, +2.23] | yes | first better |
-| Praat − RAPT | +4.69 | [+3.84, +5.53] | yes | first better |
-| Praat − SWIPE | +7.98 | [+6.70, +9.26] | yes | first better |
-| SHS − RAPT | +3.48 | [+2.21, +4.75] | yes | first better |
-| SHS − SWIPE | +6.77 | [+5.46, +8.09] | yes | first better |
-| RAPT − SWIPE | +3.29 | [+1.99, +4.60] | yes | first better |
+| AstraF0 − RMVPE (CUDA GPU) | +1.46 | [+0.94, +1.99] | yes | first better |
+| AstraF0 − SwiftF0 | +2.21 | [+1.61, +2.81] | yes | first better |
+| AstraF0 − FCPE (CUDA GPU) | +4.36 | [+3.35, +5.37] | yes | first better |
+| AstraF0 − Nebula (Rust AVX) | +11.38 | [+10.00, +12.76] | yes | first better |
+| AstraF0 − Praat | +13.10 | [+12.41, +13.79] | yes | first better |
+| AstraF0 − SHS | +14.31 | [+13.14, +15.47] | yes | first better |
+| AstraF0 − RAPT | +17.78 | [+16.84, +18.72] | yes | first better |
+| AstraF0 − SWIPE | +21.08 | [+19.75, +22.40] | yes | first better |
+| RMVPE (CUDA GPU) − SwiftF0 | +0.75 | [+0.02, +1.49] | yes | first better |
+| RMVPE (CUDA GPU) − FCPE (CUDA GPU) | +2.90 | [+1.94, +3.86] | yes | first better |
+| RMVPE (CUDA GPU) − Nebula (Rust AVX) | +9.92 | [+8.51, +11.33] | yes | first better |
+| RMVPE (CUDA GPU) − Praat | +11.64 | [+10.81, +12.46] | yes | first better |
+| RMVPE (CUDA GPU) − SHS | +12.84 | [+11.57, +14.12] | yes | first better |
+| RMVPE (CUDA GPU) − RAPT | +16.32 | [+15.37, +17.27] | yes | first better |
+| RMVPE (CUDA GPU) − SWIPE | +19.62 | [+18.29, +20.94] | yes | first better |
+| SwiftF0 − FCPE (CUDA GPU) | +2.15 | [+1.27, +3.03] | yes | first better |
+| SwiftF0 − Nebula (Rust AVX) | +9.17 | [+7.63, +10.71] | yes | first better |
+| SwiftF0 − Praat | +10.88 | [+10.10, +11.67] | yes | first better |
+| SwiftF0 − SHS | +12.09 | [+10.88, +13.31] | yes | first better |
+| SwiftF0 − RAPT | +15.57 | [+14.53, +16.61] | yes | first better |
+| SwiftF0 − SWIPE | +18.86 | [+17.50, +20.22] | yes | first better |
+| FCPE (CUDA GPU) − Nebula (Rust AVX) | +7.02 | [+5.27, +8.77] | yes | first better |
+| FCPE (CUDA GPU) − Praat | +8.73 | [+7.64, +9.83] | yes | first better |
+| FCPE (CUDA GPU) − SHS | +9.94 | [+8.46, +11.42] | yes | first better |
+| FCPE (CUDA GPU) − RAPT | +13.42 | [+12.30, +14.54] | yes | first better |
+| FCPE (CUDA GPU) − SWIPE | +16.71 | [+15.26, +18.16] | yes | first better |
+| Nebula (Rust AVX) − Praat | +1.71 | [+0.25, +3.18] | yes | first better |
+| Nebula (Rust AVX) − SHS | +2.92 | [+1.33, +4.51] | yes | first better |
+| Nebula (Rust AVX) − RAPT | +6.40 | [+4.88, +7.92] | yes | first better |
+| Nebula (Rust AVX) − SWIPE | +9.69 | [+8.08, +11.31] | yes | first better |
+| Praat − SHS | +1.21 | [+0.17, +2.25] | yes | first better |
+| Praat − RAPT | +4.69 | [+3.83, +5.55] | yes | first better |
+| Praat − SWIPE | +7.98 | [+6.67, +9.29] | yes | first better |
+| SHS − RAPT | +3.48 | [+2.18, +4.78] | yes | first better |
+| SHS − SWIPE | +6.77 | [+5.43, +8.12] | yes | first better |
+| RAPT − SWIPE | +3.29 | [+1.96, +4.63] | yes | first better |
 
 ### 4.2 Dominance summary per index
 
 | Tracker | PCB beats / loses to / undetermined | GEI beats / loses to / undetermined | ISI beats / loses to / undetermined |
 |---|---:|---:|---:|
-| AstraF0 | 7 / 0 / 0 | 4 / 1 / 2 | 7 / 0 / 0 |
-| SwiftF0 | 6 / 1 / 0 | 7 / 0 / 0 | 6 / 1 / 0 |
-| FCPE (CUDA GPU) | 5 / 2 / 0 | 4 / 1 / 2 | 5 / 2 / 0 |
-| Nebula (Rust AVX) | 4 / 3 / 0 | 3 / 4 / 0 | 4 / 3 / 0 |
-| Praat | 3 / 4 / 0 | 4 / 1 / 2 | 2 / 5 / 0 |
-| SHS | 2 / 5 / 0 | 2 / 5 / 0 | 3 / 4 / 0 |
-| RAPT | 1 / 6 / 0 | 1 / 6 / 0 | 1 / 6 / 0 |
-| SWIPE | 0 / 7 / 0 | 0 / 7 / 0 | 0 / 7 / 0 |
+| AstraF0 | 8 / 0 / 0 | 5 / 1 / 2 | 8 / 0 / 0 |
+| RMVPE (CUDA GPU) | 7 / 1 / 0 | 4 / 2 / 2 | 7 / 1 / 0 |
+| SwiftF0 | 6 / 2 / 0 | 8 / 0 / 0 | 6 / 2 / 0 |
+| FCPE (CUDA GPU) | 5 / 3 / 0 | 4 / 1 / 3 | 5 / 3 / 0 |
+| Nebula (Rust AVX) | 4 / 4 / 0 | 3 / 5 / 0 | 4 / 4 / 0 |
+| Praat | 3 / 5 / 0 | 4 / 1 / 3 | 2 / 6 / 0 |
+| SHS | 2 / 6 / 0 | 2 / 6 / 0 | 3 / 5 / 0 |
+| RAPT | 1 / 7 / 0 | 1 / 7 / 0 | 1 / 7 / 0 |
+| SWIPE | 0 / 8 / 0 | 0 / 8 / 0 | 0 / 8 / 0 |
 
 *Values count other trackers; full pairwise table is in `results/tables/pairwise.csv`.*
 
@@ -592,6 +646,7 @@ Frames whose clean trajectory, after applying the probe's exact rate factor, fal
 | Tracker | Family | Release / source | Operating point | Implementation notes |
 |---|---:|---:|---:|---:|
 | AstraF0 | neural | KdaiP/AstraF0 main f1b4d62 | provider default threshold 0.06 (>), period_weight=0.0; confidence linearly aligned to 16 ms | local upstream snapshot; weights astraf0.pt |
+| RMVPE (CUDA GPU) | neural | lj1995 RMVPE rmvpe.pt (SHA-256 6d62215f...c4ec193) | official pitch-benchmark v2.1 RMVPE adapter: E2E0 DeepU-Net+BiGRU, 10 ms native frames, band mask 32.7-1200 Hz, local weighted-average cents decoder, official default aligned-periodicity threshold 0.425 (>=), linear alignment; CUDA float32 forward pass and mel frontend on GPU | algorithms.rmvpe.E2E0 loaded from the official checkpoint on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126) |
 | SwiftF0 | lightweight neural | swift-f0 0.3.0 (ONNX Runtime 1.32.0) | official pitch-benchmark v2.1 SwiftF0 adapter: SAMPLE_RATE 16 kHz, ONNX CPU threads=1, default aligned-confidence threshold 0.50; linear confidence alignment | swift_f0.SwiftF0 CPU detect with the package's bundled model.onnx |
 | FCPE (CUDA GPU) | neural | torchfcpe 0.0.4 bundled fcpe_c_v001.pt | official pitch-benchmark v2.1 FCPE adapter: local_argmax decoder, band mask 32.7-1200 Hz, default aligned-confidence threshold 0.50; CUDA float32 forward pass and mel frontend on GPU; linear confidence alignment | torchfcpe.spawn_bundled_infer_model on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126) |
 | Nebula (Rust AVX) | probabilistic DSP | nebula-win-x64-avx | native binary voiced decision (Hz>0); no confidence; nearest-neighbour alignment | user-provided Rust AVX DLL, nebula_track at hop_ms=5.0 |
@@ -635,7 +690,7 @@ For clean frame times $t_j=0.016j$ s inside the 100 ms edge guard:
 
 ### 5.6 Failure handling and reproducibility
 
-- All 8 evaluated trackers completed all 30 cells (clean control + 29 probes) with zero clip errors; each of the 251 source clips is scored against its own clean baseline in every probe.
+- All 9 evaluated trackers completed all 30 cells (clean control + 29 probes) with zero clip errors; each of the 251 source clips is scored against its own clean baseline in every probe.
 - Result cells are written atomically as JSON; runs resume from completed cells. Commands are provided in `scripts/run_full.ps1` and `README.md`; Python/library versions are recorded in `environment.json`.
 - Unit tests cover frequency scaling, exact reversal, deterministic unit-RMS noise beds, TBR calibration, metric algebra, analytic equivariance and zero-residual cases; results in `tests/`.
 
@@ -660,7 +715,7 @@ python -m pcb report --root $root
 python -m pytest -q tests
 ```
 
-**Artifacts**: `results/cells/<tracker>/<condition>.json` (per-clip counts and diagnostics), `results/baselines/` (frozen clean outputs), `results/summary.json`, `results/tables/*.csv`, `reports/figures/*.png|svg`, `data/source_manifest.json`, `data/design.json`.
+**Artifacts**: `results/cells/<tracker>/<condition>.json` (per-clip counts and diagnostics), `results/baselines/` (frozen clean outputs), `results/summary.json`, `results/tables/*.csv`, `reports/figures/*.png|svg`, `data/source_manifest.json` (including its embedded `design` block).
 
 **Citation / attribution**: If you use this benchmark, cite the source corpus lars76/pitch-benchmark v2.1 and the trackers' original publications. The PCB code is released under the MIT License; the original audio dataset retains its own license and is not redistributed here.
 
@@ -668,103 +723,103 @@ python -m pytest -q tests
 
 ## Appendix A. Full per-condition table (all 29 probes, E2E@50 %)
 
-| Condition | AstraF0 | SwiftF0 | FCPE (CUDA GPU) | Nebula (Rust AVX) | Praat | SHS | RAPT | SWIPE |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rate -4 st | **97.8** | 96.7 | 96.0 | 93.5 | 94.8 | 89.7 | 89.8 | 84.1 |
-| rate -2 st | **97.7** | 97.0 | 96.4 | 93.9 | 95.6 | 89.6 | 90.2 | 85.2 |
-| rate -1 st | **97.7** | 97.2 | 96.6 | 94.5 | 96.7 | 90.9 | 90.2 | 85.4 |
-| rate +1 st | **97.8** | 97.0 | 96.5 | 94.4 | 97.0 | 91.6 | 89.5 | 85.2 |
-| rate +2 st | **97.8** | 97.1 | 96.8 | 93.4 | 96.6 | 88.5 | 88.8 | 85.2 |
-| rate +4 st | **97.1** | 96.3 | 95.8 | 92.1 | 95.6 | 89.5 | 87.3 | 84.7 |
-| reversal | 94.7 | **99.1** | 96.3 | 97.4 | 99.1 | 97.7 | 89.4 | 90.1 |
-| reverse + -2 st | 94.0 | **96.8** | 94.8 | 93.7 | 95.6 | 89.1 | 88.4 | 84.0 |
-| reverse + +2 st | 93.8 | **96.7** | 95.0 | 93.0 | 96.2 | 88.0 | 87.5 | 81.4 |
-| White noise @ +20 dB TBR | **99.1** | 98.3 | 96.3 | 91.6 | 96.8 | 91.0 | 94.1 | 85.8 |
-| White noise @ +10 dB TBR | **98.2** | 97.4 | 94.3 | 86.5 | 83.0 | 80.1 | 78.9 | 74.0 |
-| White noise @ +5 dB TBR | **97.1** | 96.2 | 93.1 | 81.6 | 63.5 | 66.0 | 60.3 | 59.3 |
-| White noise @ +0 dB TBR | **95.3** | 93.9 | 90.2 | 72.4 | 31.8 | 41.0 | 27.6 | 38.8 |
-| White noise @ -5 dB TBR | **91.9** | 86.9 | 81.0 | 53.9 | 5.1 | 11.4 | 2.5 | 13.1 |
-| Pink noise @ +20 dB TBR | **98.7** | 97.7 | 96.0 | 88.8 | 98.0 | 91.7 | 95.3 | 84.9 |
-| Pink noise @ +10 dB TBR | **97.1** | 95.7 | 94.1 | 79.9 | 88.9 | 83.5 | 84.4 | 68.9 |
-| Pink noise @ +5 dB TBR | **95.2** | 93.5 | 91.2 | 69.1 | 75.5 | 73.6 | 71.1 | 50.5 |
-| Pink noise @ +0 dB TBR | **92.1** | 87.6 | 84.7 | 50.7 | 53.0 | 55.3 | 45.9 | 24.3 |
-| Pink noise @ -5 dB TBR | **86.0** | 74.3 | 67.7 | 28.4 | 20.0 | 28.1 | 13.0 | 5.8 |
-| Competing speech @ +20 dB TBR | **98.5** | 97.5 | 95.4 | 88.1 | 95.7 | 93.1 | 94.4 | 84.3 |
-| Competing speech @ +10 dB TBR | **92.1** | 91.2 | 84.8 | 75.8 | 81.5 | 84.3 | 81.0 | 74.5 |
-| Competing speech @ +5 dB TBR | 80.2 | **85.9** | 75.3 | 68.0 | 70.9 | 75.5 | 69.4 | 69.3 |
-| Competing speech @ +0 dB TBR | 59.0 | **78.0** | 63.5 | 59.7 | 57.1 | 63.5 | 57.1 | 57.9 |
-| Competing speech @ -5 dB TBR | 38.4 | **68.7** | 52.7 | 51.0 | 46.2 | 52.1 | 47.3 | 47.5 |
-| Instrumental accompaniment @ +20 dB TBR | **98.4** | 94.7 | 92.7 | 84.0 | 93.8 | 90.2 | 91.8 | 85.1 |
-| Instrumental accompaniment @ +10 dB TBR | **95.9** | 76.8 | 80.3 | 69.2 | 70.0 | 79.6 | 69.9 | 73.2 |
-| Instrumental accompaniment @ +5 dB TBR | **92.3** | 60.6 | 68.0 | 59.3 | 49.4 | 66.3 | 51.2 | 63.0 |
-| Instrumental accompaniment @ +0 dB TBR | **82.4** | 43.4 | 50.3 | 48.1 | 29.8 | 45.4 | 32.1 | 45.1 |
-| Instrumental accompaniment @ -5 dB TBR | **59.1** | 28.1 | 30.3 | 36.1 | 16.2 | 23.4 | 17.9 | 27.9 |
+| Condition | AstraF0 | RMVPE (CUDA GPU) | SwiftF0 | FCPE (CUDA GPU) | Nebula (Rust AVX) | Praat | SHS | RAPT | SWIPE |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rate -4 st | **97.8** | 95.5 | 96.7 | 96.0 | 93.5 | 94.8 | 89.7 | 89.8 | 84.1 |
+| rate -2 st | **97.7** | 96.9 | 97.0 | 96.4 | 93.9 | 95.6 | 89.6 | 90.2 | 85.2 |
+| rate -1 st | **97.7** | 97.0 | 97.2 | 96.6 | 94.5 | 96.7 | 90.9 | 90.2 | 85.4 |
+| rate +1 st | **97.8** | 97.0 | 97.0 | 96.5 | 94.4 | 97.0 | 91.6 | 89.5 | 85.2 |
+| rate +2 st | **97.8** | 97.0 | 97.1 | 96.8 | 93.4 | 96.6 | 88.5 | 88.8 | 85.2 |
+| rate +4 st | **97.1** | 95.6 | 96.3 | 95.8 | 92.1 | 95.6 | 89.5 | 87.3 | 84.7 |
+| reversal | 94.7 | 95.2 | **99.1** | 96.3 | 97.4 | 99.1 | 97.7 | 89.4 | 90.1 |
+| reverse + -2 st | 94.0 | 94.3 | **96.8** | 94.8 | 93.7 | 95.6 | 89.1 | 88.4 | 84.0 |
+| reverse + +2 st | 93.8 | 94.4 | **96.7** | 95.0 | 93.0 | 96.2 | 88.0 | 87.5 | 81.4 |
+| White noise @ +20 dB TBR | **99.1** | 98.5 | 98.3 | 96.3 | 91.6 | 96.8 | 91.0 | 94.1 | 85.8 |
+| White noise @ +10 dB TBR | **98.2** | 97.5 | 97.4 | 94.3 | 86.5 | 83.0 | 80.1 | 78.9 | 74.0 |
+| White noise @ +5 dB TBR | **97.1** | 96.0 | 96.2 | 93.1 | 81.6 | 63.5 | 66.0 | 60.3 | 59.3 |
+| White noise @ +0 dB TBR | **95.3** | 93.8 | 93.9 | 90.2 | 72.4 | 31.8 | 41.0 | 27.6 | 38.8 |
+| White noise @ -5 dB TBR | **91.9** | 88.5 | 86.9 | 81.0 | 53.9 | 5.1 | 11.4 | 2.5 | 13.1 |
+| Pink noise @ +20 dB TBR | **98.7** | 98.1 | 97.7 | 96.0 | 88.8 | 98.0 | 91.7 | 95.3 | 84.9 |
+| Pink noise @ +10 dB TBR | **97.1** | 96.0 | 95.7 | 94.1 | 79.9 | 88.9 | 83.5 | 84.4 | 68.9 |
+| Pink noise @ +5 dB TBR | **95.2** | 93.6 | 93.5 | 91.2 | 69.1 | 75.5 | 73.6 | 71.1 | 50.5 |
+| Pink noise @ +0 dB TBR | **92.1** | 88.3 | 87.6 | 84.7 | 50.7 | 53.0 | 55.3 | 45.9 | 24.3 |
+| Pink noise @ -5 dB TBR | **86.0** | 77.7 | 74.3 | 67.7 | 28.4 | 20.0 | 28.1 | 13.0 | 5.8 |
+| Competing speech @ +20 dB TBR | **98.5** | 95.1 | 97.5 | 95.4 | 88.1 | 95.7 | 93.1 | 94.4 | 84.3 |
+| Competing speech @ +10 dB TBR | **92.1** | 84.5 | 91.2 | 84.8 | 75.8 | 81.5 | 84.3 | 81.0 | 74.5 |
+| Competing speech @ +5 dB TBR | 80.2 | 74.4 | **85.9** | 75.3 | 68.0 | 70.9 | 75.5 | 69.4 | 69.3 |
+| Competing speech @ +0 dB TBR | 59.0 | 62.1 | **78.0** | 63.5 | 59.7 | 57.1 | 63.5 | 57.1 | 57.9 |
+| Competing speech @ -5 dB TBR | 38.4 | 50.0 | **68.7** | 52.7 | 51.0 | 46.2 | 52.1 | 47.3 | 47.5 |
+| Instrumental accompaniment @ +20 dB TBR | **98.4** | 95.9 | 94.7 | 92.7 | 84.0 | 93.8 | 90.2 | 91.8 | 85.1 |
+| Instrumental accompaniment @ +10 dB TBR | **95.9** | 90.8 | 76.8 | 80.3 | 69.2 | 70.0 | 79.6 | 69.9 | 73.2 |
+| Instrumental accompaniment @ +5 dB TBR | **92.3** | 85.1 | 60.6 | 68.0 | 59.3 | 49.4 | 66.3 | 51.2 | 63.0 |
+| Instrumental accompaniment @ +0 dB TBR | **82.4** | 75.3 | 43.4 | 50.3 | 48.1 | 29.8 | 45.4 | 32.1 | 45.1 |
+| Instrumental accompaniment @ -5 dB TBR | 59.1 | **59.8** | 28.1 | 30.3 | 36.1 | 16.2 | 23.4 | 17.9 | 27.9 |
 
 ## Appendix B. Full per-condition conditional pitch agreement @50c (%)
 
-| Condition | AstraF0 | SwiftF0 | FCPE (CUDA GPU) | Nebula (Rust AVX) | Praat | SHS | RAPT | SWIPE |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rate -4 st | 99.04 | 99.13 | **99.44** | 96.51 | 98.13 | 95.29 | 92.12 | 91.92 |
-| rate -2 st | 98.98 | 99.21 | **99.59** | 96.52 | 98.64 | 95.40 | 92.17 | 92.06 |
-| rate -1 st | 99.17 | 99.18 | **99.62** | 96.94 | 98.88 | 95.91 | 92.29 | 92.45 |
-| rate +1 st | 99.16 | 99.09 | **99.50** | 96.70 | 98.78 | 96.35 | 91.68 | 92.36 |
-| rate +2 st | 99.07 | 99.08 | **99.38** | 96.26 | 98.58 | 95.66 | 91.31 | 91.62 |
-| rate +4 st | 98.67 | 98.63 | **99.00** | 96.12 | 97.75 | 95.63 | 90.35 | 90.87 |
-| reversal | 96.25 | 99.74 | 99.51 | 98.54 | **99.83** | 98.95 | 94.05 | 95.17 |
-| reverse + -2 st | 95.85 | **99.20** | 99.19 | 96.58 | 98.71 | 95.05 | 92.59 | 91.26 |
-| reverse + +2 st | 95.91 | 98.93 | **98.99** | 96.29 | 98.59 | 95.47 | 92.07 | 89.60 |
-| White noise @ +20 dB TBR | **99.79** | 99.65 | 99.55 | 97.90 | 99.48 | 99.67 | 98.34 | 97.47 |
-| White noise @ +10 dB TBR | 99.44 | 99.21 | 99.29 | 96.49 | **99.47** | 99.38 | 96.59 | 96.47 |
-| White noise @ +5 dB TBR | 98.75 | 98.67 | 99.02 | 95.82 | **99.42** | 99.26 | 94.85 | 95.69 |
-| White noise @ +0 dB TBR | 97.49 | 98.03 | 98.65 | 94.48 | 98.80 | **99.11** | 92.90 | 93.64 |
-| White noise @ -5 dB TBR | 95.13 | 96.94 | 97.57 | 90.97 | 95.28 | **97.65** | 88.22 | 90.79 |
-| Pink noise @ +20 dB TBR | **99.62** | 99.58 | 99.47 | 97.59 | 99.56 | 99.09 | 98.08 | 96.62 |
-| Pink noise @ +10 dB TBR | 98.72 | 99.01 | 99.11 | 95.83 | **99.24** | 97.67 | 96.03 | 95.40 |
-| Pink noise @ +5 dB TBR | 97.49 | 98.48 | 98.72 | 93.86 | **98.88** | 95.98 | 94.46 | 93.46 |
-| Pink noise @ +0 dB TBR | 95.61 | 97.59 | 97.98 | 86.82 | **98.74** | 91.62 | 90.13 | 91.08 |
-| Pink noise @ -5 dB TBR | 92.20 | **96.66** | 95.79 | 74.15 | 96.64 | 81.99 | 87.32 | 84.14 |
-| Competing speech @ +20 dB TBR | **99.28** | 98.79 | 98.97 | 92.99 | 97.15 | 96.56 | 95.44 | 92.01 |
-| Competing speech @ +10 dB TBR | 94.13 | 93.42 | **95.01** | 83.17 | 87.10 | 91.14 | 82.82 | 85.74 |
-| Competing speech @ +5 dB TBR | 83.95 | 88.49 | **89.79** | 76.77 | 79.46 | 84.39 | 71.90 | 81.20 |
-| Competing speech @ +0 dB TBR | 65.98 | **81.55** | 80.19 | 68.96 | 68.00 | 74.24 | 60.93 | 71.60 |
-| Competing speech @ -5 dB TBR | 48.17 | **73.80** | 68.93 | 60.43 | 58.48 | 63.17 | 52.64 | 62.07 |
-| Instrumental accompaniment @ +20 dB TBR | **99.42** | 96.62 | 98.79 | 88.46 | 95.38 | 93.46 | 93.02 | 88.45 |
-| Instrumental accompaniment @ +10 dB TBR | **97.75** | 78.78 | 94.73 | 74.29 | 74.63 | 85.76 | 71.03 | 79.45 |
-| Instrumental accompaniment @ +5 dB TBR | **94.45** | 62.33 | 87.06 | 64.85 | 54.70 | 74.98 | 52.02 | 70.22 |
-| Instrumental accompaniment @ +0 dB TBR | **84.58** | 44.38 | 71.39 | 53.93 | 33.81 | 55.19 | 32.61 | 55.33 |
-| Instrumental accompaniment @ -5 dB TBR | **61.00** | 28.65 | 47.15 | 41.60 | 18.20 | 29.65 | 18.07 | 37.49 |
+| Condition | AstraF0 | RMVPE (CUDA GPU) | SwiftF0 | FCPE (CUDA GPU) | Nebula (Rust AVX) | Praat | SHS | RAPT | SWIPE |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rate -4 st | 99.04 | 99.32 | 99.13 | **99.44** | 96.51 | 98.13 | 95.29 | 92.12 | 91.92 |
+| rate -2 st | 98.98 | 99.48 | 99.21 | **99.59** | 96.52 | 98.64 | 95.40 | 92.17 | 92.06 |
+| rate -1 st | 99.17 | 99.62 | 99.18 | **99.62** | 96.94 | 98.88 | 95.91 | 92.29 | 92.45 |
+| rate +1 st | 99.16 | 99.41 | 99.09 | **99.50** | 96.70 | 98.78 | 96.35 | 91.68 | 92.36 |
+| rate +2 st | 99.07 | 99.35 | 99.08 | **99.38** | 96.26 | 98.58 | 95.66 | 91.31 | 91.62 |
+| rate +4 st | 98.67 | 98.63 | 98.63 | **99.00** | 96.12 | 97.75 | 95.63 | 90.35 | 90.87 |
+| reversal | 96.25 | 99.02 | 99.74 | 99.51 | 98.54 | **99.83** | 98.95 | 94.05 | 95.17 |
+| reverse + -2 st | 95.85 | 98.93 | **99.20** | 99.19 | 96.58 | 98.71 | 95.05 | 92.59 | 91.26 |
+| reverse + +2 st | 95.91 | 98.66 | 98.93 | **98.99** | 96.29 | 98.59 | 95.47 | 92.07 | 89.60 |
+| White noise @ +20 dB TBR | **99.79** | 99.70 | 99.65 | 99.55 | 97.90 | 99.48 | 99.67 | 98.34 | 97.47 |
+| White noise @ +10 dB TBR | 99.44 | **99.52** | 99.21 | 99.29 | 96.49 | 99.47 | 99.38 | 96.59 | 96.47 |
+| White noise @ +5 dB TBR | 98.75 | 99.11 | 98.67 | 99.02 | 95.82 | **99.42** | 99.26 | 94.85 | 95.69 |
+| White noise @ +0 dB TBR | 97.49 | 98.55 | 98.03 | 98.65 | 94.48 | 98.80 | **99.11** | 92.90 | 93.64 |
+| White noise @ -5 dB TBR | 95.13 | 97.60 | 96.94 | 97.57 | 90.97 | 95.28 | **97.65** | 88.22 | 90.79 |
+| Pink noise @ +20 dB TBR | 99.62 | **99.67** | 99.58 | 99.47 | 97.59 | 99.56 | 99.09 | 98.08 | 96.62 |
+| Pink noise @ +10 dB TBR | 98.72 | 99.23 | 99.01 | 99.11 | 95.83 | **99.24** | 97.67 | 96.03 | 95.40 |
+| Pink noise @ +5 dB TBR | 97.49 | 98.72 | 98.48 | 98.72 | 93.86 | **98.88** | 95.98 | 94.46 | 93.46 |
+| Pink noise @ +0 dB TBR | 95.61 | 97.83 | 97.59 | 97.98 | 86.82 | **98.74** | 91.62 | 90.13 | 91.08 |
+| Pink noise @ -5 dB TBR | 92.20 | 95.64 | **96.66** | 95.79 | 74.15 | 96.64 | 81.99 | 87.32 | 84.14 |
+| Competing speech @ +20 dB TBR | **99.28** | 98.32 | 98.79 | 98.97 | 92.99 | 97.15 | 96.56 | 95.44 | 92.01 |
+| Competing speech @ +10 dB TBR | 94.13 | 92.04 | 93.42 | **95.01** | 83.17 | 87.10 | 91.14 | 82.82 | 85.74 |
+| Competing speech @ +5 dB TBR | 83.95 | 85.04 | 88.49 | **89.79** | 76.77 | 79.46 | 84.39 | 71.90 | 81.20 |
+| Competing speech @ +0 dB TBR | 65.98 | 74.25 | **81.55** | 80.19 | 68.96 | 68.00 | 74.24 | 60.93 | 71.60 |
+| Competing speech @ -5 dB TBR | 48.17 | 62.63 | **73.80** | 68.93 | 60.43 | 58.48 | 63.17 | 52.64 | 62.07 |
+| Instrumental accompaniment @ +20 dB TBR | 99.42 | **99.43** | 96.62 | 98.79 | 88.46 | 95.38 | 93.46 | 93.02 | 88.45 |
+| Instrumental accompaniment @ +10 dB TBR | 97.75 | **98.38** | 78.78 | 94.73 | 74.29 | 74.63 | 85.76 | 71.03 | 79.45 |
+| Instrumental accompaniment @ +5 dB TBR | 94.45 | **96.12** | 62.33 | 87.06 | 64.85 | 54.70 | 74.98 | 52.02 | 70.22 |
+| Instrumental accompaniment @ +0 dB TBR | 84.58 | **90.19** | 44.38 | 71.39 | 53.93 | 33.81 | 55.19 | 32.61 | 55.33 |
+| Instrumental accompaniment @ -5 dB TBR | 61.00 | **78.79** | 28.65 | 47.15 | 41.60 | 18.20 | 29.65 | 18.07 | 37.49 |
 
 ## Appendix C. Full per-condition voiced retention (%)
 
-| Condition | AstraF0 | SwiftF0 | FCPE (CUDA GPU) | Nebula (Rust AVX) | Praat | SHS | RAPT | SWIPE |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| rate -4 st | **98.7** | 97.5 | 96.5 | 96.4 | 96.6 | 94.1 | 97.4 | 91.1 |
-| rate -2 st | **98.7** | 97.8 | 96.8 | 97.0 | 96.9 | 93.8 | 97.8 | 92.2 |
-| rate -1 st | **98.6** | 98.0 | 97.0 | 97.3 | 97.8 | 94.7 | 97.7 | 92.0 |
-| rate +1 st | **98.7** | 97.8 | 97.0 | 97.4 | 98.2 | 95.0 | 97.5 | 92.0 |
-| rate +2 st | **98.7** | 98.0 | 97.4 | 96.7 | 97.9 | 92.4 | 97.3 | 92.9 |
-| rate +4 st | **98.4** | 97.6 | 96.7 | 95.4 | 97.8 | 93.5 | 96.6 | 92.7 |
-| reversal | 98.3 | **99.3** | 96.7 | 98.8 | 99.2 | 98.7 | 95.0 | 94.5 |
-| reverse + -2 st | **98.1** | 97.6 | 95.6 | 96.7 | 96.9 | 93.7 | 95.5 | 91.7 |
-| reverse + +2 st | **97.8** | 97.8 | 96.0 | 96.3 | 97.6 | 92.0 | 94.9 | 90.1 |
-| White noise @ +20 dB TBR | **99.3** | 98.7 | 96.8 | 93.3 | 97.3 | 91.3 | 95.7 | 88.0 |
-| White noise @ +10 dB TBR | **98.8** | 98.2 | 94.9 | 89.5 | 83.5 | 80.6 | 81.7 | 76.5 |
-| White noise @ +5 dB TBR | **98.3** | 97.5 | 94.0 | 85.0 | 63.9 | 66.5 | 63.6 | 61.7 |
-| White noise @ +0 dB TBR | **97.8** | 95.8 | 91.4 | 76.5 | 32.2 | 41.4 | 29.5 | 41.1 |
-| White noise @ -5 dB TBR | **96.6** | 89.6 | 82.9 | 59.1 | 5.3 | 11.7 | 2.6 | 14.4 |
-| Pink noise @ +20 dB TBR | **99.1** | 98.1 | 96.5 | 90.9 | 98.4 | 92.6 | 97.2 | 87.8 |
-| Pink noise @ +10 dB TBR | **98.3** | 96.7 | 95.0 | 83.3 | 89.5 | 85.5 | 87.9 | 72.2 |
-| Pink noise @ +5 dB TBR | **97.7** | 95.0 | 92.4 | 73.6 | 76.3 | 76.6 | 75.2 | 53.8 |
-| Pink noise @ +0 dB TBR | **96.3** | 89.8 | 86.4 | 58.0 | 53.7 | 60.2 | 50.7 | 26.7 |
-| Pink noise @ -5 dB TBR | **93.2** | 76.9 | 70.7 | 38.5 | 20.7 | 33.9 | 14.7 | 7.0 |
-| Competing speech @ +20 dB TBR | **99.2** | 98.7 | 96.4 | 94.4 | 98.5 | 96.3 | 98.9 | 91.3 |
-| Competing speech @ +10 dB TBR | **97.8** | 97.7 | 89.3 | 90.8 | 93.6 | 92.3 | 97.8 | 86.3 |
-| Competing speech @ +5 dB TBR | 95.0 | **97.0** | 83.8 | 88.3 | 89.2 | 89.3 | 96.6 | 85.2 |
-| Competing speech @ +0 dB TBR | 88.0 | **95.6** | 79.0 | 86.2 | 83.7 | 85.2 | 93.5 | 80.6 |
-| Competing speech @ -5 dB TBR | 77.5 | **92.8** | 76.0 | 83.9 | 78.2 | 82.0 | 89.3 | 76.1 |
-| Instrumental accompaniment @ +20 dB TBR | **99.0** | 98.0 | 93.9 | 94.7 | 98.3 | 96.5 | 98.7 | 96.1 |
-| Instrumental accompaniment @ +10 dB TBR | 98.1 | 97.5 | 84.6 | 93.0 | 94.1 | 92.7 | **98.5** | 91.8 |
-| Instrumental accompaniment @ +5 dB TBR | 97.6 | 97.2 | 77.7 | 91.5 | 91.1 | 88.3 | **98.6** | 89.6 |
-| Instrumental accompaniment @ +0 dB TBR | 97.2 | 97.7 | 69.9 | 89.4 | 89.5 | 82.1 | **98.5** | 81.2 |
-| Instrumental accompaniment @ -5 dB TBR | 96.5 | 98.2 | 64.3 | 87.4 | 89.6 | 79.1 | **98.7** | 74.7 |
+| Condition | AstraF0 | RMVPE (CUDA GPU) | SwiftF0 | FCPE (CUDA GPU) | Nebula (Rust AVX) | Praat | SHS | RAPT | SWIPE |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| rate -4 st | **98.7** | 96.1 | 97.5 | 96.5 | 96.4 | 96.6 | 94.1 | 97.4 | 91.1 |
+| rate -2 st | **98.7** | 97.4 | 97.8 | 96.8 | 97.0 | 96.9 | 93.8 | 97.8 | 92.2 |
+| rate -1 st | **98.6** | 97.4 | 98.0 | 97.0 | 97.3 | 97.8 | 94.7 | 97.7 | 92.0 |
+| rate +1 st | **98.7** | 97.6 | 97.8 | 97.0 | 97.4 | 98.2 | 95.0 | 97.5 | 92.0 |
+| rate +2 st | **98.7** | 97.6 | 98.0 | 97.4 | 96.7 | 97.9 | 92.4 | 97.3 | 92.9 |
+| rate +4 st | **98.4** | 96.9 | 97.6 | 96.7 | 95.4 | 97.8 | 93.5 | 96.6 | 92.7 |
+| reversal | 98.3 | 96.2 | **99.3** | 96.7 | 98.8 | 99.2 | 98.7 | 95.0 | 94.5 |
+| reverse + -2 st | **98.1** | 95.3 | 97.6 | 95.6 | 96.7 | 96.9 | 93.7 | 95.5 | 91.7 |
+| reverse + +2 st | **97.8** | 95.6 | 97.8 | 96.0 | 96.3 | 97.6 | 92.0 | 94.9 | 90.1 |
+| White noise @ +20 dB TBR | **99.3** | 98.8 | 98.7 | 96.8 | 93.3 | 97.3 | 91.3 | 95.7 | 88.0 |
+| White noise @ +10 dB TBR | **98.8** | 98.0 | 98.2 | 94.9 | 89.5 | 83.5 | 80.6 | 81.7 | 76.5 |
+| White noise @ +5 dB TBR | **98.3** | 96.9 | 97.5 | 94.0 | 85.0 | 63.9 | 66.5 | 63.6 | 61.7 |
+| White noise @ +0 dB TBR | **97.8** | 95.2 | 95.8 | 91.4 | 76.5 | 32.2 | 41.4 | 29.5 | 41.1 |
+| White noise @ -5 dB TBR | **96.6** | 90.7 | 89.6 | 82.9 | 59.1 | 5.3 | 11.7 | 2.6 | 14.4 |
+| Pink noise @ +20 dB TBR | **99.1** | 98.4 | 98.1 | 96.5 | 90.9 | 98.4 | 92.6 | 97.2 | 87.8 |
+| Pink noise @ +10 dB TBR | **98.3** | 96.8 | 96.7 | 95.0 | 83.3 | 89.5 | 85.5 | 87.9 | 72.2 |
+| Pink noise @ +5 dB TBR | **97.7** | 94.8 | 95.0 | 92.4 | 73.6 | 76.3 | 76.6 | 75.2 | 53.8 |
+| Pink noise @ +0 dB TBR | **96.3** | 90.3 | 89.8 | 86.4 | 58.0 | 53.7 | 60.2 | 50.7 | 26.7 |
+| Pink noise @ -5 dB TBR | **93.2** | 81.1 | 76.9 | 70.7 | 38.5 | 20.7 | 33.9 | 14.7 | 7.0 |
+| Competing speech @ +20 dB TBR | **99.2** | 96.6 | 98.7 | 96.4 | 94.4 | 98.5 | 96.3 | 98.9 | 91.3 |
+| Competing speech @ +10 dB TBR | **97.8** | 91.3 | 97.7 | 89.3 | 90.8 | 93.6 | 92.3 | 97.8 | 86.3 |
+| Competing speech @ +5 dB TBR | 95.0 | 86.8 | **97.0** | 83.8 | 88.3 | 89.2 | 89.3 | 96.6 | 85.2 |
+| Competing speech @ +0 dB TBR | 88.0 | 82.9 | **95.6** | 79.0 | 86.2 | 83.7 | 85.2 | 93.5 | 80.6 |
+| Competing speech @ -5 dB TBR | 77.5 | 78.8 | **92.8** | 76.0 | 83.9 | 78.2 | 82.0 | 89.3 | 76.1 |
+| Instrumental accompaniment @ +20 dB TBR | **99.0** | 96.4 | 98.0 | 93.9 | 94.7 | 98.3 | 96.5 | 98.7 | 96.1 |
+| Instrumental accompaniment @ +10 dB TBR | 98.1 | 92.2 | 97.5 | 84.6 | 93.0 | 94.1 | 92.7 | **98.5** | 91.8 |
+| Instrumental accompaniment @ +5 dB TBR | 97.6 | 88.0 | 97.2 | 77.7 | 91.5 | 91.1 | 88.3 | **98.6** | 89.6 |
+| Instrumental accompaniment @ +0 dB TBR | 97.2 | 81.6 | 97.7 | 69.9 | 89.4 | 89.5 | 82.1 | **98.5** | 81.2 |
+| Instrumental accompaniment @ -5 dB TBR | 96.5 | 73.2 | 98.2 | 64.3 | 87.4 | 89.6 | 79.1 | **98.7** | 74.7 |
 

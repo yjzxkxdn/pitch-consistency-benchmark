@@ -1,7 +1,7 @@
 {
   "schema": "pcb-environment-v1",
-  "benchmark_version": "1.1.0",
-  "captured_utc": "2026-12-26T16:58:06.014847+00:00",
+  "benchmark_version": "1.2.0",
+  "captured_utc": "2026-12-26T17:45:36.324943+00:00",
   "system": {
     "platform": "Windows-11-10.0.26300-SP0",
     "machine": "AMD64",
@@ -30,7 +30,8 @@
     "joblib": "1.4.2",
     "torchfcpe": "0.0.4",
     "swift-f0": "0.3.0",
-    "onnxruntime": "1.32.0"
+    "onnxruntime": "1.32.0",
+    "rmvpe_adapter": "official pitch-benchmark v2.1 E2E0 architecture (in external upstream snapshot)"
   },
   "artifacts": {
     "dataset_eval_tar": {
@@ -57,6 +58,11 @@
       "path": "swift_f0/model.onnx (bundled wheel artefact; not redistributed)",
       "sha256": "6385e8c2ebc3872e82c9ff5946228de44cd3be77a750ea53698b7dbfe94b0a22",
       "bytes": 135090
+    },
+    "rmvpe_official_weights": {
+      "path": "rmvpe/rmvpe.pt (official lj1995 checkpoint; local external artefact; not redistributed)",
+      "sha256": "6d62215f4306e3ca278246188607209f09af3dc77ed4232efdd069798c4ec193",
+      "bytes": 181184272
     }
   },
   "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
@@ -74,12 +80,14 @@
       "astra": 3,
       "praat": 2,
       "rapt": 2,
-      "shs": 2
+      "shs": 2,
+      "rmvpe": 2
     },
     "trackers_evaluated": [
       "astra",
       "nebula",
       "fcpe",
+      "rmvpe",
       "swift",
       "praat",
       "rapt",
@@ -91,18 +99,28 @@
       "harvest",
       "pyin"
     ],
-    "execution_note": "Isolated per-tracker worker pools; FCPE on CUDA GPU float32 one worker; SwiftF0 ONNX CPU one thread with two workers; all published cells have error_count=0 and 251 clips.",
+    "execution_note": "Isolated per-tracker worker pools; FCPE on CUDA GPU float32 one worker; RMVPE on CUDA GPU float32 with verified official checkpoint and two workers; SwiftF0 ONNX CPU one thread with two workers; all published cells have error_count=0 and 251 clips.",
     "new_tracker_run_wall": {
       "fcpe": "[pcb run finished] elapsed=223.9s failures=0",
-      "swift": "[pcb run finished] elapsed=664.6s failures=0"
+      "swift": "[pcb run finished] elapsed=664.6s failures=0",
+      "rmvpe": "[pcb run finished] elapsed=406.8s failures=0 (2 workers)"
     },
     "new_tracker_baseline_elapsed_s": {
       "fcpe": 18.283,
-      "swift": 33.884
+      "swift": 33.884,
+      "rmvpe": 32.558
+    },
+    "rmvpe_run_workers": 2,
+    "new_tracker_probe_cell_elapsed_s": {
+      "median": 26.735,
+      "min": 22.301,
+      "max": 37.852,
+      "sum": 781.171,
+      "note": "Includes probe rendering/alignment overhead and inference; measured by pcb run --trackers rmvpe --workers 2."
     }
   },
   "final_results": {
-    "trackers": 8,
+    "trackers": 9,
     "probe_cells_per_tracker": 29,
     "clean_control_cells_per_tracker": 1,
     "source_clips": 251,
@@ -120,6 +138,14 @@
       "clip": "Vocadito/0000006",
       "voiced_mask_identical": true,
       "max_cent_difference": 0.11106307287687528
+    },
+    "rmvpe_gpu_smoke_reference_cpu_comparison": {
+      "clip": "Vocadito/0000006",
+      "frames": 321,
+      "voiced_frames": 252,
+      "voiced_mask_identical": true,
+      "max_cent_difference": 0.009456246829596594,
+      "median_cent_difference": 0.0005534957559141715
     }
   }
 }

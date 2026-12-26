@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.2.0",
+  "tracker": "rmvpe",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 32.558,
+  "timestamp_utc": "2026-12-26T17:40:11.444372+00:00",
+  "npz_sha256": "54e6ee3292ec7bd300043e545d870cb13d26fe6effe9facc118663e588efa064",
+  "metadata": {
+    "id": "rmvpe",
+    "display": "RMVPE (CUDA GPU)",
+    "family": "neural",
+    "release": "lj1995 RMVPE rmvpe.pt (SHA-256 6d62215f...c4ec193)",
+    "operating_point": "official pitch-benchmark v2.1 RMVPE adapter: E2E0 DeepU-Net+BiGRU, 10 ms native frames, band mask 32.7-1200 Hz, local weighted-average cents decoder, official default aligned-periodicity threshold 0.425 (>=), linear alignment; CUDA float32 forward pass and mel frontend on GPU",
+    "source": "algorithms.rmvpe.E2E0 loaded from the official checkpoint on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126)",
+    "evaluated": true
+  }
+}

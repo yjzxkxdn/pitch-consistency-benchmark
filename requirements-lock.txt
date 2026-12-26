@@ -12,6 +12,8 @@ torchaudio==2.6.0+cu126
 torchfcpe==0.0.4
 swift-f0==0.3.0
 onnxruntime==1.32.0
+# RMVPE uses the existing torch/torchaudio/librosa stack through the official
+# pitch-benchmark v2.1 E2E0 implementation; its checkpoint is an external artefact.
 # Classical trackers / optional adapters
 librosa==0.10.2.post1
 pyworld==0.3.5
@@ -28,4 +30,3 @@ pytest==8.3.3
 #   AstraF0 snapshot f1b4d62 (weights astraf0.pt)
 #   Nebula Rust AVX DLL (user-provided, AVX required, no fallback)
 # Not redistributed: dataset audio and tracker weights.
-

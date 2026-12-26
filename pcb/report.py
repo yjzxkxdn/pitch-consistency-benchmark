@@ -556,7 +556,7 @@ def _build_markdown(summary: dict, fig_links: dict[str, str], results_dir: Path)
             fnum(np.mean([c["octave_up_pct"] + c["octave_down_pct"] for c in allc]), 2),
         ])
     A(md_table(rows, ["Tracker", "Cond. @50c (%)", "Voiced retention (%)", "Unvoiced retention (%)",
-                      "Voicing agreement (%)", "Median |δ| (c)", "P95 |δ| (c)", "Signed bias (c)",
+                      "Voicing agreement (%)", "Median \\|δ\\| (c)", "P95 \\|δ\\| (c)", "Signed bias (c)",
                       "Octave inconsistency (%)"]))
     A("")
     A("### 3.3 Per-corpus PCB Score (%)")
@@ -784,7 +784,7 @@ def _build_markdown(summary: dict, fig_links: dict[str, str], results_dir: Path)
     A("")
     A("**Artifacts**: `results/cells/<tracker>/<condition>.json` (per-clip counts and diagnostics), "
       "`results/baselines/` (frozen clean outputs), `results/summary.json`, `results/tables/*.csv`, "
-      "`reports/figures/*.png|svg`, `data/source_manifest.json`, `data/design.json`.")
+      "`reports/figures/*.png|svg`, `data/source_manifest.json` (including its embedded `design` block).")
     A("")
     A("**Citation / attribution**: If you use this benchmark, cite the source corpus lars76/pitch-benchmark "
       "v2.1 and the trackers' original publications. The PCB code is released under the MIT License; the "

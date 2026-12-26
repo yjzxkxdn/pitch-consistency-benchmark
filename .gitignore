@@ -10,3 +10,4 @@ dist/
 build/
 *.egg-info/
 results/logs/
+third_party/

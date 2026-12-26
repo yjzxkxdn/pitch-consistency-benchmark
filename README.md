@@ -1,6 +1,6 @@
 # Pitch Consistency Benchmark (PCB)
 
-**Version 1.1.0** · annotation-free · metamorphic / equivariance & robustness evaluation for monophonic F0 trackers
+**Version 1.2.0** · annotation-free · metamorphic / equivariance & robustness evaluation for monophonic F0 trackers
 
 PCB asks a different question from accuracy benchmarks: **does a tracker's own clean F0 output change according to physics when the audio is transformed in a way with a known F0 action, and does it stay stable under noise and accompaniment?** No reference pitch labels are used for scoring. It reuses the clean test split of [lars76/pitch-benchmark v2.1](https://github.com/lars76/pitch-benchmark): **10 corpora, 251 clips, 27.3 minutes, 16 kHz mono**.
 
@@ -11,6 +11,7 @@ PCB asks a different question from accuracy benchmarks: **does a tracker's own c
 | Tracker | **PCB Score ↑ [95% CI]** | GEI ↑ [95% CI] | ISI ↑ [95% CI] | Rate avg ↑ | Reversal ↑ | Noise avg ↑ | Competing speech ↑ | Music accomp. ↑ | Clean voiced coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **AstraF0** | **91.93 [91.53, 92.28]** | 96.50 [96.06, 96.86] | 87.36 [86.78, 87.94] | 97.7 | 94.7 | 95.1 | 73.6 | 85.6 | 60.7% |
+| **RMVPE (CUDA GPU)** | **90.46 [89.91, 90.94]** | 95.88 [95.43, 96.25] | 85.05 [84.28, 85.75] | 96.5 | 95.2 | 92.8 | 73.2 | 81.4 | 56.9% |
 | **SwiftF0** | **89.71 [89.25, 90.14]** | 97.09 [96.79, 97.33] | 82.34 [81.57, 83.07] | 96.9 | 99.1 | 92.2 | 84.3 | 60.7 | 57.6% |
 | **FCPE (CUDA GPU)** | **87.56 [86.76, 88.21]** | 96.02 [95.53, 96.43] | 79.10 [77.87, 80.11] | 96.4 | 96.3 | 88.9 | 74.4 | 64.3 | 56.3% |
 | **Nebula (Rust AVX)** | **80.54 [79.58, 81.52]** | 93.98 [93.04, 94.84] | 67.11 [65.88, 68.39] | 93.6 | 97.4 | 70.3 | 68.5 | 59.3 | 64.7% |
@@ -36,8 +37,8 @@ PCB asks a different question from accuracy benchmarks: **does a tracker's own c
 
 ### Key findings
 
-- **Overall consistency ranking (PCB Score):** AstraF0 (91.93%) > SwiftF0 (89.71%) > FCPE (CUDA GPU) (87.56%) > Nebula (Rust AVX) (80.54%) > Praat (78.83%) > SHS (77.62%) > RAPT (74.14%) > SWIPE (70.85%).
-- **Paired bootstrap significance:** 28 of 28 pairwise PCB comparisons are significant after max-|t| multiple-comparison correction; full simultaneous intervals are in the report and `results/tables/pairwise.csv`.
+- **Overall consistency ranking (PCB Score):** AstraF0 (91.93%) > RMVPE (CUDA GPU) (90.46%) > SwiftF0 (89.71%) > FCPE (CUDA GPU) (87.56%) > Nebula (Rust AVX) (80.54%) > Praat (78.83%) > SHS (77.62%) > RAPT (74.14%) > SWIPE (70.85%).
+- **Paired bootstrap significance:** 36 of 36 pairwise PCB comparisons are significant after max-|t| multiple-comparison correction; full simultaneous intervals are in the report and `results/tables/pairwise.csv`.
 - **Geometric equivariance:** highest SwiftF0 (97.1% E2E@50); lowest SWIPE (85.0%).
 - **Time-reversal equivariance:** highest SwiftF0 (99.1% E2E@50); lowest RAPT (89.4%).
 - **Noise stability:** highest AstraF0 (95.1% E2E@50); lowest SWIPE (50.6%).
@@ -72,6 +73,7 @@ PCB asks a different question from accuracy benchmarks: **does a tracker's own c
 | Tracker | Family | Release / source | Fixed operating point |
 |---|---|---|---|
 | AstraF0 | neural | KdaiP/AstraF0 main f1b4d62 | provider default threshold 0.06 (>), period_weight=0.0; confidence linearly aligned to 16 ms |
+| RMVPE (CUDA GPU) | neural | lj1995 RMVPE rmvpe.pt (SHA-256 6d62215f...c4ec193) | official pitch-benchmark v2.1 RMVPE adapter: E2E0 DeepU-Net+BiGRU, 10 ms native frames, band mask 32.7-1200 Hz, local weighted-average cents decoder, official default aligned-periodicity threshold 0.425 (>=), linear alignment; CUDA float32 forward pass and mel frontend on GPU |
 | SwiftF0 | lightweight neural | swift-f0 0.3.0 (ONNX Runtime 1.32.0) | official pitch-benchmark v2.1 SwiftF0 adapter: SAMPLE_RATE 16 kHz, ONNX CPU threads=1, default aligned-confidence threshold 0.50; linear confidence alignment |
 | FCPE (CUDA GPU) | neural | torchfcpe 0.0.4 bundled fcpe_c_v001.pt | official pitch-benchmark v2.1 FCPE adapter: local_argmax decoder, band mask 32.7-1200 Hz, default aligned-confidence threshold 0.50; CUDA float32 forward pass and mel frontend on GPU; linear confidence alignment |
 | Nebula (Rust AVX) | probabilistic DSP | nebula-win-x64-avx | native binary voiced decision (Hz>0); no confidence; nearest-neighbour alignment |
@@ -90,7 +92,7 @@ python -m pip install -e .
 python -m pip install -e '.[classical]'
 ```
 
-AstraF0 and the externally supplied Nebula Rust AVX DLL are external artefacts (hashes in `environment.json`). FCPE runs the official adapter's bundled `torchfcpe` model on CUDA GPU in float32; SwiftF0 runs the package's ONNX model on CPU with one thread. Set `PCB_ASTRA_SRC`, `PCB_NEBULA_DLL`, `PCB_PITCH_BENCHMARK_SRC` and `PCB_DATASET` if paths differ from the local defaults. Get the original audio from Hugging Face `lars1234/pitch-benchmark` (`eval.tar`, research-only).
+AstraF0, the externally supplied Nebula Rust AVX DLL and the official RMVPE checkpoint are external artefacts (hashes in `environment.json`). FCPE runs the official adapter's bundled `torchfcpe` model on CUDA GPU in float32; SwiftF0 runs the package's ONNX model on CPU with one thread. RMVPE runs the official pitch-benchmark v2.1 E2E0 architecture and decoding rules on CUDA GPU in float32 with the separately downloaded, SHA-256-verified checkpoint; no weights are redistributed. Place the RMVPE checkpoint at `third_party/rmvpe/rmvpe.pt` or set `PCB_RMVPE_WEIGHTS` to its path. Set `PCB_ASTRA_SRC`, `PCB_NEBULA_DLL`, `PCB_PITCH_BENCHMARK_SRC` and `PCB_DATASET` if paths differ from the local defaults. Get the original audio from Hugging Face `lars1234/pitch-benchmark` (`eval.tar`, research-only).
 
 ## Reproduce
 
@@ -100,6 +102,7 @@ python -m pcb manifest
 # run trackers in isolated pools (cached baselines/cells are skipped)
 python -m pcb run --trackers fcpe --workers 1      # CUDA GPU (FP32)
 python -m pcb run --trackers swift --workers 2     # ONNX Runtime CPU
+python -m pcb run --trackers rmvpe --workers 2    # CUDA GPU (FP32), official RMVPE checkpoint
 python -m pcb run --trackers nebula --workers 6
 python -m pcb run --trackers swipe --workers 2
 python -m pcb run --trackers astra --workers 3
@@ -117,7 +120,7 @@ Or `scripts/run_full.ps1` / `scripts/run_full.sh`. Results resume from completed
 
 ```
 pcb/                  reference implementation (config, manifest, transforms, adapters, metrics, runner, scoring, report)
-data/                 source_manifest.json (251 clip hashes), design.json (frozen protocol)
+data/                 source_manifest.json (251 clip hashes; embedded frozen protocol design)
 results/              cells/<tracker>/<condition>.json, baselines/*.npz, summary.json, tables/*.csv
 reports/              REPORT.md, report.html, figures/*.png|svg
 tests/                23 automated tests
@@ -139,5 +142,5 @@ CHANGELOG.md
 
 ## Citation and license
 
-PCB code: MIT (`LICENSE`). The source audio retains CC BY-NC-SA 4.0 (research-only) and is not redistributed. AstraF0, Nebula, Praat/Parselmouth, WORLD/pyworld, SPro/PySPTK, librosa and official wrappers retain their own licenses; see `THIRD_PARTY.md`. If you use the benchmark, cite pitch-benchmark v2.1 and the evaluated trackers; metadata is in `CITATION.cff`. To propose a new tracker, implement the adapter interface and submit a results cell set with a fixed default operating point; do not tune on the probe grid.
+PCB code: MIT (`LICENSE`). The source audio retains CC BY-NC-SA 4.0 (research-only) and is not redistributed. AstraF0, Nebula, RMVPE, Praat/Parselmouth, WORLD/pyworld, SPro/PySPTK, librosa and official wrappers retain their own licenses; see `THIRD_PARTY.md`. If you use the benchmark, cite pitch-benchmark v2.1 and the evaluated trackers; metadata is in `CITATION.cff`. To propose a new tracker, implement the adapter interface and submit a results cell set with a fixed default operating point; do not tune on the probe grid.
 
