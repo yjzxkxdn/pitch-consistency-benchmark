@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Pitch Consistency Benchmark (PCB): annotation-free equivariance and interference-stability evaluation for monophonic F0 trackers"
+message: "If you use this benchmark, please cite it and the original pitch-benchmark dataset (lars76/pitch-benchmark v2.1)."
+type: software
+version: 1.1.0
+date-released: "2026-12-27"
+authors:
+  - name: "Pitch Consistency Benchmark contributors"
+license: MIT
+keywords:
+  - pitch tracking
+  - F0 estimation
+  - metamorphic testing
+  - equivariance
+  - robustness
+  - benchmark
+repository-code: "https://github.com/yjzxkxdn/pitch-consistency-benchmark"
+abstract: >-
+  A label-free metamorphic benchmark measuring whether monophonic F0 trackers
+  transport their own clean trajectory consistently under direct playback-rate
+  resampling and time reversal, and remain stable under additive noise,
+  competing speech and instrumental accompaniment. Evaluated on the clean test
+  split of pitch-benchmark v2.1.
+references:
+  - type: dataset
+    title: "pitch-benchmark v2.1 evaluation dataset"
+    authors:
+      - family-names: "Nieradzik"
+        given-names: "Lars"
+    repository: "https://huggingface.co/datasets/lars1234/pitch-benchmark"
+    notes: "CC BY-NC-SA 4.0, research use only"
+

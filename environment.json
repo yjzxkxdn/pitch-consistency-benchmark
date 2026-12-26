@@ -1,0 +1,125 @@
+{
+  "schema": "pcb-environment-v1",
+  "benchmark_version": "1.1.0",
+  "captured_utc": "2026-12-26T16:58:06.014847+00:00",
+  "system": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H (14 cores / 20 logical threads in this environment)",
+    "python": "3.12.7 | packaged by conda-forge | (main, Oct  4 2024, 15:47:54) [MSC v.1941 64 bit (AMD64)]",
+    "executable": "python (conda environment study12; local absolute path omitted)"
+  },
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "soundfile": "0.13.1",
+    "torch": "2.6.0+cu126",
+    "torchaudio": "2.6.0+cu126",
+    "librosa": "0.10.2.post1",
+    "pyworld": "0.3.5",
+    "pysptk": "1.0.1",
+    "parselmouth": "not-installed-metadata",
+    "matplotlib": "3.11.2",
+    "pandas": "2.2.3",
+    "pytest": "8.3.3",
+    "markdown": "3.7",
+    "numba": "0.61.0",
+    "resampy": "0.4.3",
+    "soxr": "0.5.0.post1",
+    "joblib": "1.4.2",
+    "torchfcpe": "0.0.4",
+    "swift-f0": "0.3.0",
+    "onnxruntime": "1.32.0"
+  },
+  "artifacts": {
+    "dataset_eval_tar": {
+      "path": "lars76/pitch-benchmark v2.1 eval.tar (local dataset; not redistributed)",
+      "sha256": "f4de960de53c1b8d069ade901b8145c0ccc311bd3760b613bd32474fa8b3a374",
+      "bytes": 394250240
+    },
+    "nebula_dll": {
+      "path": "nebula-win-x64-avx/nebula.dll (local external artefact; not redistributed)",
+      "sha256": "42c37273c7670d625fe39a88d8af3da367c184222f6778c24e2d251e89577490",
+      "bytes": 345088
+    },
+    "astra_weights": {
+      "path": "AstraF0/astraf0/astraf0.pt (local upstream snapshot; not redistributed)",
+      "sha256": "439ea8a8d2b98ae8b58ac2ea72cbe0ece6b260b7a388293943bd68bd4edbf3c1",
+      "bytes": 4335412
+    },
+    "fcpe_torchfcpe_bundled_weights": {
+      "path": "torchfcpe/assets/fcpe_c_v001.pt (bundled wheel artefact; not redistributed)",
+      "sha256": "b9aeaeb673436eeda50ceafd632aa681aa63417e52eae4207503d180c9b10015",
+      "bytes": 43363260
+    },
+    "swiftf0_bundled_model": {
+      "path": "swift_f0/model.onnx (bundled wheel artefact; not redistributed)",
+      "sha256": "6385e8c2ebc3872e82c9ff5946228de44cd3be77a750ea53698b7dbfe94b0a22",
+      "bytes": 135090
+    }
+  },
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "runner": {
+    "accuracy_not_measured": true,
+    "labels_used_for_scoring": false,
+    "numpy_blas_threads": 1,
+    "torch_threads": 1,
+    "nebula_internal_threads": "Rust AVX DLL internal pool (unchanged; no environment override)",
+    "workers": {
+      "fcpe": 1,
+      "swift": 2,
+      "nebula": 6,
+      "swipe": 2,
+      "astra": 3,
+      "praat": 2,
+      "rapt": 2,
+      "shs": 2
+    },
+    "trackers_evaluated": [
+      "astra",
+      "nebula",
+      "fcpe",
+      "swift",
+      "praat",
+      "rapt",
+      "swipe",
+      "shs"
+    ],
+    "trackers_optional_not_evaluated": [
+      "dio",
+      "harvest",
+      "pyin"
+    ],
+    "execution_note": "Isolated per-tracker worker pools; FCPE on CUDA GPU float32 one worker; SwiftF0 ONNX CPU one thread with two workers; all published cells have error_count=0 and 251 clips.",
+    "new_tracker_run_wall": {
+      "fcpe": "[pcb run finished] elapsed=223.9s failures=0",
+      "swift": "[pcb run finished] elapsed=664.6s failures=0"
+    },
+    "new_tracker_baseline_elapsed_s": {
+      "fcpe": 18.283,
+      "swift": 33.884
+    }
+  },
+  "final_results": {
+    "trackers": 8,
+    "probe_cells_per_tracker": 29,
+    "clean_control_cells_per_tracker": 1,
+    "source_clips": 251,
+    "bootstrap_replicates": 20000,
+    "all_cells_complete": true,
+    "clip_errors": 0
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "total_memory_bytes": 8589410304,
+    "cuda_version": "12.6",
+    "torch_cuda_available": true,
+    "device_index": 0,
+    "fcpe_gpu_smoke_reference_cpu_comparison": {
+      "clip": "Vocadito/0000006",
+      "voiced_mask_identical": true,
+      "max_cent_difference": 0.11106307287687528
+    }
+  }
+}

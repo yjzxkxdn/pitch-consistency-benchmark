@@ -1,0 +1,4258 @@
+<!doctype html>
+<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Pitch Consistency Benchmark v1.1.0 — Report</title><style>
+:root { --fg:#1b1f24; --muted:#57606a; --bg:#ffffff; --accent:#0b5cad; --border:#d0d7de; --soft:#f6f8fa; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       color:var(--fg); background:var(--bg); line-height:1.62; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 2.2rem 1.6rem 4rem; }
+h1 { font-size: 2rem; letter-spacing:-.02em; margin-bottom:.2rem; }
+h2 { font-size:1.45rem; margin-top:2.4rem; padding-bottom:.35rem; border-bottom:1px solid var(--border); }
+h3 { font-size:1.13rem; margin-top:1.7rem; }
+p, li { font-size:.96rem; }
+blockquote { border-left:4px solid var(--accent); background:var(--soft); margin:1.1rem 0; padding:.7rem 1rem; color:#24313f; }
+table { border-collapse: collapse; width:100%; margin: .8rem 0 1.2rem; font-size:.86rem; display:block; overflow-x:auto; }
+th, td { padding:.36rem .52rem; border-bottom:1px solid #e5e9ed; text-align:right; white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; }
+th { background:var(--soft); position:sticky; top:0; font-weight:650; }
+tr:nth-child(even) td { background:#fbfcfd; }
+code { background:var(--soft); padding:.08rem .3rem; border-radius:4px; font-size:.86em; }
+pre { background:#0d1117; color:#e6edf3; padding:1rem; border-radius:8px; overflow-x:auto; font-size:.84rem; }
+pre code { background:transparent; padding:0; }
+img { max-width:100%; height:auto; display:block; margin:1rem auto .3rem; border:1px solid var(--border); border-radius:6px; }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+.meta { color:var(--muted); font-size:.88rem; margin-bottom:1rem; }
+@media print { .wrap { max-width: none; } table { display:table; font-size:.72rem; } img { page-break-inside:avoid; } }
+</style></head><body><div class='wrap'><h1 id="pitch-consistency-benchmark-report-v110">Pitch Consistency Benchmark — Report (v1.1.0)</h1>
+<p><em>Generated 2026-12-26 17:09 UTC from the frozen result cells in <code>results/</code>.</em></p>
+<blockquote>
+<p><strong>What this benchmark measures.</strong> PCB measures <strong>consistency / equivariance</strong>, not pitch accuracy. It asks whether a tracker's own clean output is transported according to known physical laws when the audio is directly resampled or reversed, and whether that output stays stable when noise, competing speech or instrumental music is added. No reference pitch labels are used for scoring. The benchmark reuses only the official clean test audio of lars76/pitch-benchmark v2.1. An extractor that is stably wrong (for example, all-unvoiced or constant) can look consistent; clean voiced coverage is reported separately and degenerate no-output trackers are flagged, but PCB is a complement to, not a replacement for, an annotated accuracy benchmark.</p>
+</blockquote>
+<h2 id="abstract">Abstract</h2>
+<p>We introduce an annotation-free <strong>metamorphic consistency benchmark</strong> built on the 251 clean test clips (10 corpora, 27.3 min, 16 kHz mono) of pitch-benchmark v2.1. Direct band-limited resampling (six symmetric playback-rate shifts) and time reversal probe mathematical equivariance of a tracker's own F0 trajectory; additive white/pink noise, competing speech and instrumental accompaniment at five target-to-background ratios probe stability under interference. Eight publicly available trackers covering neural, probabilistic and classical signal-processing families are evaluated at fixed provider/default operating points. The co-headline <strong>PCB Score</strong> is the balanced mean of the Geometric Equivariance Index (GEI) and the Interference Stability Index (ISI), with paired clip-cluster bootstrap 95% confidence intervals (20,000 replicates) and multiple-comparison-adjusted pairwise dominance.</p>
+<h2 id="results-at-a-glance">Results at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th style="text-align: right;">Tracker</th>
+<th style="text-align: right;">PCB Score [95% CI]</th>
+<th style="text-align: right;">GEI [95% CI]</th>
+<th style="text-align: right;">ISI [95% CI]</th>
+<th style="text-align: right;">Rate avg</th>
+<th style="text-align: right;">Reversal</th>
+<th style="text-align: right;">Noise avg</th>
+<th style="text-align: right;">Speech</th>
+<th style="text-align: right;">Music</th>
+<th style="text-align: right;">Clean voiced coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">AstraF0</td>
+<td style="text-align: right;">91.93 [91.53, 92.28]</td>
+<td style="text-align: right;">96.50 [96.06, 96.86]</td>
+<td style="text-align: right;">87.36 [86.78, 87.94]</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">95.1</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">85.6</td>
+<td style="text-align: right;">60.7</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">SwiftF0</td>
+<td style="text-align: right;">89.71 [89.25, 90.14]</td>
+<td style="text-align: right;">97.09 [96.79, 97.33]</td>
+<td style="text-align: right;">82.34 [81.57, 83.07]</td>
+<td style="text-align: right;">96.9</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: right;">92.2</td>
+<td style="text-align: right;">84.3</td>
+<td style="text-align: right;">60.7</td>
+<td style="text-align: right;">57.6</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">FCPE (CUDA GPU)</td>
+<td style="text-align: right;">87.56 [86.76, 88.21]</td>
+<td style="text-align: right;">96.02 [95.53, 96.43]</td>
+<td style="text-align: right;">79.10 [77.87, 80.11]</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">88.9</td>
+<td style="text-align: right;">74.4</td>
+<td style="text-align: right;">64.3</td>
+<td style="text-align: right;">56.3</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">Nebula (Rust AVX)</td>
+<td style="text-align: right;">80.54 [79.58, 81.52]</td>
+<td style="text-align: right;">93.98 [93.04, 94.84]</td>
+<td style="text-align: right;">67.11 [65.88, 68.39]</td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">70.3</td>
+<td style="text-align: right;">68.5</td>
+<td style="text-align: right;">59.3</td>
+<td style="text-align: right;">64.7</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">Praat</td>
+<td style="text-align: right;">78.83 [78.29, 79.22]</td>
+<td style="text-align: right;">96.35 [96.02, 96.60]</td>
+<td style="text-align: right;">61.31 [60.44, 61.98]</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: right;">61.6</td>
+<td style="text-align: right;">70.3</td>
+<td style="text-align: right;">51.8</td>
+<td style="text-align: right;">59.3</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align: right;">SHS</td>
+<td style="text-align: right;">77.62 [76.68, 78.33]</td>
+<td style="text-align: right;">90.49 [89.51, 91.25]</td>
+<td style="text-align: right;">64.75 [63.70, 65.60]</td>
+<td style="text-align: right;">90.0</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">62.2</td>
+<td style="text-align: right;">73.7</td>
+<td style="text-align: right;">61.0</td>
+<td style="text-align: right;">63.0</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align: right;">RAPT</td>
+<td style="text-align: right;">74.14 [73.37, 74.80]</td>
+<td style="text-align: right;">89.02 [88.10, 89.79]</td>
+<td style="text-align: right;">59.27 [58.38, 60.06]</td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">89.4</td>
+<td style="text-align: right;">57.3</td>
+<td style="text-align: right;">69.8</td>
+<td style="text-align: right;">52.6</td>
+<td style="text-align: right;">59.0</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">SWIPE</td>
+<td style="text-align: right;">70.85 [69.89, 71.72]</td>
+<td style="text-align: right;">85.02 [84.00, 85.95]</td>
+<td style="text-align: right;">56.68 [55.54, 57.68]</td>
+<td style="text-align: right;">84.9</td>
+<td style="text-align: right;">90.1</td>
+<td style="text-align: right;">50.6</td>
+<td style="text-align: right;">66.7</td>
+<td style="text-align: right;">58.9</td>
+<td style="text-align: right;">64.8</td>
+</tr>
+</tbody>
+</table>
+<p>All scores are percentages (higher is better). <strong>PCB = 0.5·GEI + 0.5·ISI</strong>; GEI averages the nine geometric probes (six rate shifts, reversal, two reversal×rate probes); ISI averages the 20 interference cells (4 interference types × 5 TBR levels). Rate/reversal/noise/speech/music columns are arithmetic means of their respective E2E@50 condition rates. CI: 95% percentile interval from paired clip-cluster bootstrap. <strong>Clean voiced coverage</strong> is the percentage of valid clean frames on which a tracker emits voiced pitch; it is an activity diagnostic, not an accuracy measure, and is not part of the score.</p>
+<p><strong>End-to-end consistency @50c (E2E@50, primary endpoint).</strong> For a probe $T$ with output $E(Tx)$ and baseline $E(x)$, E2E@50 is the fraction of clean baseline voiced frames (inside the shared pitch domain) whose transported expected trajectory is matched by the probe output both in voicing and frequency within 50 cents. Dropped voicing counts as failure. This single endpoint therefore penalises pitch drift, octave changes and voicing instability together. Conditional pitch agreement among jointly voiced frames, voiced retention, unvoiced retention and octave-inconsistency rates are reported in the diagnostic tables.</p>
+<h3 id="headline-figures">Headline figures</h3>
+<p><img alt="Headline indices with paired-bootstrap 95% CI" src="figures/fig3_suite_scores.png" /></p>
+<p><img alt="Geometric equivariance vs playback-rate shift" src="figures/fig1_geometric_equivariance.png" /></p>
+<p><img alt="Interference stability curves" src="figures/fig2_interference_curves.png" /></p>
+<h2 id="key-observations">Key observations</h2>
+<ul>
+<li><strong>Headline.</strong> AstraF0 (91.93) &gt; SwiftF0 (89.71) &gt; FCPE (CUDA GPU) (87.56) &gt; Nebula (Rust AVX) (80.54) &gt; Praat (78.83) &gt; SHS (77.62) &gt; RAPT (74.14) &gt; SWIPE (70.85) on the balanced PCB Score. The spread from best to worst is 21.1 percentage points.</li>
+<li>AstraF0 vs SwiftF0: Δ = +2.21 pp; simultaneous interval [+1.63, +2.80] pp; <strong>AstraF0 beats SwiftF0</strong>.</li>
+<li>AstraF0 vs FCPE (CUDA GPU): Δ = +4.36 pp; simultaneous interval [+3.38, +5.35] pp; <strong>AstraF0 beats FCPE (CUDA GPU)</strong>.</li>
+<li>AstraF0 vs Nebula (Rust AVX): Δ = +11.38 pp; simultaneous interval [+10.03, +12.73] pp; <strong>AstraF0 beats Nebula (Rust AVX)</strong>.</li>
+<li>AstraF0 vs Praat: Δ = +13.10 pp; simultaneous interval [+12.42, +13.77] pp; <strong>AstraF0 beats Praat</strong>.</li>
+<li>AstraF0 vs SHS: Δ = +14.31 pp; simultaneous interval [+13.16, +15.45] pp; <strong>AstraF0 beats SHS</strong>.</li>
+<li>AstraF0 vs RAPT: Δ = +17.78 pp; simultaneous interval [+16.86, +18.71] pp; <strong>AstraF0 beats RAPT</strong>.</li>
+<li>AstraF0 vs SWIPE: Δ = +21.08 pp; simultaneous interval [+19.78, +22.38] pp; <strong>AstraF0 beats SWIPE</strong>.</li>
+<li>SwiftF0 vs FCPE (CUDA GPU): Δ = +2.15 pp; simultaneous interval [+1.29, +3.01] pp; <strong>SwiftF0 beats FCPE (CUDA GPU)</strong>.</li>
+<li>SwiftF0 vs Nebula (Rust AVX): Δ = +9.17 pp; simultaneous interval [+7.66, +10.68] pp; <strong>SwiftF0 beats Nebula (Rust AVX)</strong>.</li>
+<li>SwiftF0 vs Praat: Δ = +10.88 pp; simultaneous interval [+10.12, +11.65] pp; <strong>SwiftF0 beats Praat</strong>.</li>
+<li>SwiftF0 vs SHS: Δ = +12.09 pp; simultaneous interval [+10.90, +13.28] pp; <strong>SwiftF0 beats SHS</strong>.</li>
+<li>SwiftF0 vs RAPT: Δ = +15.57 pp; simultaneous interval [+14.55, +16.59] pp; <strong>SwiftF0 beats RAPT</strong>.</li>
+<li>SwiftF0 vs SWIPE: Δ = +18.86 pp; simultaneous interval [+17.53, +20.20] pp; <strong>SwiftF0 beats SWIPE</strong>.</li>
+<li>FCPE (CUDA GPU) vs Nebula (Rust AVX): Δ = +7.02 pp; simultaneous interval [+5.30, +8.73] pp; <strong>FCPE (CUDA GPU) beats Nebula (Rust AVX)</strong>.</li>
+<li>FCPE (CUDA GPU) vs Praat: Δ = +8.73 pp; simultaneous interval [+7.66, +9.80] pp; <strong>FCPE (CUDA GPU) beats Praat</strong>.</li>
+<li>FCPE (CUDA GPU) vs SHS: Δ = +9.94 pp; simultaneous interval [+8.49, +11.39] pp; <strong>FCPE (CUDA GPU) beats SHS</strong>.</li>
+<li>FCPE (CUDA GPU) vs RAPT: Δ = +13.42 pp; simultaneous interval [+12.32, +14.51] pp; <strong>FCPE (CUDA GPU) beats RAPT</strong>.</li>
+<li>FCPE (CUDA GPU) vs SWIPE: Δ = +16.71 pp; simultaneous interval [+15.29, +18.13] pp; <strong>FCPE (CUDA GPU) beats SWIPE</strong>.</li>
+<li>Nebula (Rust AVX) vs Praat: Δ = +1.71 pp; simultaneous interval [+0.28, +3.15] pp; <strong>Nebula (Rust AVX) beats Praat</strong>.</li>
+<li>Nebula (Rust AVX) vs SHS: Δ = +2.92 pp; simultaneous interval [+1.36, +4.48] pp; <strong>Nebula (Rust AVX) beats SHS</strong>.</li>
+<li>Nebula (Rust AVX) vs RAPT: Δ = +6.40 pp; simultaneous interval [+4.91, +7.89] pp; <strong>Nebula (Rust AVX) beats RAPT</strong>.</li>
+<li>Nebula (Rust AVX) vs SWIPE: Δ = +9.69 pp; simultaneous interval [+8.11, +11.28] pp; <strong>Nebula (Rust AVX) beats SWIPE</strong>.</li>
+<li>Praat vs SHS: Δ = +1.21 pp; simultaneous interval [+0.19, +2.23] pp; <strong>Praat beats SHS</strong>.</li>
+<li>Praat vs RAPT: Δ = +4.69 pp; simultaneous interval [+3.84, +5.53] pp; <strong>Praat beats RAPT</strong>.</li>
+<li>Praat vs SWIPE: Δ = +7.98 pp; simultaneous interval [+6.70, +9.26] pp; <strong>Praat beats SWIPE</strong>.</li>
+<li>SHS vs RAPT: Δ = +3.48 pp; simultaneous interval [+2.21, +4.75] pp; <strong>SHS beats RAPT</strong>.</li>
+<li>SHS vs SWIPE: Δ = +6.77 pp; simultaneous interval [+5.46, +8.09] pp; <strong>SHS beats SWIPE</strong>.</li>
+<li>RAPT vs SWIPE: Δ = +3.29 pp; simultaneous interval [+1.99, +4.60] pp; <strong>RAPT beats SWIPE</strong>.</li>
+<li><strong>Geometric equivariance</strong>: best SwiftF0 (97.1% E2E@50); lowest SWIPE (85.0%).</li>
+<li><strong>Time reversal</strong>: best SwiftF0 (99.1% E2E@50); lowest RAPT (89.4%).</li>
+<li><strong>Noise stability</strong>: best AstraF0 (95.1% E2E@50); lowest SWIPE (50.6%).</li>
+<li><strong>Competing-speech stability</strong>: best SwiftF0 (84.3% E2E@50); lowest SWIPE (66.7%).</li>
+<li><strong>Instrumental-accompaniment stability</strong>: best AstraF0 (85.6% E2E@50); lowest Praat (51.8%).</li>
+<li><strong>Interference stability</strong>: best AstraF0 (87.4% E2E@50); lowest SWIPE (56.7%).</li>
+</ul>
+<h3 id="what-the-curves-show">What the curves show</h3>
+<ul>
+<li><strong>AstraF0</strong>: rate-shift E2E@50 ranges 97.1–97.8% (all six shifts); reversal 94.7%; noise avg 95.1%, speech 73.6%, music 85.6%. Clean voiced coverage 60.7%.</li>
+<li><strong>SwiftF0</strong>: rate-shift E2E@50 ranges 96.3–97.2% (all six shifts); reversal 99.1%; noise avg 92.2%, speech 84.3%, music 60.7%. Clean voiced coverage 57.6%.</li>
+<li><strong>FCPE (CUDA GPU)</strong>: rate-shift E2E@50 ranges 95.8–96.8% (all six shifts); reversal 96.3%; noise avg 88.9%, speech 74.4%, music 64.3%. Clean voiced coverage 56.3%.</li>
+<li><strong>Nebula (Rust AVX)</strong>: rate-shift E2E@50 ranges 92.1–94.5% (all six shifts); reversal 97.4%; noise avg 70.3%, speech 68.5%, music 59.3%. Clean voiced coverage 64.7%.</li>
+<li><strong>Praat</strong>: rate-shift E2E@50 ranges 94.8–97.0% (all six shifts); reversal 99.1%; noise avg 61.6%, speech 70.3%, music 51.8%. Clean voiced coverage 59.3%.</li>
+<li><strong>SHS</strong>: rate-shift E2E@50 ranges 88.5–91.6% (all six shifts); reversal 97.7%; noise avg 62.2%, speech 73.7%, music 61.0%. Clean voiced coverage 63.0%.</li>
+<li><strong>RAPT</strong>: rate-shift E2E@50 ranges 87.3–90.2% (all six shifts); reversal 89.4%; noise avg 57.3%, speech 69.8%, music 52.6%. Clean voiced coverage 59.0%.</li>
+<li><strong>SWIPE</strong>: rate-shift E2E@50 ranges 84.1–85.4% (all six shifts); reversal 90.1%; noise avg 50.6%, speech 66.7%, music 58.9%. Clean voiced coverage 64.8%.</li>
+</ul>
+<p>At the lowest target-to-background ratio (-5 dB), mean E2E@50 across trackers by interference family: White noise 43.2%, Pink noise 40.4%, Competing speech 50.5%, Instrumental accompaniment 29.9%.</p>
+<h2 id="1-geometric-equivariance">1. Geometric equivariance</h2>
+<p>Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every frequency and F0 scales by $r$, duration by $1/r$, and the expected tracked trajectory is $f_y(t/r)\approx r f_x(t)$ on the clean frame times $t$. Time reversal defines $y[n]=x[N-1-n]$ with $f_y(t)\approx f_x(T_{\rm rev}-t)$ and unchanged frequency. Frames within 100 ms of either edge are excluded. Residual $\delta=1200\log_2(f_{\rm aug}/(r f_{\rm clean}))$ is measured on jointly voiced frames; |δ|&lt;50 cents is a pitch-consistent frame. Rate shifts use rational polyphase approximations of $2^{s/12}$ (denominator ≤ 500); actual factors are recorded in each cell.</p>
+<h3 id="11-rate-curve-e2e50">1.1 Rate curve — E2E@50 (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">-4 st</th>
+<th style="text-align: right;">-2 st</th>
+<th style="text-align: right;">-1 st</th>
+<th style="text-align: right;">+1 st</th>
+<th style="text-align: right;">+2 st</th>
+<th style="text-align: right;">+4 st</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;"><strong>97.8</strong></td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">97.1</td>
+<td style="text-align: right;">97.7</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;"><strong>97.2</strong></td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">97.1</td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">96.9</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;"><strong>96.8</strong></td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">96.4</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;"><strong>94.5</strong></td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">92.1</td>
+<td style="text-align: right;">93.6</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;"><strong>97.0</strong></td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">96.0</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">89.7</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">90.9</td>
+<td style="text-align: right;"><strong>91.6</strong></td>
+<td style="text-align: right;">88.5</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">90.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">89.8</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;"><strong>90.2</strong></td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">88.8</td>
+<td style="text-align: right;">87.3</td>
+<td style="text-align: right;">89.3</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">84.1</td>
+<td style="text-align: right;">85.2</td>
+<td style="text-align: right;"><strong>85.4</strong></td>
+<td style="text-align: right;">85.2</td>
+<td style="text-align: right;">85.2</td>
+<td style="text-align: right;">84.7</td>
+<td style="text-align: right;">84.9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-reversal-and-reversalrate-e2e50">1.2 Reversal and reversal×rate — E2E@50 (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">reversal</th>
+<th style="text-align: right;">reverse + -2 st</th>
+<th style="text-align: right;">reverse + +2 st</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>94.7</strong></td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">93.8</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>99.1</strong></td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">96.7</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>96.3</strong></td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">95.0</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>97.4</strong></td>
+<td style="text-align: right;">93.7</td>
+<td style="text-align: right;">93.0</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>99.1</strong></td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">96.2</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>97.7</strong></td>
+<td style="text-align: right;">89.1</td>
+<td style="text-align: right;">88.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>89.4</strong></td>
+<td style="text-align: right;">88.4</td>
+<td style="text-align: right;">87.5</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>90.1</strong></td>
+<td style="text-align: right;">84.0</td>
+<td style="text-align: right;">81.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-conditional-pitch-agreement-50c-both-voiced">1.3 Conditional pitch agreement @50c, both voiced (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">rate -4 st</th>
+<th style="text-align: right;">rate -2 st</th>
+<th style="text-align: right;">rate -1 st</th>
+<th style="text-align: right;">rate +1 st</th>
+<th style="text-align: right;">rate +2 st</th>
+<th style="text-align: right;">rate +4 st</th>
+<th style="text-align: right;">Reversal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">99.04</td>
+<td style="text-align: right;">98.98</td>
+<td style="text-align: right;"><strong>99.17</strong></td>
+<td style="text-align: right;">99.16</td>
+<td style="text-align: right;">99.07</td>
+<td style="text-align: right;">98.67</td>
+<td style="text-align: right;">96.25</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">99.13</td>
+<td style="text-align: right;">99.21</td>
+<td style="text-align: right;">99.18</td>
+<td style="text-align: right;">99.09</td>
+<td style="text-align: right;">99.08</td>
+<td style="text-align: right;">98.63</td>
+<td style="text-align: right;"><strong>99.74</strong></td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">99.44</td>
+<td style="text-align: right;">99.59</td>
+<td style="text-align: right;"><strong>99.62</strong></td>
+<td style="text-align: right;">99.50</td>
+<td style="text-align: right;">99.38</td>
+<td style="text-align: right;">99.00</td>
+<td style="text-align: right;">99.51</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">96.51</td>
+<td style="text-align: right;">96.52</td>
+<td style="text-align: right;">96.94</td>
+<td style="text-align: right;">96.70</td>
+<td style="text-align: right;">96.26</td>
+<td style="text-align: right;">96.12</td>
+<td style="text-align: right;"><strong>98.54</strong></td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">98.13</td>
+<td style="text-align: right;">98.64</td>
+<td style="text-align: right;">98.88</td>
+<td style="text-align: right;">98.78</td>
+<td style="text-align: right;">98.58</td>
+<td style="text-align: right;">97.75</td>
+<td style="text-align: right;"><strong>99.83</strong></td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">95.29</td>
+<td style="text-align: right;">95.40</td>
+<td style="text-align: right;">95.91</td>
+<td style="text-align: right;">96.35</td>
+<td style="text-align: right;">95.66</td>
+<td style="text-align: right;">95.63</td>
+<td style="text-align: right;"><strong>98.95</strong></td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">92.12</td>
+<td style="text-align: right;">92.17</td>
+<td style="text-align: right;">92.29</td>
+<td style="text-align: right;">91.68</td>
+<td style="text-align: right;">91.31</td>
+<td style="text-align: right;">90.35</td>
+<td style="text-align: right;"><strong>94.05</strong></td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">91.92</td>
+<td style="text-align: right;">92.06</td>
+<td style="text-align: right;">92.45</td>
+<td style="text-align: right;">92.36</td>
+<td style="text-align: right;">91.62</td>
+<td style="text-align: right;">90.87</td>
+<td style="text-align: right;"><strong>95.17</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-voiced-retention-and-unvoiced-retention">1.4 Voiced retention (%) and unvoiced retention (%)</h3>
+<p><strong>Voiced frames retained after probe</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">rate -4 st</th>
+<th style="text-align: right;">rate -2 st</th>
+<th style="text-align: right;">rate -1 st</th>
+<th style="text-align: right;">rate +1 st</th>
+<th style="text-align: right;">rate +2 st</th>
+<th style="text-align: right;">rate +4 st</th>
+<th style="text-align: right;">Reversal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">98.4</td>
+<td style="text-align: right;">98.3</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;"><strong>99.3</strong></td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;"><strong>97.4</strong></td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">96.7</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">97.3</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;"><strong>98.8</strong></td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">96.9</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">97.9</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;"><strong>99.2</strong></td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">93.8</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;"><strong>97.8</strong></td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">97.3</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">95.0</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">91.1</td>
+<td style="text-align: right;">92.2</td>
+<td style="text-align: right;">92.0</td>
+<td style="text-align: right;">92.0</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;"><strong>94.5</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Unvoiced frames that stay unvoiced</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">rate -4 st</th>
+<th style="text-align: right;">rate -2 st</th>
+<th style="text-align: right;">rate -1 st</th>
+<th style="text-align: right;">rate +1 st</th>
+<th style="text-align: right;">rate +2 st</th>
+<th style="text-align: right;">rate +4 st</th>
+<th style="text-align: right;">Reversal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">96.1</td>
+<td style="text-align: right;"><strong>96.7</strong></td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">95.1</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">97.2</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">96.9</td>
+<td style="text-align: right;">95.9</td>
+<td style="text-align: right;"><strong>98.9</strong></td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">95.2</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">94.2</td>
+<td style="text-align: right;">91.9</td>
+<td style="text-align: right;"><strong>96.8</strong></td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">95.3</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;"><strong>98.2</strong></td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">96.9</td>
+<td style="text-align: right;">97.1</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">95.9</td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">93.3</td>
+<td style="text-align: right;"><strong>98.3</strong></td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">88.8</td>
+<td style="text-align: right;">91.4</td>
+<td style="text-align: right;">90.9</td>
+<td style="text-align: right;">89.4</td>
+<td style="text-align: right;">92.2</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;"><strong>97.4</strong></td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;"><strong>96.2</strong></td>
+<td style="text-align: right;">96.1</td>
+<td style="text-align: right;">96.1</td>
+<td style="text-align: right;">95.9</td>
+<td style="text-align: right;">93.0</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">85.0</td>
+<td style="text-align: right;">84.5</td>
+<td style="text-align: right;">86.0</td>
+<td style="text-align: right;">84.7</td>
+<td style="text-align: right;">82.7</td>
+<td style="text-align: right;">79.8</td>
+<td style="text-align: right;"><strong>89.8</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="15-rate-curve-median-absolute-residual-among-jointly-voiced-frames-cents">1.5 Rate curve — median absolute residual among jointly voiced frames (cents)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">-4 st</th>
+<th style="text-align: right;">-2 st</th>
+<th style="text-align: right;">-1 st</th>
+<th style="text-align: right;">+1 st</th>
+<th style="text-align: right;">+2 st</th>
+<th style="text-align: right;">+4 st</th>
+<th style="text-align: right;">Reversal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">1.92</td>
+<td style="text-align: right;">1.83</td>
+<td style="text-align: right;"><strong>1.70</strong></td>
+<td style="text-align: right;">1.89</td>
+<td style="text-align: right;">2.20</td>
+<td style="text-align: right;">2.78</td>
+<td style="text-align: right;">5.62</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">3.50</td>
+<td style="text-align: right;">3.07</td>
+<td style="text-align: right;">3.44</td>
+<td style="text-align: right;">3.71</td>
+<td style="text-align: right;">3.27</td>
+<td style="text-align: right;">4.09</td>
+<td style="text-align: right;"><strong>0.84</strong></td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">7.88</td>
+<td style="text-align: right;">2.03</td>
+<td style="text-align: right;"><strong>1.97</strong></td>
+<td style="text-align: right;">2.27</td>
+<td style="text-align: right;">2.69</td>
+<td style="text-align: right;">8.34</td>
+<td style="text-align: right;">3.21</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">3.29</td>
+<td style="text-align: right;">2.82</td>
+<td style="text-align: right;">2.72</td>
+<td style="text-align: right;">3.39</td>
+<td style="text-align: right;">4.21</td>
+<td style="text-align: right;">10.28</td>
+<td style="text-align: right;"><strong>1.23</strong></td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">4.04</td>
+<td style="text-align: right;">1.42</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">1.89</td>
+<td style="text-align: right;">3.25</td>
+<td style="text-align: right;"><strong>0.42</strong></td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">4.28</td>
+<td style="text-align: right;">2.99</td>
+<td style="text-align: right;">2.44</td>
+<td style="text-align: right;">3.21</td>
+<td style="text-align: right;">3.76</td>
+<td style="text-align: right;">5.88</td>
+<td style="text-align: right;"><strong>0.84</strong></td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">13.89</td>
+<td style="text-align: right;">12.14</td>
+<td style="text-align: right;">8.90</td>
+<td style="text-align: right;">11.11</td>
+<td style="text-align: right;">16.91</td>
+<td style="text-align: right;">18.00</td>
+<td style="text-align: right;"><strong>3.76</strong></td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">8.79</td>
+<td style="text-align: right;">11.80</td>
+<td style="text-align: right;">8.79</td>
+<td style="text-align: right;">6.90</td>
+<td style="text-align: right;">13.19</td>
+<td style="text-align: right;">11.80</td>
+<td style="text-align: right;"><strong>4.46</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Median |δ| is first computed per source clip and then averaged equally over clips (clip-macro).</em></p>
+<h3 id="16-reversalrate-conditional-agreement-and-octave-inconsistency">1.6 Reversal×rate conditional agreement and octave inconsistency</h3>
+<p><strong>Conditional pitch agreement @50c, both voiced (%)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">reverse + -2 st</th>
+<th style="text-align: right;">reverse + +2 st</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">95.85</td>
+<td style="text-align: right;"><strong>95.91</strong></td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>99.20</strong></td>
+<td style="text-align: right;">98.93</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>99.19</strong></td>
+<td style="text-align: right;">98.99</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>96.58</strong></td>
+<td style="text-align: right;">96.29</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>98.71</strong></td>
+<td style="text-align: right;">98.59</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">95.05</td>
+<td style="text-align: right;"><strong>95.47</strong></td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>92.59</strong></td>
+<td style="text-align: right;">92.07</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>91.26</strong></td>
+<td style="text-align: right;">89.60</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Octave inconsistency rate among jointly voiced frames (%) = P(1100≤δ≤1300) + P(−1300≤δ≤−1100)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">reverse + -2 st</th>
+<th style="text-align: right;">reverse + +2 st</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>0.10</strong></td>
+<td style="text-align: right;">0.11</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>0.11</strong></td>
+<td style="text-align: right;">0.12</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>0.20</strong></td>
+<td style="text-align: right;">0.22</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;"><strong>0.03</strong></td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>0.12</strong></td>
+<td style="text-align: right;">0.15</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>0.14</strong></td>
+<td style="text-align: right;">0.19</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>1.32</strong></td>
+<td style="text-align: right;">1.67</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>0.90</strong></td>
+<td style="text-align: right;">1.56</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-interference-stability">2. Interference stability</h2>
+<p>For additive interference the target clean waveform is $x$ and the source clip is the interference donor pool from the same official dataset. $y=x+\alpha b$ with 20log10(rms(x)/rms(αb))=TBR over the whole clip; one global peak-guard gain is applied only if |y| would exceed 0.999. Target F0 is unchanged by addition, so the expected track remains the tracker's own clean output at the same original frame times. This axis is therefore <strong>stability/drift relative to the clean baseline</strong>, not an exact analytic label transport; the baseline output is the reference by construction. TBR levels: +20, +10, +5, +0, -5 dB. Interference beds are paired across levels: the same per-clip noise seed or donor crop is scaled to each TBR.</p>
+<p>Noise: white Gaussian and 1/f pink (unit RMS after DC removal). Competing speech: real speech from the official speech corpora, excluding the target's own corpus. Instrumental accompaniment: two real clean instrumental recordings (Bach10Synth + URMP, excluding the target clip if present), RMS-equal summed into a two-line accompaniment bed. RNG seeds are SHA-256 of stable identifiers; donors require no new annotations.</p>
+<h3 id="21-white-noise-e2e50">2.1 White noise — E2E@50 (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.1</strong></td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">97.1</td>
+<td style="text-align: right;">95.3</td>
+<td style="text-align: right;">91.9</td>
+<td style="text-align: right;">95.1</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>98.3</strong></td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">86.9</td>
+<td style="text-align: right;">92.2</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>96.3</strong></td>
+<td style="text-align: right;">94.3</td>
+<td style="text-align: right;">93.1</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">81.0</td>
+<td style="text-align: right;">88.9</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>91.6</strong></td>
+<td style="text-align: right;">86.5</td>
+<td style="text-align: right;">81.6</td>
+<td style="text-align: right;">72.4</td>
+<td style="text-align: right;">53.9</td>
+<td style="text-align: right;">70.3</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>96.8</strong></td>
+<td style="text-align: right;">83.0</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: right;">31.8</td>
+<td style="text-align: right;">5.1</td>
+<td style="text-align: right;">61.6</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>91.0</strong></td>
+<td style="text-align: right;">80.1</td>
+<td style="text-align: right;">66.0</td>
+<td style="text-align: right;">41.0</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">62.2</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>94.1</strong></td>
+<td style="text-align: right;">78.9</td>
+<td style="text-align: right;">60.3</td>
+<td style="text-align: right;">27.6</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">57.3</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>85.8</strong></td>
+<td style="text-align: right;">74.0</td>
+<td style="text-align: right;">59.3</td>
+<td style="text-align: right;">38.8</td>
+<td style="text-align: right;">13.1</td>
+<td style="text-align: right;">50.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-pink-noise-e2e50">2.2 Pink noise — E2E@50 (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">97.1</td>
+<td style="text-align: right;">95.2</td>
+<td style="text-align: right;">92.1</td>
+<td style="text-align: right;">86.0</td>
+<td style="text-align: right;">95.1</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>97.7</strong></td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;">87.6</td>
+<td style="text-align: right;">74.3</td>
+<td style="text-align: right;">92.2</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>96.0</strong></td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">84.7</td>
+<td style="text-align: right;">67.7</td>
+<td style="text-align: right;">88.9</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>88.8</strong></td>
+<td style="text-align: right;">79.9</td>
+<td style="text-align: right;">69.1</td>
+<td style="text-align: right;">50.7</td>
+<td style="text-align: right;">28.4</td>
+<td style="text-align: right;">70.3</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>98.0</strong></td>
+<td style="text-align: right;">88.9</td>
+<td style="text-align: right;">75.5</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">61.6</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>91.7</strong></td>
+<td style="text-align: right;">83.5</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">55.3</td>
+<td style="text-align: right;">28.1</td>
+<td style="text-align: right;">62.2</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>95.3</strong></td>
+<td style="text-align: right;">84.4</td>
+<td style="text-align: right;">71.1</td>
+<td style="text-align: right;">45.9</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">57.3</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>84.9</strong></td>
+<td style="text-align: right;">68.9</td>
+<td style="text-align: right;">50.5</td>
+<td style="text-align: right;">24.3</td>
+<td style="text-align: right;">5.8</td>
+<td style="text-align: right;">50.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-competing-speech-e2e50">2.3 Competing speech — E2E@50 (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>98.5</strong></td>
+<td style="text-align: right;">92.1</td>
+<td style="text-align: right;">80.2</td>
+<td style="text-align: right;">59.0</td>
+<td style="text-align: right;">38.4</td>
+<td style="text-align: right;">73.6</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>97.5</strong></td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">85.9</td>
+<td style="text-align: right;">78.0</td>
+<td style="text-align: right;">68.7</td>
+<td style="text-align: right;">84.3</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>95.4</strong></td>
+<td style="text-align: right;">84.8</td>
+<td style="text-align: right;">75.3</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: right;">52.7</td>
+<td style="text-align: right;">74.4</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>88.1</strong></td>
+<td style="text-align: right;">75.8</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">59.7</td>
+<td style="text-align: right;">51.0</td>
+<td style="text-align: right;">68.5</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>95.7</strong></td>
+<td style="text-align: right;">81.5</td>
+<td style="text-align: right;">70.9</td>
+<td style="text-align: right;">57.1</td>
+<td style="text-align: right;">46.2</td>
+<td style="text-align: right;">70.3</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>93.1</strong></td>
+<td style="text-align: right;">84.3</td>
+<td style="text-align: right;">75.5</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: right;">52.1</td>
+<td style="text-align: right;">73.7</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>94.4</strong></td>
+<td style="text-align: right;">81.0</td>
+<td style="text-align: right;">69.4</td>
+<td style="text-align: right;">57.1</td>
+<td style="text-align: right;">47.3</td>
+<td style="text-align: right;">69.8</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>84.3</strong></td>
+<td style="text-align: right;">74.5</td>
+<td style="text-align: right;">69.3</td>
+<td style="text-align: right;">57.9</td>
+<td style="text-align: right;">47.5</td>
+<td style="text-align: right;">66.7</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-instrumental-accompaniment-e2e50">2.4 Instrumental accompaniment — E2E@50 (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>98.4</strong></td>
+<td style="text-align: right;">95.9</td>
+<td style="text-align: right;">92.3</td>
+<td style="text-align: right;">82.4</td>
+<td style="text-align: right;">59.1</td>
+<td style="text-align: right;">85.6</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>94.7</strong></td>
+<td style="text-align: right;">76.8</td>
+<td style="text-align: right;">60.6</td>
+<td style="text-align: right;">43.4</td>
+<td style="text-align: right;">28.1</td>
+<td style="text-align: right;">60.7</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>92.7</strong></td>
+<td style="text-align: right;">80.3</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">50.3</td>
+<td style="text-align: right;">30.3</td>
+<td style="text-align: right;">64.3</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>84.0</strong></td>
+<td style="text-align: right;">69.2</td>
+<td style="text-align: right;">59.3</td>
+<td style="text-align: right;">48.1</td>
+<td style="text-align: right;">36.1</td>
+<td style="text-align: right;">59.3</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>93.8</strong></td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">49.4</td>
+<td style="text-align: right;">29.8</td>
+<td style="text-align: right;">16.2</td>
+<td style="text-align: right;">51.8</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>90.2</strong></td>
+<td style="text-align: right;">79.6</td>
+<td style="text-align: right;">66.3</td>
+<td style="text-align: right;">45.4</td>
+<td style="text-align: right;">23.4</td>
+<td style="text-align: right;">61.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>91.8</strong></td>
+<td style="text-align: right;">69.9</td>
+<td style="text-align: right;">51.2</td>
+<td style="text-align: right;">32.1</td>
+<td style="text-align: right;">17.9</td>
+<td style="text-align: right;">52.6</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>85.1</strong></td>
+<td style="text-align: right;">73.2</td>
+<td style="text-align: right;">63.0</td>
+<td style="text-align: right;">45.1</td>
+<td style="text-align: right;">27.9</td>
+<td style="text-align: right;">58.9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-aggregate-interference-scores-by-type-e2e50">2.5 Aggregate interference scores by type (E2E@50, %)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">Noise (white+pink avg)</th>
+<th style="text-align: right;">Competing speech</th>
+<th style="text-align: right;">Instrumental music</th>
+<th style="text-align: right;">ISI (all 20 cells)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>95.09</strong></td>
+<td style="text-align: right;">73.63</td>
+<td style="text-align: right;">85.62</td>
+<td style="text-align: right;">87.36</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>92.18</strong></td>
+<td style="text-align: right;">84.26</td>
+<td style="text-align: right;">60.73</td>
+<td style="text-align: right;">82.34</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>88.86</strong></td>
+<td style="text-align: right;">74.35</td>
+<td style="text-align: right;">64.33</td>
+<td style="text-align: right;">79.10</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>70.29</strong></td>
+<td style="text-align: right;">68.51</td>
+<td style="text-align: right;">59.34</td>
+<td style="text-align: right;">67.11</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">61.56</td>
+<td style="text-align: right;"><strong>70.28</strong></td>
+<td style="text-align: right;">51.83</td>
+<td style="text-align: right;">61.31</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">62.18</td>
+<td style="text-align: right;"><strong>73.67</strong></td>
+<td style="text-align: right;">60.97</td>
+<td style="text-align: right;">64.75</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">57.32</td>
+<td style="text-align: right;"><strong>69.84</strong></td>
+<td style="text-align: right;">52.60</td>
+<td style="text-align: right;">59.27</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">50.56</td>
+<td style="text-align: right;"><strong>66.71</strong></td>
+<td style="text-align: right;">58.88</td>
+<td style="text-align: right;">56.68</td>
+</tr>
+</tbody>
+</table>
+<h3 id="26-conditional-pitch-agreement-50c-among-jointly-voiced-frames-interference">2.6 Conditional pitch agreement @50c among jointly voiced frames — interference</h3>
+<p><strong>White noise</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.8</strong></td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">95.1</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>99.6</strong></td>
+<td style="text-align: right;">99.2</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">96.9</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>99.5</strong></td>
+<td style="text-align: right;">99.3</td>
+<td style="text-align: right;">99.0</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">97.6</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>97.9</strong></td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">91.0</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>99.5</strong></td>
+<td style="text-align: right;">99.5</td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">98.8</td>
+<td style="text-align: right;">95.3</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>99.7</strong></td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">99.3</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: right;">97.7</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>98.3</strong></td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">92.9</td>
+<td style="text-align: right;">88.2</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>97.5</strong></td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">90.8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pink noise</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.6</strong></td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">92.2</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>99.6</strong></td>
+<td style="text-align: right;">99.0</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">96.7</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>99.5</strong></td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">95.8</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>97.6</strong></td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">86.8</td>
+<td style="text-align: right;">74.2</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>99.6</strong></td>
+<td style="text-align: right;">99.2</td>
+<td style="text-align: right;">98.9</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">96.6</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>99.1</strong></td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">91.6</td>
+<td style="text-align: right;">82.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>98.1</strong></td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">90.1</td>
+<td style="text-align: right;">87.3</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>96.6</strong></td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;">91.1</td>
+<td style="text-align: right;">84.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Competing speech</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.3</strong></td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">83.9</td>
+<td style="text-align: right;">66.0</td>
+<td style="text-align: right;">48.2</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>98.8</strong></td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">88.5</td>
+<td style="text-align: right;">81.6</td>
+<td style="text-align: right;">73.8</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>99.0</strong></td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">89.8</td>
+<td style="text-align: right;">80.2</td>
+<td style="text-align: right;">68.9</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>93.0</strong></td>
+<td style="text-align: right;">83.2</td>
+<td style="text-align: right;">76.8</td>
+<td style="text-align: right;">69.0</td>
+<td style="text-align: right;">60.4</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>97.1</strong></td>
+<td style="text-align: right;">87.1</td>
+<td style="text-align: right;">79.5</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">58.5</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>96.6</strong></td>
+<td style="text-align: right;">91.1</td>
+<td style="text-align: right;">84.4</td>
+<td style="text-align: right;">74.2</td>
+<td style="text-align: right;">63.2</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>95.4</strong></td>
+<td style="text-align: right;">82.8</td>
+<td style="text-align: right;">71.9</td>
+<td style="text-align: right;">60.9</td>
+<td style="text-align: right;">52.6</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>92.0</strong></td>
+<td style="text-align: right;">85.7</td>
+<td style="text-align: right;">81.2</td>
+<td style="text-align: right;">71.6</td>
+<td style="text-align: right;">62.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Instrumental accompaniment</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.4</strong></td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">84.6</td>
+<td style="text-align: right;">61.0</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>96.6</strong></td>
+<td style="text-align: right;">78.8</td>
+<td style="text-align: right;">62.3</td>
+<td style="text-align: right;">44.4</td>
+<td style="text-align: right;">28.6</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>98.8</strong></td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">87.1</td>
+<td style="text-align: right;">71.4</td>
+<td style="text-align: right;">47.2</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>88.5</strong></td>
+<td style="text-align: right;">74.3</td>
+<td style="text-align: right;">64.8</td>
+<td style="text-align: right;">53.9</td>
+<td style="text-align: right;">41.6</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>95.4</strong></td>
+<td style="text-align: right;">74.6</td>
+<td style="text-align: right;">54.7</td>
+<td style="text-align: right;">33.8</td>
+<td style="text-align: right;">18.2</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>93.5</strong></td>
+<td style="text-align: right;">85.8</td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">55.2</td>
+<td style="text-align: right;">29.6</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>93.0</strong></td>
+<td style="text-align: right;">71.0</td>
+<td style="text-align: right;">52.0</td>
+<td style="text-align: right;">32.6</td>
+<td style="text-align: right;">18.1</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>88.5</strong></td>
+<td style="text-align: right;">79.5</td>
+<td style="text-align: right;">70.2</td>
+<td style="text-align: right;">55.3</td>
+<td style="text-align: right;">37.5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="27-voiced-retention-under-interference">2.7 Voiced retention under interference (%)</h3>
+<p><strong>White noise</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.3</strong></td>
+<td style="text-align: right;">98.8</td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">98.2</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">96.0</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>96.8</strong></td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">91.4</td>
+<td style="text-align: right;">82.9</td>
+<td style="text-align: right;">92.0</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>93.3</strong></td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">85.0</td>
+<td style="text-align: right;">76.5</td>
+<td style="text-align: right;">59.1</td>
+<td style="text-align: right;">80.7</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>97.3</strong></td>
+<td style="text-align: right;">83.5</td>
+<td style="text-align: right;">63.9</td>
+<td style="text-align: right;">32.2</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">56.4</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>91.3</strong></td>
+<td style="text-align: right;">80.6</td>
+<td style="text-align: right;">66.5</td>
+<td style="text-align: right;">41.4</td>
+<td style="text-align: right;">11.7</td>
+<td style="text-align: right;">58.3</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>95.7</strong></td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;">63.6</td>
+<td style="text-align: right;">29.5</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">54.6</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>88.0</strong></td>
+<td style="text-align: right;">76.5</td>
+<td style="text-align: right;">61.7</td>
+<td style="text-align: right;">41.1</td>
+<td style="text-align: right;">14.4</td>
+<td style="text-align: right;">56.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pink noise</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.1</strong></td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">93.2</td>
+<td style="text-align: right;">96.9</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>98.1</strong></td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">89.8</td>
+<td style="text-align: right;">76.9</td>
+<td style="text-align: right;">91.3</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>96.5</strong></td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">70.7</td>
+<td style="text-align: right;">88.2</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>90.9</strong></td>
+<td style="text-align: right;">83.3</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">58.0</td>
+<td style="text-align: right;">38.5</td>
+<td style="text-align: right;">68.9</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>98.4</strong></td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">76.3</td>
+<td style="text-align: right;">53.7</td>
+<td style="text-align: right;">20.7</td>
+<td style="text-align: right;">67.7</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>92.6</strong></td>
+<td style="text-align: right;">85.5</td>
+<td style="text-align: right;">76.6</td>
+<td style="text-align: right;">60.2</td>
+<td style="text-align: right;">33.9</td>
+<td style="text-align: right;">69.8</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>97.2</strong></td>
+<td style="text-align: right;">87.9</td>
+<td style="text-align: right;">75.2</td>
+<td style="text-align: right;">50.7</td>
+<td style="text-align: right;">14.7</td>
+<td style="text-align: right;">65.1</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>87.8</strong></td>
+<td style="text-align: right;">72.2</td>
+<td style="text-align: right;">53.8</td>
+<td style="text-align: right;">26.7</td>
+<td style="text-align: right;">7.0</td>
+<td style="text-align: right;">49.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Competing speech</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.2</strong></td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">88.0</td>
+<td style="text-align: right;">77.5</td>
+<td style="text-align: right;">91.5</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">92.8</td>
+<td style="text-align: right;">96.4</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>96.4</strong></td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">83.8</td>
+<td style="text-align: right;">79.0</td>
+<td style="text-align: right;">76.0</td>
+<td style="text-align: right;">84.9</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>94.4</strong></td>
+<td style="text-align: right;">90.8</td>
+<td style="text-align: right;">88.3</td>
+<td style="text-align: right;">86.2</td>
+<td style="text-align: right;">83.9</td>
+<td style="text-align: right;">88.7</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>98.5</strong></td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">89.2</td>
+<td style="text-align: right;">83.7</td>
+<td style="text-align: right;">78.2</td>
+<td style="text-align: right;">88.7</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>96.3</strong></td>
+<td style="text-align: right;">92.3</td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">85.2</td>
+<td style="text-align: right;">82.0</td>
+<td style="text-align: right;">89.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>98.9</strong></td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">95.2</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>91.3</strong></td>
+<td style="text-align: right;">86.3</td>
+<td style="text-align: right;">85.2</td>
+<td style="text-align: right;">80.6</td>
+<td style="text-align: right;">76.1</td>
+<td style="text-align: right;">83.9</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Instrumental accompaniment</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">+20 dB</th>
+<th style="text-align: right;">+10 dB</th>
+<th style="text-align: right;">+5 dB</th>
+<th style="text-align: right;">+0 dB</th>
+<th style="text-align: right;">-5 dB</th>
+<th style="text-align: right;">Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;"><strong>99.0</strong></td>
+<td style="text-align: right;">98.1</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">97.2</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">97.7</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">97.2</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;"><strong>98.2</strong></td>
+<td style="text-align: right;">97.7</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>93.9</strong></td>
+<td style="text-align: right;">84.6</td>
+<td style="text-align: right;">77.7</td>
+<td style="text-align: right;">69.9</td>
+<td style="text-align: right;">64.3</td>
+<td style="text-align: right;">78.1</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;"><strong>94.7</strong></td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">91.5</td>
+<td style="text-align: right;">89.4</td>
+<td style="text-align: right;">87.4</td>
+<td style="text-align: right;">91.2</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;"><strong>98.3</strong></td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">91.1</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">92.5</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;"><strong>96.5</strong></td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;">88.3</td>
+<td style="text-align: right;">82.1</td>
+<td style="text-align: right;">79.1</td>
+<td style="text-align: right;">87.7</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">98.6</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;"><strong>96.1</strong></td>
+<td style="text-align: right;">91.8</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">81.2</td>
+<td style="text-align: right;">74.7</td>
+<td style="text-align: right;">86.7</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-diagnostics">3. Diagnostics</h2>
+<h3 id="31-operating-points-and-clean-control">3.1 Operating points and clean control</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">Family</th>
+<th style="text-align: right;">Fixed operating point</th>
+<th style="text-align: right;">Clean voiced coverage</th>
+<th style="text-align: right;">Clips with ≥1 voiced frame</th>
+<th style="text-align: right;">Clean control E2E@50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">neural</td>
+<td style="text-align: right;">provider default threshold 0.06 (&gt;), period_weight=0.0; confidence linearly aligned to 16 ms</td>
+<td style="text-align: right;">60.7%</td>
+<td style="text-align: right;">99.6%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">lightweight neural</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 SwiftF0 adapter: SAMPLE_RATE 16 kHz, ONNX CPU threads=1, default aligned-confidence threshold 0.50; linear confidence alignment</td>
+<td style="text-align: right;">57.6%</td>
+<td style="text-align: right;">99.6%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">neural</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 FCPE adapter: local_argmax decoder, band mask 32.7-1200 Hz, default aligned-confidence threshold 0.50; CUDA float32 forward pass and mel frontend on GPU; linear confidence alignment</td>
+<td style="text-align: right;">56.3%</td>
+<td style="text-align: right;">98.4%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">probabilistic DSP</td>
+<td style="text-align: right;">native binary voiced decision (Hz&gt;0); no confidence; nearest-neighbour alignment</td>
+<td style="text-align: right;">64.7%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official default threshold 0.60; Praat autocorrelation defaults</td>
+<td style="text-align: right;">59.3%</td>
+<td style="text-align: right;">99.6%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official default threshold 0.50 on aligned strength</td>
+<td style="text-align: right;">63.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official default threshold 0.325; voice_bias mapped to -0.6..0.7</td>
+<td style="text-align: right;">59.0%</td>
+<td style="text-align: right;">97.2%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official default threshold 0.45; threshold mapped to 0.2..0.5</td>
+<td style="text-align: right;">64.8%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+</tbody>
+</table>
+<p><em>Clean control is the identity probe E(x) vs E(x) and is a pipeline sanity check (100% by construction); it is not part of any scored index.</em></p>
+<h3 id="32-error-shape-across-all-probes-diagnostic">3.2 Error shape across all probes (diagnostic)</h3>
+<p><em>The next table pools diagnostics only across the 9 geometric + 20 interference E2E cells; residual quantiles are clip-macro means. These columns are not the headline score.</em></p>
+<p>| Tracker | Cond. @50c (%) | Voiced retention (%) | Unvoiced retention (%) | Voicing agreement (%) | Median |δ| (c) | P95 |δ| (c) | Signed bias (c) | Octave inconsistency (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| AstraF0 | 92.59 | 96.8 | 86.5 | 93.3 | 41.63 | 197.5 | – | 0.72 |
+| SwiftF0 | 90.44 | 96.1 | 78.3 | 89.5 | 71.91 | 363.0 | – | 0.93 |
+| FCPE (CUDA GPU) | 93.50 | 89.2 | 81.7 | 86.7 | 35.57 | 247.0 | – | 1.14 |
+| Nebula (Rust AVX) | 86.20 | 86.9 | 79.2 | 84.6 | 96.70 | 384.0 | – | 1.63 |
+| Praat | 87.60 | 83.0 | 80.9 | 82.6 | 117.96 | 523.4 | – | 3.03 |
+| SHS | 88.75 | 81.8 | 78.6 | 81.0 | 50.88 | 525.1 | – | 1.80 |
+| RAPT | 82.62 | 84.1 | 79.0 | 82.6 | 103.64 | 520.2 | – | 4.40 |
+| SWIPE | 85.71 | 76.3 | 75.6 | 76.6 | 56.17 | 638.3 | – | 1.80 |</p>
+<h3 id="33-per-corpus-pcb-score">3.3 Per-corpus PCB Score (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">APLAWD</th>
+<th style="text-align: right;">AVID</th>
+<th style="text-align: right;">Bach10Synth</th>
+<th style="text-align: right;">FDA</th>
+<th style="text-align: right;">KEELE</th>
+<th style="text-align: right;">OSFGlottis</th>
+<th style="text-align: right;">SVD</th>
+<th style="text-align: right;">SpeechSynth</th>
+<th style="text-align: right;">URMP</th>
+<th style="text-align: right;">Vocadito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">91.1</td>
+<td style="text-align: right;">92.6</td>
+<td style="text-align: right;">90.3</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;"><strong>95.2</strong></td>
+<td style="text-align: right;">87.1</td>
+<td style="text-align: right;">94.0</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">86.7</td>
+<td style="text-align: right;">88.5</td>
+<td style="text-align: right;"><strong>93.2</strong></td>
+<td style="text-align: right;">88.4</td>
+<td style="text-align: right;">88.9</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">90.3</td>
+<td style="text-align: right;">92.0</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">84.7</td>
+<td style="text-align: right;">87.7</td>
+<td style="text-align: right;">89.9</td>
+<td style="text-align: right;">87.4</td>
+<td style="text-align: right;">89.2</td>
+<td style="text-align: right;">87.9</td>
+<td style="text-align: right;">85.2</td>
+<td style="text-align: right;"><strong>92.2</strong></td>
+<td style="text-align: right;">81.3</td>
+<td style="text-align: right;">90.1</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">83.0</td>
+<td style="text-align: right;">80.8</td>
+<td style="text-align: right;">84.7</td>
+<td style="text-align: right;">80.4</td>
+<td style="text-align: right;">85.5</td>
+<td style="text-align: right;">55.7</td>
+<td style="text-align: right;">83.4</td>
+<td style="text-align: right;"><strong>89.3</strong></td>
+<td style="text-align: right;">78.3</td>
+<td style="text-align: right;">84.4</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">72.3</td>
+<td style="text-align: right;">79.2</td>
+<td style="text-align: right;">78.6</td>
+<td style="text-align: right;">79.8</td>
+<td style="text-align: right;">79.9</td>
+<td style="text-align: right;"><strong>83.7</strong></td>
+<td style="text-align: right;">75.7</td>
+<td style="text-align: right;">82.7</td>
+<td style="text-align: right;">75.9</td>
+<td style="text-align: right;">80.4</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">72.9</td>
+<td style="text-align: right;">67.0</td>
+<td style="text-align: right;"><strong>84.5</strong></td>
+<td style="text-align: right;">76.3</td>
+<td style="text-align: right;">76.3</td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;">76.2</td>
+<td style="text-align: right;">83.0</td>
+<td style="text-align: right;">78.4</td>
+<td style="text-align: right;">79.9</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">73.2</td>
+<td style="text-align: right;">73.0</td>
+<td style="text-align: right;"><strong>78.3</strong></td>
+<td style="text-align: right;">73.0</td>
+<td style="text-align: right;">72.2</td>
+<td style="text-align: right;">77.7</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">76.1</td>
+<td style="text-align: right;">71.2</td>
+<td style="text-align: right;">76.9</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: right;">59.7</td>
+<td style="text-align: right;">75.2</td>
+<td style="text-align: right;">67.4</td>
+<td style="text-align: right;">72.6</td>
+<td style="text-align: right;">75.3</td>
+<td style="text-align: right;">74.0</td>
+<td style="text-align: right;"><strong>80.3</strong></td>
+<td style="text-align: right;">52.7</td>
+<td style="text-align: right;">74.1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-per-corpus-geometric-vs-interference-indices">3.4 Per-corpus geometric vs interference indices (%)</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">Corpus</th>
+<th style="text-align: right;">GEI (%)</th>
+<th style="text-align: right;">ISI (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">97.1</td>
+<td style="text-align: right;">85.1</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">89.4</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">99.5</td>
+<td style="text-align: right;">81.1</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">94.3</td>
+<td style="text-align: right;">91.0</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">93.8</td>
+<td style="text-align: right;">91.6</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">90.4</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">85.6</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">92.3</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">96.1</td>
+<td style="text-align: right;">78.1</td>
+</tr>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">98.9</td>
+<td style="text-align: right;">89.1</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">98.1</td>
+<td style="text-align: right;">75.2</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">80.5</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">86.6</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">81.2</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">81.5</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">83.2</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">95.9</td>
+<td style="text-align: right;">78.5</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">87.2</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">83.8</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">85.4</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">96.9</td>
+<td style="text-align: right;">72.5</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">80.5</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">99.7</td>
+<td style="text-align: right;">80.1</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">94.2</td>
+<td style="text-align: right;">80.5</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">82.8</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">82.2</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">95.1</td>
+<td style="text-align: right;">75.3</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">98.1</td>
+<td style="text-align: right;">86.3</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">93.8</td>
+<td style="text-align: right;">68.8</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">81.9</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">68.5</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">66.2</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">69.6</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">95.3</td>
+<td style="text-align: right;">65.5</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">74.3</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">65.2</td>
+<td style="text-align: right;">46.3</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">69.3</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">80.3</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">60.3</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">70.9</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">49.1</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">63.5</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">99.5</td>
+<td style="text-align: right;">57.7</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">64.9</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">64.4</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">95.5</td>
+<td style="text-align: right;">71.9</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">56.4</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">97.9</td>
+<td style="text-align: right;">67.6</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">54.8</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">62.8</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">90.5</td>
+<td style="text-align: right;">55.3</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">80.1</td>
+<td style="text-align: right;">54.0</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: right;">69.9</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;">65.4</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">86.7</td>
+<td style="text-align: right;">65.9</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">89.0</td>
+<td style="text-align: right;">74.4</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">61.3</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">72.3</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">63.0</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">93.7</td>
+<td style="text-align: right;">66.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">52.8</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">84.9</td>
+<td style="text-align: right;">61.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">58.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">84.4</td>
+<td style="text-align: right;">61.6</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">83.6</td>
+<td style="text-align: right;">60.7</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">87.4</td>
+<td style="text-align: right;">68.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">85.5</td>
+<td style="text-align: right;">54.6</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">89.1</td>
+<td style="text-align: right;">63.0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">89.7</td>
+<td style="text-align: right;">52.7</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">60.4</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">58.0</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">72.5</td>
+<td style="text-align: right;">46.9</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">55.5</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">80.3</td>
+<td style="text-align: right;">54.5</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">85.1</td>
+<td style="text-align: right;">60.2</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">83.7</td>
+<td style="text-align: right;">67.0</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">90.6</td>
+<td style="text-align: right;">57.4</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">93.2</td>
+<td style="text-align: right;">67.3</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">64.7</td>
+<td style="text-align: right;">40.7</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">88.8</td>
+<td style="text-align: right;">59.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-range-exclusions-and-clips">3.5 Range exclusions and clips</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">Max range-excluded % of baseline voiced (any probe)</th>
+<th style="text-align: right;">Worst probe</th>
+<th style="text-align: right;">Clean in-domain voiced frames</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">0.33%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">60102</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">0.14%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">57138</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">0.07%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">55864</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">64182</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">0.49%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">58800</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">1.40%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">62365</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">0.08%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">58524</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">3.24%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">64260</td>
+</tr>
+</tbody>
+</table>
+<p>Frames whose clean trajectory, after applying the probe's exact rate factor, falls outside the common pitch domain 32.7–1200 Hz are excluded from the rate denominator; the table shows the maximum exclusion. This is the only source of a reduced denominator; no clip is removed.</p>
+<h2 id="4-statistical-analysis">4. Statistical analysis</h2>
+<ul>
+<li><strong>Bootstrap</strong>: 20,000 paired cluster-bootstrap replicates, resampling source clips with replacement within each of the 10 corpora; the same draws are used for every tracker and every condition (common random numbers). Confidence intervals are 2.5–97.5 percentiles of the replicate distribution of each index.</li>
+<li><strong>Pairwise dominance</strong>: for every pair of trackers the bootstrap distribution of the index difference is studentised; the critical value is the 95th percentile of the maximum absolute studentised difference across all pairs (single-step max-|t| adjustment, family-wise α=0.05). Intervals excluding zero are reported as significant; ties or unresolved differences are left as undetermined.</li>
+</ul>
+<h3 id="41-pcb-score-pairwise-comparison">4.1 PCB Score pairwise comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th style="text-align: right;">Δ (pp)</th>
+<th style="text-align: right;">95% simultaneous interval (pp)</th>
+<th>Significant</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0 − SwiftF0</td>
+<td style="text-align: right;">+2.21</td>
+<td style="text-align: right;">[+1.63, +2.80]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − FCPE (CUDA GPU)</td>
+<td style="text-align: right;">+4.36</td>
+<td style="text-align: right;">[+3.38, +5.35]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − Nebula (Rust AVX)</td>
+<td style="text-align: right;">+11.38</td>
+<td style="text-align: right;">[+10.03, +12.73]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − Praat</td>
+<td style="text-align: right;">+13.10</td>
+<td style="text-align: right;">[+12.42, +13.77]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − SHS</td>
+<td style="text-align: right;">+14.31</td>
+<td style="text-align: right;">[+13.16, +15.45]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − RAPT</td>
+<td style="text-align: right;">+17.78</td>
+<td style="text-align: right;">[+16.86, +18.71]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − SWIPE</td>
+<td style="text-align: right;">+21.08</td>
+<td style="text-align: right;">[+19.78, +22.38]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − FCPE (CUDA GPU)</td>
+<td style="text-align: right;">+2.15</td>
+<td style="text-align: right;">[+1.29, +3.01]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − Nebula (Rust AVX)</td>
+<td style="text-align: right;">+9.17</td>
+<td style="text-align: right;">[+7.66, +10.68]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − Praat</td>
+<td style="text-align: right;">+10.88</td>
+<td style="text-align: right;">[+10.12, +11.65]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − SHS</td>
+<td style="text-align: right;">+12.09</td>
+<td style="text-align: right;">[+10.90, +13.28]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − RAPT</td>
+<td style="text-align: right;">+15.57</td>
+<td style="text-align: right;">[+14.55, +16.59]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − SWIPE</td>
+<td style="text-align: right;">+18.86</td>
+<td style="text-align: right;">[+17.53, +20.20]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU) − Nebula (Rust AVX)</td>
+<td style="text-align: right;">+7.02</td>
+<td style="text-align: right;">[+5.30, +8.73]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU) − Praat</td>
+<td style="text-align: right;">+8.73</td>
+<td style="text-align: right;">[+7.66, +9.80]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU) − SHS</td>
+<td style="text-align: right;">+9.94</td>
+<td style="text-align: right;">[+8.49, +11.39]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU) − RAPT</td>
+<td style="text-align: right;">+13.42</td>
+<td style="text-align: right;">[+12.32, +14.51]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU) − SWIPE</td>
+<td style="text-align: right;">+16.71</td>
+<td style="text-align: right;">[+15.29, +18.13]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX) − Praat</td>
+<td style="text-align: right;">+1.71</td>
+<td style="text-align: right;">[+0.28, +3.15]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX) − SHS</td>
+<td style="text-align: right;">+2.92</td>
+<td style="text-align: right;">[+1.36, +4.48]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX) − RAPT</td>
+<td style="text-align: right;">+6.40</td>
+<td style="text-align: right;">[+4.91, +7.89]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX) − SWIPE</td>
+<td style="text-align: right;">+9.69</td>
+<td style="text-align: right;">[+8.11, +11.28]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Praat − SHS</td>
+<td style="text-align: right;">+1.21</td>
+<td style="text-align: right;">[+0.19, +2.23]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Praat − RAPT</td>
+<td style="text-align: right;">+4.69</td>
+<td style="text-align: right;">[+3.84, +5.53]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Praat − SWIPE</td>
+<td style="text-align: right;">+7.98</td>
+<td style="text-align: right;">[+6.70, +9.26]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SHS − RAPT</td>
+<td style="text-align: right;">+3.48</td>
+<td style="text-align: right;">[+2.21, +4.75]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SHS − SWIPE</td>
+<td style="text-align: right;">+6.77</td>
+<td style="text-align: right;">[+5.46, +8.09]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>RAPT − SWIPE</td>
+<td style="text-align: right;">+3.29</td>
+<td style="text-align: right;">[+1.99, +4.60]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-dominance-summary-per-index">4.2 Dominance summary per index</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">PCB beats / loses to / undetermined</th>
+<th style="text-align: right;">GEI beats / loses to / undetermined</th>
+<th style="text-align: right;">ISI beats / loses to / undetermined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">7 / 0 / 0</td>
+<td style="text-align: right;">4 / 1 / 2</td>
+<td style="text-align: right;">7 / 0 / 0</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">6 / 1 / 0</td>
+<td style="text-align: right;">7 / 0 / 0</td>
+<td style="text-align: right;">6 / 1 / 0</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">5 / 2 / 0</td>
+<td style="text-align: right;">4 / 1 / 2</td>
+<td style="text-align: right;">5 / 2 / 0</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">4 / 3 / 0</td>
+<td style="text-align: right;">3 / 4 / 0</td>
+<td style="text-align: right;">4 / 3 / 0</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">3 / 4 / 0</td>
+<td style="text-align: right;">4 / 1 / 2</td>
+<td style="text-align: right;">2 / 5 / 0</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">2 / 5 / 0</td>
+<td style="text-align: right;">2 / 5 / 0</td>
+<td style="text-align: right;">3 / 4 / 0</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">1 / 6 / 0</td>
+<td style="text-align: right;">1 / 6 / 0</td>
+<td style="text-align: right;">1 / 6 / 0</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">0 / 7 / 0</td>
+<td style="text-align: right;">0 / 7 / 0</td>
+<td style="text-align: right;">0 / 7 / 0</td>
+</tr>
+</tbody>
+</table>
+<p><em>Values count other trackers; full pairwise table is in <code>results/tables/pairwise.csv</code>.</em></p>
+<h2 id="5-method">5. Method</h2>
+<h3 id="51-source-data">5.1 Source data</h3>
+<ul>
+<li><strong>Dataset</strong>: clean test split <code>test/audio/identity</code> of lars76/pitch-benchmark v2.1 (<code>eval.tar</code>), 251 FLAC clips across 10 corpora, 1638.3 s (27.3 min), 16 kHz mono. The official dataset is licensed CC BY-NC-SA 4.0 for research use. PCB stores only a manifest of relative paths, SHA-256 hashes and durations; it does not redistribute the audio.</li>
+<li><strong>Manifest digest</strong>: <code>9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361</code>.</li>
+<li><strong>No reference annotations are used for any score</strong>: no pitch or voiced labels are loaded by the consistency runner or scorer.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th style="text-align: right;">Test clips</th>
+<th style="text-align: right;">Audio (s)</th>
+<th style="text-align: right;">Mean clip length (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APLAWD</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">13.6</td>
+<td style="text-align: right;">0.85</td>
+</tr>
+<tr>
+<td>AVID</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">257.7</td>
+<td style="text-align: right;">9.91</td>
+</tr>
+<tr>
+<td>Bach10Synth</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">211.8</td>
+<td style="text-align: right;">9.21</td>
+</tr>
+<tr>
+<td>FDA</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">130.8</td>
+<td style="text-align: right;">3.27</td>
+</tr>
+<tr>
+<td>KEELE</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">193.2</td>
+<td style="text-align: right;">9.66</td>
+</tr>
+<tr>
+<td>OSFGlottis</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">250.0</td>
+<td style="text-align: right;">10.00</td>
+</tr>
+<tr>
+<td>SVD</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">50.0</td>
+<td style="text-align: right;">1.92</td>
+</tr>
+<tr>
+<td>SpeechSynth</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">50.3</td>
+<td style="text-align: right;">1.93</td>
+</tr>
+<tr>
+<td>URMP</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">247.0</td>
+<td style="text-align: right;">9.88</td>
+</tr>
+<tr>
+<td>Vocadito</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">233.9</td>
+<td style="text-align: right;">9.74</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-trackers-and-fixed-operating-points">5.2 Trackers and fixed operating points</h3>
+<table>
+<thead>
+<tr>
+<th>Tracker</th>
+<th style="text-align: right;">Family</th>
+<th style="text-align: right;">Release / source</th>
+<th style="text-align: right;">Operating point</th>
+<th style="text-align: right;">Implementation notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AstraF0</td>
+<td style="text-align: right;">neural</td>
+<td style="text-align: right;">KdaiP/AstraF0 main f1b4d62</td>
+<td style="text-align: right;">provider default threshold 0.06 (&gt;), period_weight=0.0; confidence linearly aligned to 16 ms</td>
+<td style="text-align: right;">local upstream snapshot; weights astraf0.pt</td>
+</tr>
+<tr>
+<td>SwiftF0</td>
+<td style="text-align: right;">lightweight neural</td>
+<td style="text-align: right;">swift-f0 0.3.0 (ONNX Runtime 1.32.0)</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 SwiftF0 adapter: SAMPLE_RATE 16 kHz, ONNX CPU threads=1, default aligned-confidence threshold 0.50; linear confidence alignment</td>
+<td style="text-align: right;">swift_f0.SwiftF0 CPU detect with the package's bundled model.onnx</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU)</td>
+<td style="text-align: right;">neural</td>
+<td style="text-align: right;">torchfcpe 0.0.4 bundled fcpe_c_v001.pt</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 FCPE adapter: local_argmax decoder, band mask 32.7-1200 Hz, default aligned-confidence threshold 0.50; CUDA float32 forward pass and mel frontend on GPU; linear confidence alignment</td>
+<td style="text-align: right;">torchfcpe.spawn_bundled_infer_model on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126)</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX)</td>
+<td style="text-align: right;">probabilistic DSP</td>
+<td style="text-align: right;">nebula-win-x64-avx</td>
+<td style="text-align: right;">native binary voiced decision (Hz&gt;0); no confidence; nearest-neighbour alignment</td>
+<td style="text-align: right;">user-provided Rust AVX DLL, nebula_track at hop_ms=5.0</td>
+</tr>
+<tr>
+<td>Praat</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 wrapper</td>
+<td style="text-align: right;">official default threshold 0.60; Praat autocorrelation defaults</td>
+<td style="text-align: right;">parselmouth Sound.to_pitch, 16 kHz, floor 32.7 Hz, ceiling 1200 Hz</td>
+</tr>
+<tr>
+<td>SHS</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 wrapper</td>
+<td style="text-align: right;">official default threshold 0.50 on aligned strength</td>
+<td style="text-align: right;">parselmouth Sound.to_pitch_shs, 16 kHz, 32.7-1200 Hz</td>
+</tr>
+<tr>
+<td>RAPT</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 wrapper</td>
+<td style="text-align: right;">official default threshold 0.325; voice_bias mapped to -0.6..0.7</td>
+<td style="text-align: right;">SPro/PySPTK RAPT at 16 kHz, 32.7-1200 Hz</td>
+</tr>
+<tr>
+<td>SWIPE</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 wrapper</td>
+<td style="text-align: right;">official default threshold 0.45; threshold mapped to 0.2..0.5</td>
+<td style="text-align: right;">SPro/PySPTK SWIPE at 16 kHz, 32.7-1200 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>Classical trackers are the unmodified official pitch-benchmark v2.1 wrappers configured with the union search range 32.7–1200 Hz and official default confidence thresholds. Neural outputs are aligned to the shared 16 ms grid with the official linear-in-cents pitch / linear confidence rule (nearest-neighbour for Nebula's binary voicing flag) and clipped to the same 32.7–1200 Hz domain. No per-condition threshold tuning is performed. The default thresholds are fixed a priori from provider/official defaults; none is selected using the consistency score.</p>
+<h3 id="53-probe-definitions">5.3 Probe definitions</h3>
+<table>
+<thead>
+<tr>
+<th>Probe family</th>
+<th>Definition</th>
+<th>Expected relation on baseline trajectory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rate shift $R_r$</td>
+<td>Direct band-limited polyphase resampling (scipy.signal.resample_poly, float64), playback rate $r=2^{s/12}$ approximated by a rational $p/q$; $s\in{-4,-2,-1,+1,+2,+4}$ semitones</td>
+<td>$f_{R_r x}(t/r)=r f_x(t)$, voicing unchanged, duration $1/r$</td>
+</tr>
+<tr>
+<td>Reversal $J$</td>
+<td>Exact sample reversal $Jx[n]=x[N-1-n]$</td>
+<td>$f_{Jx}(t)=f_x(T_{\rm rev}-t)$, $T_{\rm rev}=(N-1)/f_s$</td>
+</tr>
+<tr>
+<td>Reversal×rate $R_rJ$</td>
+<td>Reverse exact, then direct resample ($s\in{-2,+2}$)</td>
+<td>$f_{R_rJx}(t/r)=r f_x(T_{\rm rev}-t)$</td>
+</tr>
+<tr>
+<td>White / pink noise</td>
+<td>Additive synthetic noise at TBR levels</td>
+<td>target F0 unchanged; stability vs own clean output</td>
+</tr>
+<tr>
+<td>Competing speech</td>
+<td>Single real speech donor from a different official speech corpus</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment</td>
+<td>RMS-equal sum of two real instrumental recordings (Bach10Synth + URMP)</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p>All probes use 16 kHz mono audio and an additive interference definition $20\log_{10}(\mathrm{rms}(x)/\mathrm{rms}(\alpha b))=\mathrm{TBR}$ over the whole clip. Interference TBR values are +20, +10, +5, 0, −5 dB. The same per-clip noise seed or donor crop is reused across TBR levels (paired dose–response). A global peak-guard gain is applied to the mixture only when needed to stay below 0.999 full scale. Direct resampling changes pitch, tempo, formants and vibrato rate together (tape/chipmunk effect); this is deliberate (no WSOLA/phase-vocoder artefacts) and is an out-of-distribution stress axis, not a model of natural singing. Reversal creates non-physiological time-reversed phonation; it is a diagnostic of temporal equivariance, especially for causal/streaming systems, not a naturalness claim.</p>
+<h3 id="54-metrics">5.4 Metrics</h3>
+<p>For clean frame times $t_j=0.016j$ s inside the 100 ms edge guard:</p>
+<ul>
+<li>Baseline expected pitch at $t$: $f_x(t)$ forward, $f_x(T_{\rm rev}-t)$ for reversed probes, multiplied by the exact rational rate $r$; expected voicing is the baseline voicing at the mapped time. Trajectories are sampled with the official rule: log-frequency linear interpolation between voiced neighbours, otherwise nearest voiced frame, 0 if nearest is unvoiced.</li>
+<li>Probe output is queried at $t/r$. Only baseline voiced frames whose expected pitch lies inside [32.7, 1200] Hz contribute to the primary denominator $N_{\rm ref}$. Frames where the expected pitch is outside this shared domain are excluded and reported as range-excluded.</li>
+<li>Residual $\delta=1200\log_2(f_{\rm aug}/(r f_{\rm clean}))$ in cents; a frame is pitch-consistent if $|\delta|&lt;50$. <strong>E2E@50</strong> = $100\cdot N(\text{baseline voiced, probe voiced, }|\delta|&lt;50)/N_{\rm ref}$. A voiced dropout always counts as failure.</li>
+<li>Secondary diagnostics: conditional agreement among jointly voiced frames; voiced retention; unvoiced retention and false activation; voicing agreement; clip-macro median/p90/p95 |δ|, mean absolute and signed cent error; octave-inconsistency rate (δ in [1100,1300] up or [−1300,−1100] down).</li>
+<li><strong>Indices</strong>: GEI = mean E2E@50 over 9 geometric conditions; ISI = mean over 20 interference cells; PCB Score = (GEI+ISI)/2. Within each condition, frame counts are pooled per corpus and the ten corpora are averaged equally, matching the official benchmark's equal-corpus macro convention. Consequently all analyses are paired on the same source clips, conditions and corpora for every tracker.</li>
+</ul>
+<h3 id="55-interference-donor-construction">5.5 Interference donor construction</h3>
+<ul>
+<li><strong>White noise</strong>: standard normal draws from NumPy PCG64, mean-centred, unit RMS.</li>
+<li><strong>Pink noise</strong>: white Gaussian input multiplied in the frequency domain by $1/\sqrt{f}$ (PSD $\propto1/f$), DC zeroed, inverse FFT, mean-centred, unit RMS.</li>
+<li><strong>Competing speech</strong>: candidates are all clean test clips from AVID, APLAWD, FDA, KEELE, OSFGlottis and SVD except clips from the target's own corpus; a donor at least as long as the target is chosen by a PCG64 RNG seeded from the target key's SHA-256 digest, and a random contiguous crop of target length is taken. If no long donor exists, a cyclic tiling with 20 ms raised-cosine joins is used.</li>
+<li><strong>Instrumental accompaniment</strong>: one donor from Bach10Synth and one from URMP (excluding the target clip if it belongs to that corpus), same selection/crop rule, each normalised to unit RMS and summed; the two-line bed is normalised to unit RMS before TBR scaling.</li>
+<li>Exact seeds, donors, crops and levels are deterministic functions of the manifest key, interference type and code version; all public code is in <code>pcb/transforms.py</code>.</li>
+</ul>
+<h3 id="56-failure-handling-and-reproducibility">5.6 Failure handling and reproducibility</h3>
+<ul>
+<li>All 8 evaluated trackers completed all 30 cells (clean control + 29 probes) with zero clip errors; each of the 251 source clips is scored against its own clean baseline in every probe.</li>
+<li>Result cells are written atomically as JSON; runs resume from completed cells. Commands are provided in <code>scripts/run_full.ps1</code> and <code>README.md</code>; Python/library versions are recorded in <code>environment.json</code>.</li>
+<li>Unit tests cover frequency scaling, exact reversal, deterministic unit-RMS noise beds, TBR calibration, metric algebra, analytic equivariance and zero-residual cases; results in <code>tests/</code>.</li>
+</ul>
+<h3 id="57-limitations-and-responsible-interpretation">5.7 Limitations and responsible interpretation</h3>
+<ol>
+<li><strong>Consistency is not accuracy.</strong> A tracker can be systematically biased or output a constant pitch and be perfectly self-consistent. PCB deliberately does not use labels; clean voiced coverage, non-degenerate activity and the companion accuracy benchmark are needed to interpret consistency.</li>
+<li><strong>Interference axis is stability, not ground truth.</strong> The clean reference is the tracker's own output; changes under interference may reflect either genuine failure to track the target or sensitivity to unmasked information. Low TBR (≤0 dB) makes the target non-dominant or inaudible; curves should be read by level, not only as a single averaged index.</li>
+<li><strong>Resampling is not realistic natural pitch change.</strong> It couples F0, tempo, formants and vibrato rate and is deliberately a simple analytic covariate shift; direct resampling avoids WSOLA/phase-vocoder F0 artefacts but is not an ecologically natural singing corpus. Reversed speech is likewise a stress test.</li>
+<li><strong>Fixed operating points.</strong> Results describe the published provider/official defaults with the common 32.7–1200 Hz domain and 16 kHz grid. Re-tuning thresholds, changing pitch range, or using GPU/streaming variants can change consistency; this benchmark does not measure those degrees of freedom.</li>
+<li><strong>Intrinsic degeneracy guard.</strong> All-unvoiced trackers have an empty primary denominator and are reported as undefined/degenerate (not ranked). Constant-pitch trackers can pass reversal but fail rate scaling. PCB does not claim to detect every stable bias; always inspect clean activity coverage.</li>
+<li><strong>CIs refer to the fixed ten corpora and their clips.</strong> The cluster bootstrap accounts for within-clip correlation of the 29 probes but does not model speaker-population uncertainty or corpus-selection uncertainty.</li>
+</ol>
+<h2 id="6-reproducibility">6. Reproducibility</h2>
+<pre><code class="language-powershell">$root = '...\pitch_consistency_benchmark'
+$env:PYTHONPATH = $root
+python -m pcb manifest --root $root
+python -m pcb run --root $root --workers 6
+python -m pcb score --root $root
+python -m pcb report --root $root
+python -m pytest -q tests
+</code></pre>
+<p><strong>Artifacts</strong>: <code>results/cells/&lt;tracker&gt;/&lt;condition&gt;.json</code> (per-clip counts and diagnostics), <code>results/baselines/</code> (frozen clean outputs), <code>results/summary.json</code>, <code>results/tables/*.csv</code>, <code>reports/figures/*.png|svg</code>, <code>data/source_manifest.json</code>, <code>data/design.json</code>.</p>
+<p><strong>Citation / attribution</strong>: If you use this benchmark, cite the source corpus lars76/pitch-benchmark v2.1 and the trackers' original publications. The PCB code is released under the MIT License; the original audio dataset retains its own license and is not redistributed here.</p>
+<hr />
+<h2 id="appendix-a-full-per-condition-table-all-29-probes-e2e50">Appendix A. Full per-condition table (all 29 probes, E2E@50 %)</h2>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">AstraF0</th>
+<th style="text-align: right;">SwiftF0</th>
+<th style="text-align: right;">FCPE (CUDA GPU)</th>
+<th style="text-align: right;">Nebula (Rust AVX)</th>
+<th style="text-align: right;">Praat</th>
+<th style="text-align: right;">SHS</th>
+<th style="text-align: right;">RAPT</th>
+<th style="text-align: right;">SWIPE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rate -4 st</td>
+<td style="text-align: right;"><strong>97.8</strong></td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">89.7</td>
+<td style="text-align: right;">89.8</td>
+<td style="text-align: right;">84.1</td>
+</tr>
+<tr>
+<td>rate -2 st</td>
+<td style="text-align: right;"><strong>97.7</strong></td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">85.2</td>
+</tr>
+<tr>
+<td>rate -1 st</td>
+<td style="text-align: right;"><strong>97.7</strong></td>
+<td style="text-align: right;">97.2</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">90.9</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">85.4</td>
+</tr>
+<tr>
+<td>rate +1 st</td>
+<td style="text-align: right;"><strong>97.8</strong></td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">91.6</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">85.2</td>
+</tr>
+<tr>
+<td>rate +2 st</td>
+<td style="text-align: right;"><strong>97.8</strong></td>
+<td style="text-align: right;">97.1</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">88.5</td>
+<td style="text-align: right;">88.8</td>
+<td style="text-align: right;">85.2</td>
+</tr>
+<tr>
+<td>rate +4 st</td>
+<td style="text-align: right;"><strong>97.1</strong></td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">92.1</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">87.3</td>
+<td style="text-align: right;">84.7</td>
+</tr>
+<tr>
+<td>reversal</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;"><strong>99.1</strong></td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">89.4</td>
+<td style="text-align: right;">90.1</td>
+</tr>
+<tr>
+<td>reverse + -2 st</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;"><strong>96.8</strong></td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">93.7</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">89.1</td>
+<td style="text-align: right;">88.4</td>
+<td style="text-align: right;">84.0</td>
+</tr>
+<tr>
+<td>reverse + +2 st</td>
+<td style="text-align: right;">93.8</td>
+<td style="text-align: right;"><strong>96.7</strong></td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">88.0</td>
+<td style="text-align: right;">87.5</td>
+<td style="text-align: right;">81.4</td>
+</tr>
+<tr>
+<td>White noise @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.1</strong></td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">91.6</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">91.0</td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">85.8</td>
+</tr>
+<tr>
+<td>White noise @ +10 dB TBR</td>
+<td style="text-align: right;"><strong>98.2</strong></td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">94.3</td>
+<td style="text-align: right;">86.5</td>
+<td style="text-align: right;">83.0</td>
+<td style="text-align: right;">80.1</td>
+<td style="text-align: right;">78.9</td>
+<td style="text-align: right;">74.0</td>
+</tr>
+<tr>
+<td>White noise @ +5 dB TBR</td>
+<td style="text-align: right;"><strong>97.1</strong></td>
+<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">93.1</td>
+<td style="text-align: right;">81.6</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: right;">66.0</td>
+<td style="text-align: right;">60.3</td>
+<td style="text-align: right;">59.3</td>
+</tr>
+<tr>
+<td>White noise @ +0 dB TBR</td>
+<td style="text-align: right;"><strong>95.3</strong></td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">72.4</td>
+<td style="text-align: right;">31.8</td>
+<td style="text-align: right;">41.0</td>
+<td style="text-align: right;">27.6</td>
+<td style="text-align: right;">38.8</td>
+</tr>
+<tr>
+<td>White noise @ -5 dB TBR</td>
+<td style="text-align: right;"><strong>91.9</strong></td>
+<td style="text-align: right;">86.9</td>
+<td style="text-align: right;">81.0</td>
+<td style="text-align: right;">53.9</td>
+<td style="text-align: right;">5.1</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">13.1</td>
+</tr>
+<tr>
+<td>Pink noise @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">88.8</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">91.7</td>
+<td style="text-align: right;">95.3</td>
+<td style="text-align: right;">84.9</td>
+</tr>
+<tr>
+<td>Pink noise @ +10 dB TBR</td>
+<td style="text-align: right;"><strong>97.1</strong></td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">79.9</td>
+<td style="text-align: right;">88.9</td>
+<td style="text-align: right;">83.5</td>
+<td style="text-align: right;">84.4</td>
+<td style="text-align: right;">68.9</td>
+</tr>
+<tr>
+<td>Pink noise @ +5 dB TBR</td>
+<td style="text-align: right;"><strong>95.2</strong></td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">69.1</td>
+<td style="text-align: right;">75.5</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">71.1</td>
+<td style="text-align: right;">50.5</td>
+</tr>
+<tr>
+<td>Pink noise @ +0 dB TBR</td>
+<td style="text-align: right;"><strong>92.1</strong></td>
+<td style="text-align: right;">87.6</td>
+<td style="text-align: right;">84.7</td>
+<td style="text-align: right;">50.7</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">55.3</td>
+<td style="text-align: right;">45.9</td>
+<td style="text-align: right;">24.3</td>
+</tr>
+<tr>
+<td>Pink noise @ -5 dB TBR</td>
+<td style="text-align: right;"><strong>86.0</strong></td>
+<td style="text-align: right;">74.3</td>
+<td style="text-align: right;">67.7</td>
+<td style="text-align: right;">28.4</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">28.1</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">5.8</td>
+</tr>
+<tr>
+<td>Competing speech @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>98.5</strong></td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">88.1</td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">93.1</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">84.3</td>
+</tr>
+<tr>
+<td>Competing speech @ +10 dB TBR</td>
+<td style="text-align: right;"><strong>92.1</strong></td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">84.8</td>
+<td style="text-align: right;">75.8</td>
+<td style="text-align: right;">81.5</td>
+<td style="text-align: right;">84.3</td>
+<td style="text-align: right;">81.0</td>
+<td style="text-align: right;">74.5</td>
+</tr>
+<tr>
+<td>Competing speech @ +5 dB TBR</td>
+<td style="text-align: right;">80.2</td>
+<td style="text-align: right;"><strong>85.9</strong></td>
+<td style="text-align: right;">75.3</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">70.9</td>
+<td style="text-align: right;">75.5</td>
+<td style="text-align: right;">69.4</td>
+<td style="text-align: right;">69.3</td>
+</tr>
+<tr>
+<td>Competing speech @ +0 dB TBR</td>
+<td style="text-align: right;">59.0</td>
+<td style="text-align: right;"><strong>78.0</strong></td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: right;">59.7</td>
+<td style="text-align: right;">57.1</td>
+<td style="text-align: right;">63.5</td>
+<td style="text-align: right;">57.1</td>
+<td style="text-align: right;">57.9</td>
+</tr>
+<tr>
+<td>Competing speech @ -5 dB TBR</td>
+<td style="text-align: right;">38.4</td>
+<td style="text-align: right;"><strong>68.7</strong></td>
+<td style="text-align: right;">52.7</td>
+<td style="text-align: right;">51.0</td>
+<td style="text-align: right;">46.2</td>
+<td style="text-align: right;">52.1</td>
+<td style="text-align: right;">47.3</td>
+<td style="text-align: right;">47.5</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>98.4</strong></td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;">84.0</td>
+<td style="text-align: right;">93.8</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">91.8</td>
+<td style="text-align: right;">85.1</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +10 dB TBR</td>
+<td style="text-align: right;"><strong>95.9</strong></td>
+<td style="text-align: right;">76.8</td>
+<td style="text-align: right;">80.3</td>
+<td style="text-align: right;">69.2</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">79.6</td>
+<td style="text-align: right;">69.9</td>
+<td style="text-align: right;">73.2</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +5 dB TBR</td>
+<td style="text-align: right;"><strong>92.3</strong></td>
+<td style="text-align: right;">60.6</td>
+<td style="text-align: right;">68.0</td>
+<td style="text-align: right;">59.3</td>
+<td style="text-align: right;">49.4</td>
+<td style="text-align: right;">66.3</td>
+<td style="text-align: right;">51.2</td>
+<td style="text-align: right;">63.0</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +0 dB TBR</td>
+<td style="text-align: right;"><strong>82.4</strong></td>
+<td style="text-align: right;">43.4</td>
+<td style="text-align: right;">50.3</td>
+<td style="text-align: right;">48.1</td>
+<td style="text-align: right;">29.8</td>
+<td style="text-align: right;">45.4</td>
+<td style="text-align: right;">32.1</td>
+<td style="text-align: right;">45.1</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ -5 dB TBR</td>
+<td style="text-align: right;"><strong>59.1</strong></td>
+<td style="text-align: right;">28.1</td>
+<td style="text-align: right;">30.3</td>
+<td style="text-align: right;">36.1</td>
+<td style="text-align: right;">16.2</td>
+<td style="text-align: right;">23.4</td>
+<td style="text-align: right;">17.9</td>
+<td style="text-align: right;">27.9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-b-full-per-condition-conditional-pitch-agreement-50c">Appendix B. Full per-condition conditional pitch agreement @50c (%)</h2>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">AstraF0</th>
+<th style="text-align: right;">SwiftF0</th>
+<th style="text-align: right;">FCPE (CUDA GPU)</th>
+<th style="text-align: right;">Nebula (Rust AVX)</th>
+<th style="text-align: right;">Praat</th>
+<th style="text-align: right;">SHS</th>
+<th style="text-align: right;">RAPT</th>
+<th style="text-align: right;">SWIPE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rate -4 st</td>
+<td style="text-align: right;">99.04</td>
+<td style="text-align: right;">99.13</td>
+<td style="text-align: right;"><strong>99.44</strong></td>
+<td style="text-align: right;">96.51</td>
+<td style="text-align: right;">98.13</td>
+<td style="text-align: right;">95.29</td>
+<td style="text-align: right;">92.12</td>
+<td style="text-align: right;">91.92</td>
+</tr>
+<tr>
+<td>rate -2 st</td>
+<td style="text-align: right;">98.98</td>
+<td style="text-align: right;">99.21</td>
+<td style="text-align: right;"><strong>99.59</strong></td>
+<td style="text-align: right;">96.52</td>
+<td style="text-align: right;">98.64</td>
+<td style="text-align: right;">95.40</td>
+<td style="text-align: right;">92.17</td>
+<td style="text-align: right;">92.06</td>
+</tr>
+<tr>
+<td>rate -1 st</td>
+<td style="text-align: right;">99.17</td>
+<td style="text-align: right;">99.18</td>
+<td style="text-align: right;"><strong>99.62</strong></td>
+<td style="text-align: right;">96.94</td>
+<td style="text-align: right;">98.88</td>
+<td style="text-align: right;">95.91</td>
+<td style="text-align: right;">92.29</td>
+<td style="text-align: right;">92.45</td>
+</tr>
+<tr>
+<td>rate +1 st</td>
+<td style="text-align: right;">99.16</td>
+<td style="text-align: right;">99.09</td>
+<td style="text-align: right;"><strong>99.50</strong></td>
+<td style="text-align: right;">96.70</td>
+<td style="text-align: right;">98.78</td>
+<td style="text-align: right;">96.35</td>
+<td style="text-align: right;">91.68</td>
+<td style="text-align: right;">92.36</td>
+</tr>
+<tr>
+<td>rate +2 st</td>
+<td style="text-align: right;">99.07</td>
+<td style="text-align: right;">99.08</td>
+<td style="text-align: right;"><strong>99.38</strong></td>
+<td style="text-align: right;">96.26</td>
+<td style="text-align: right;">98.58</td>
+<td style="text-align: right;">95.66</td>
+<td style="text-align: right;">91.31</td>
+<td style="text-align: right;">91.62</td>
+</tr>
+<tr>
+<td>rate +4 st</td>
+<td style="text-align: right;">98.67</td>
+<td style="text-align: right;">98.63</td>
+<td style="text-align: right;"><strong>99.00</strong></td>
+<td style="text-align: right;">96.12</td>
+<td style="text-align: right;">97.75</td>
+<td style="text-align: right;">95.63</td>
+<td style="text-align: right;">90.35</td>
+<td style="text-align: right;">90.87</td>
+</tr>
+<tr>
+<td>reversal</td>
+<td style="text-align: right;">96.25</td>
+<td style="text-align: right;">99.74</td>
+<td style="text-align: right;">99.51</td>
+<td style="text-align: right;">98.54</td>
+<td style="text-align: right;"><strong>99.83</strong></td>
+<td style="text-align: right;">98.95</td>
+<td style="text-align: right;">94.05</td>
+<td style="text-align: right;">95.17</td>
+</tr>
+<tr>
+<td>reverse + -2 st</td>
+<td style="text-align: right;">95.85</td>
+<td style="text-align: right;"><strong>99.20</strong></td>
+<td style="text-align: right;">99.19</td>
+<td style="text-align: right;">96.58</td>
+<td style="text-align: right;">98.71</td>
+<td style="text-align: right;">95.05</td>
+<td style="text-align: right;">92.59</td>
+<td style="text-align: right;">91.26</td>
+</tr>
+<tr>
+<td>reverse + +2 st</td>
+<td style="text-align: right;">95.91</td>
+<td style="text-align: right;">98.93</td>
+<td style="text-align: right;"><strong>98.99</strong></td>
+<td style="text-align: right;">96.29</td>
+<td style="text-align: right;">98.59</td>
+<td style="text-align: right;">95.47</td>
+<td style="text-align: right;">92.07</td>
+<td style="text-align: right;">89.60</td>
+</tr>
+<tr>
+<td>White noise @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.79</strong></td>
+<td style="text-align: right;">99.65</td>
+<td style="text-align: right;">99.55</td>
+<td style="text-align: right;">97.90</td>
+<td style="text-align: right;">99.48</td>
+<td style="text-align: right;">99.67</td>
+<td style="text-align: right;">98.34</td>
+<td style="text-align: right;">97.47</td>
+</tr>
+<tr>
+<td>White noise @ +10 dB TBR</td>
+<td style="text-align: right;">99.44</td>
+<td style="text-align: right;">99.21</td>
+<td style="text-align: right;">99.29</td>
+<td style="text-align: right;">96.49</td>
+<td style="text-align: right;"><strong>99.47</strong></td>
+<td style="text-align: right;">99.38</td>
+<td style="text-align: right;">96.59</td>
+<td style="text-align: right;">96.47</td>
+</tr>
+<tr>
+<td>White noise @ +5 dB TBR</td>
+<td style="text-align: right;">98.75</td>
+<td style="text-align: right;">98.67</td>
+<td style="text-align: right;">99.02</td>
+<td style="text-align: right;">95.82</td>
+<td style="text-align: right;"><strong>99.42</strong></td>
+<td style="text-align: right;">99.26</td>
+<td style="text-align: right;">94.85</td>
+<td style="text-align: right;">95.69</td>
+</tr>
+<tr>
+<td>White noise @ +0 dB TBR</td>
+<td style="text-align: right;">97.49</td>
+<td style="text-align: right;">98.03</td>
+<td style="text-align: right;">98.65</td>
+<td style="text-align: right;">94.48</td>
+<td style="text-align: right;">98.80</td>
+<td style="text-align: right;"><strong>99.11</strong></td>
+<td style="text-align: right;">92.90</td>
+<td style="text-align: right;">93.64</td>
+</tr>
+<tr>
+<td>White noise @ -5 dB TBR</td>
+<td style="text-align: right;">95.13</td>
+<td style="text-align: right;">96.94</td>
+<td style="text-align: right;">97.57</td>
+<td style="text-align: right;">90.97</td>
+<td style="text-align: right;">95.28</td>
+<td style="text-align: right;"><strong>97.65</strong></td>
+<td style="text-align: right;">88.22</td>
+<td style="text-align: right;">90.79</td>
+</tr>
+<tr>
+<td>Pink noise @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.62</strong></td>
+<td style="text-align: right;">99.58</td>
+<td style="text-align: right;">99.47</td>
+<td style="text-align: right;">97.59</td>
+<td style="text-align: right;">99.56</td>
+<td style="text-align: right;">99.09</td>
+<td style="text-align: right;">98.08</td>
+<td style="text-align: right;">96.62</td>
+</tr>
+<tr>
+<td>Pink noise @ +10 dB TBR</td>
+<td style="text-align: right;">98.72</td>
+<td style="text-align: right;">99.01</td>
+<td style="text-align: right;">99.11</td>
+<td style="text-align: right;">95.83</td>
+<td style="text-align: right;"><strong>99.24</strong></td>
+<td style="text-align: right;">97.67</td>
+<td style="text-align: right;">96.03</td>
+<td style="text-align: right;">95.40</td>
+</tr>
+<tr>
+<td>Pink noise @ +5 dB TBR</td>
+<td style="text-align: right;">97.49</td>
+<td style="text-align: right;">98.48</td>
+<td style="text-align: right;">98.72</td>
+<td style="text-align: right;">93.86</td>
+<td style="text-align: right;"><strong>98.88</strong></td>
+<td style="text-align: right;">95.98</td>
+<td style="text-align: right;">94.46</td>
+<td style="text-align: right;">93.46</td>
+</tr>
+<tr>
+<td>Pink noise @ +0 dB TBR</td>
+<td style="text-align: right;">95.61</td>
+<td style="text-align: right;">97.59</td>
+<td style="text-align: right;">97.98</td>
+<td style="text-align: right;">86.82</td>
+<td style="text-align: right;"><strong>98.74</strong></td>
+<td style="text-align: right;">91.62</td>
+<td style="text-align: right;">90.13</td>
+<td style="text-align: right;">91.08</td>
+</tr>
+<tr>
+<td>Pink noise @ -5 dB TBR</td>
+<td style="text-align: right;">92.20</td>
+<td style="text-align: right;"><strong>96.66</strong></td>
+<td style="text-align: right;">95.79</td>
+<td style="text-align: right;">74.15</td>
+<td style="text-align: right;">96.64</td>
+<td style="text-align: right;">81.99</td>
+<td style="text-align: right;">87.32</td>
+<td style="text-align: right;">84.14</td>
+</tr>
+<tr>
+<td>Competing speech @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.28</strong></td>
+<td style="text-align: right;">98.79</td>
+<td style="text-align: right;">98.97</td>
+<td style="text-align: right;">92.99</td>
+<td style="text-align: right;">97.15</td>
+<td style="text-align: right;">96.56</td>
+<td style="text-align: right;">95.44</td>
+<td style="text-align: right;">92.01</td>
+</tr>
+<tr>
+<td>Competing speech @ +10 dB TBR</td>
+<td style="text-align: right;">94.13</td>
+<td style="text-align: right;">93.42</td>
+<td style="text-align: right;"><strong>95.01</strong></td>
+<td style="text-align: right;">83.17</td>
+<td style="text-align: right;">87.10</td>
+<td style="text-align: right;">91.14</td>
+<td style="text-align: right;">82.82</td>
+<td style="text-align: right;">85.74</td>
+</tr>
+<tr>
+<td>Competing speech @ +5 dB TBR</td>
+<td style="text-align: right;">83.95</td>
+<td style="text-align: right;">88.49</td>
+<td style="text-align: right;"><strong>89.79</strong></td>
+<td style="text-align: right;">76.77</td>
+<td style="text-align: right;">79.46</td>
+<td style="text-align: right;">84.39</td>
+<td style="text-align: right;">71.90</td>
+<td style="text-align: right;">81.20</td>
+</tr>
+<tr>
+<td>Competing speech @ +0 dB TBR</td>
+<td style="text-align: right;">65.98</td>
+<td style="text-align: right;"><strong>81.55</strong></td>
+<td style="text-align: right;">80.19</td>
+<td style="text-align: right;">68.96</td>
+<td style="text-align: right;">68.00</td>
+<td style="text-align: right;">74.24</td>
+<td style="text-align: right;">60.93</td>
+<td style="text-align: right;">71.60</td>
+</tr>
+<tr>
+<td>Competing speech @ -5 dB TBR</td>
+<td style="text-align: right;">48.17</td>
+<td style="text-align: right;"><strong>73.80</strong></td>
+<td style="text-align: right;">68.93</td>
+<td style="text-align: right;">60.43</td>
+<td style="text-align: right;">58.48</td>
+<td style="text-align: right;">63.17</td>
+<td style="text-align: right;">52.64</td>
+<td style="text-align: right;">62.07</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.42</strong></td>
+<td style="text-align: right;">96.62</td>
+<td style="text-align: right;">98.79</td>
+<td style="text-align: right;">88.46</td>
+<td style="text-align: right;">95.38</td>
+<td style="text-align: right;">93.46</td>
+<td style="text-align: right;">93.02</td>
+<td style="text-align: right;">88.45</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +10 dB TBR</td>
+<td style="text-align: right;"><strong>97.75</strong></td>
+<td style="text-align: right;">78.78</td>
+<td style="text-align: right;">94.73</td>
+<td style="text-align: right;">74.29</td>
+<td style="text-align: right;">74.63</td>
+<td style="text-align: right;">85.76</td>
+<td style="text-align: right;">71.03</td>
+<td style="text-align: right;">79.45</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +5 dB TBR</td>
+<td style="text-align: right;"><strong>94.45</strong></td>
+<td style="text-align: right;">62.33</td>
+<td style="text-align: right;">87.06</td>
+<td style="text-align: right;">64.85</td>
+<td style="text-align: right;">54.70</td>
+<td style="text-align: right;">74.98</td>
+<td style="text-align: right;">52.02</td>
+<td style="text-align: right;">70.22</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +0 dB TBR</td>
+<td style="text-align: right;"><strong>84.58</strong></td>
+<td style="text-align: right;">44.38</td>
+<td style="text-align: right;">71.39</td>
+<td style="text-align: right;">53.93</td>
+<td style="text-align: right;">33.81</td>
+<td style="text-align: right;">55.19</td>
+<td style="text-align: right;">32.61</td>
+<td style="text-align: right;">55.33</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ -5 dB TBR</td>
+<td style="text-align: right;"><strong>61.00</strong></td>
+<td style="text-align: right;">28.65</td>
+<td style="text-align: right;">47.15</td>
+<td style="text-align: right;">41.60</td>
+<td style="text-align: right;">18.20</td>
+<td style="text-align: right;">29.65</td>
+<td style="text-align: right;">18.07</td>
+<td style="text-align: right;">37.49</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-c-full-per-condition-voiced-retention">Appendix C. Full per-condition voiced retention (%)</h2>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">AstraF0</th>
+<th style="text-align: right;">SwiftF0</th>
+<th style="text-align: right;">FCPE (CUDA GPU)</th>
+<th style="text-align: right;">Nebula (Rust AVX)</th>
+<th style="text-align: right;">Praat</th>
+<th style="text-align: right;">SHS</th>
+<th style="text-align: right;">RAPT</th>
+<th style="text-align: right;">SWIPE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rate -4 st</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">91.1</td>
+</tr>
+<tr>
+<td>rate -2 st</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">96.9</td>
+<td style="text-align: right;">93.8</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">92.2</td>
+</tr>
+<tr>
+<td>rate -1 st</td>
+<td style="text-align: right;"><strong>98.6</strong></td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">97.3</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">92.0</td>
+</tr>
+<tr>
+<td>rate +1 st</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">92.0</td>
+</tr>
+<tr>
+<td>rate +2 st</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">97.9</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">97.3</td>
+<td style="text-align: right;">92.9</td>
+</tr>
+<tr>
+<td>rate +4 st</td>
+<td style="text-align: right;"><strong>98.4</strong></td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">92.7</td>
+</tr>
+<tr>
+<td>reversal</td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;"><strong>99.3</strong></td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">98.8</td>
+<td style="text-align: right;">99.2</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">94.5</td>
+</tr>
+<tr>
+<td>reverse + -2 st</td>
+<td style="text-align: right;"><strong>98.1</strong></td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">95.6</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">96.9</td>
+<td style="text-align: right;">93.7</td>
+<td style="text-align: right;">95.5</td>
+<td style="text-align: right;">91.7</td>
+</tr>
+<tr>
+<td>reverse + +2 st</td>
+<td style="text-align: right;"><strong>97.8</strong></td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">92.0</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">90.1</td>
+</tr>
+<tr>
+<td>White noise @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.3</strong></td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">93.3</td>
+<td style="text-align: right;">97.3</td>
+<td style="text-align: right;">91.3</td>
+<td style="text-align: right;">95.7</td>
+<td style="text-align: right;">88.0</td>
+</tr>
+<tr>
+<td>White noise @ +10 dB TBR</td>
+<td style="text-align: right;"><strong>98.8</strong></td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">83.5</td>
+<td style="text-align: right;">80.6</td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;">76.5</td>
+</tr>
+<tr>
+<td>White noise @ +5 dB TBR</td>
+<td style="text-align: right;"><strong>98.3</strong></td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">85.0</td>
+<td style="text-align: right;">63.9</td>
+<td style="text-align: right;">66.5</td>
+<td style="text-align: right;">63.6</td>
+<td style="text-align: right;">61.7</td>
+</tr>
+<tr>
+<td>White noise @ +0 dB TBR</td>
+<td style="text-align: right;"><strong>97.8</strong></td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">91.4</td>
+<td style="text-align: right;">76.5</td>
+<td style="text-align: right;">32.2</td>
+<td style="text-align: right;">41.4</td>
+<td style="text-align: right;">29.5</td>
+<td style="text-align: right;">41.1</td>
+</tr>
+<tr>
+<td>White noise @ -5 dB TBR</td>
+<td style="text-align: right;"><strong>96.6</strong></td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">82.9</td>
+<td style="text-align: right;">59.1</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">11.7</td>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">14.4</td>
+</tr>
+<tr>
+<td>Pink noise @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.1</strong></td>
+<td style="text-align: right;">98.1</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">90.9</td>
+<td style="text-align: right;">98.4</td>
+<td style="text-align: right;">92.6</td>
+<td style="text-align: right;">97.2</td>
+<td style="text-align: right;">87.8</td>
+</tr>
+<tr>
+<td>Pink noise @ +10 dB TBR</td>
+<td style="text-align: right;"><strong>98.3</strong></td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">83.3</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">85.5</td>
+<td style="text-align: right;">87.9</td>
+<td style="text-align: right;">72.2</td>
+</tr>
+<tr>
+<td>Pink noise @ +5 dB TBR</td>
+<td style="text-align: right;"><strong>97.7</strong></td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">76.3</td>
+<td style="text-align: right;">76.6</td>
+<td style="text-align: right;">75.2</td>
+<td style="text-align: right;">53.8</td>
+</tr>
+<tr>
+<td>Pink noise @ +0 dB TBR</td>
+<td style="text-align: right;"><strong>96.3</strong></td>
+<td style="text-align: right;">89.8</td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">58.0</td>
+<td style="text-align: right;">53.7</td>
+<td style="text-align: right;">60.2</td>
+<td style="text-align: right;">50.7</td>
+<td style="text-align: right;">26.7</td>
+</tr>
+<tr>
+<td>Pink noise @ -5 dB TBR</td>
+<td style="text-align: right;"><strong>93.2</strong></td>
+<td style="text-align: right;">76.9</td>
+<td style="text-align: right;">70.7</td>
+<td style="text-align: right;">38.5</td>
+<td style="text-align: right;">20.7</td>
+<td style="text-align: right;">33.9</td>
+<td style="text-align: right;">14.7</td>
+<td style="text-align: right;">7.0</td>
+</tr>
+<tr>
+<td>Competing speech @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.2</strong></td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">98.9</td>
+<td style="text-align: right;">91.3</td>
+</tr>
+<tr>
+<td>Competing speech @ +10 dB TBR</td>
+<td style="text-align: right;"><strong>97.8</strong></td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">90.8</td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">92.3</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">86.3</td>
+</tr>
+<tr>
+<td>Competing speech @ +5 dB TBR</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;"><strong>97.0</strong></td>
+<td style="text-align: right;">83.8</td>
+<td style="text-align: right;">88.3</td>
+<td style="text-align: right;">89.2</td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">85.2</td>
+</tr>
+<tr>
+<td>Competing speech @ +0 dB TBR</td>
+<td style="text-align: right;">88.0</td>
+<td style="text-align: right;"><strong>95.6</strong></td>
+<td style="text-align: right;">79.0</td>
+<td style="text-align: right;">86.2</td>
+<td style="text-align: right;">83.7</td>
+<td style="text-align: right;">85.2</td>
+<td style="text-align: right;">93.5</td>
+<td style="text-align: right;">80.6</td>
+</tr>
+<tr>
+<td>Competing speech @ -5 dB TBR</td>
+<td style="text-align: right;">77.5</td>
+<td style="text-align: right;"><strong>92.8</strong></td>
+<td style="text-align: right;">76.0</td>
+<td style="text-align: right;">83.9</td>
+<td style="text-align: right;">78.2</td>
+<td style="text-align: right;">82.0</td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">76.1</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +20 dB TBR</td>
+<td style="text-align: right;"><strong>99.0</strong></td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">96.1</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +10 dB TBR</td>
+<td style="text-align: right;">98.1</td>
+<td style="text-align: right;">97.5</td>
+<td style="text-align: right;">84.6</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;"><strong>98.5</strong></td>
+<td style="text-align: right;">91.8</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +5 dB TBR</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">97.2</td>
+<td style="text-align: right;">77.7</td>
+<td style="text-align: right;">91.5</td>
+<td style="text-align: right;">91.1</td>
+<td style="text-align: right;">88.3</td>
+<td style="text-align: right;"><strong>98.6</strong></td>
+<td style="text-align: right;">89.6</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ +0 dB TBR</td>
+<td style="text-align: right;">97.2</td>
+<td style="text-align: right;">97.7</td>
+<td style="text-align: right;">69.9</td>
+<td style="text-align: right;">89.4</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">82.1</td>
+<td style="text-align: right;"><strong>98.5</strong></td>
+<td style="text-align: right;">81.2</td>
+</tr>
+<tr>
+<td>Instrumental accompaniment @ -5 dB TBR</td>
+<td style="text-align: right;">96.5</td>
+<td style="text-align: right;">98.2</td>
+<td style="text-align: right;">64.3</td>
+<td style="text-align: right;">87.4</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">79.1</td>
+<td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">74.7</td>
+</tr>
+</tbody>
+</table></div></body></html>

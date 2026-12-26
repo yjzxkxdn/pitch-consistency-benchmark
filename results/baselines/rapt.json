@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.0.0",
+  "tracker": "rapt",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 9.785,
+  "timestamp_utc": "2026-12-26T15:33:47.286901+00:00",
+  "npz_sha256": "cd7b79ccc56cc3b5e2f40d7a19ff0d89f78135b140e5971098cbe22f909e9750",
+  "metadata": {
+    "id": "rapt",
+    "display": "RAPT",
+    "family": "signal processing",
+    "release": "official pitch-benchmark v2.1 wrapper",
+    "operating_point": "official default threshold 0.325; voice_bias mapped to -0.6..0.7",
+    "source": "SPro/PySPTK RAPT at 16 kHz, 32.7-1200 Hz",
+    "evaluated": true
+  }
+}

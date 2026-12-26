@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.0.0",
+  "tracker": "nebula",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 188.676,
+  "timestamp_utc": "2026-12-26T15:36:45.906947+00:00",
+  "npz_sha256": "34bd55b6380c32d10f53decbf16a7cd67295f51daf1ac3a7043201595bb97ce0",
+  "metadata": {
+    "id": "nebula",
+    "display": "Nebula (Rust AVX)",
+    "family": "probabilistic DSP",
+    "release": "nebula-win-x64-avx",
+    "operating_point": "native binary voiced decision (Hz>0); no confidence; nearest-neighbour alignment",
+    "source": "user-provided Rust AVX DLL, nebula_track at hop_ms=5.0",
+    "evaluated": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.0.0",
+  "tracker": "astra",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 39.318,
+  "timestamp_utc": "2026-12-26T15:34:16.547272+00:00",
+  "npz_sha256": "8ecbbaca429b0d69211917f769fc62f80058fc03998be6a7bcd14181561b3efe",
+  "metadata": {
+    "id": "astra",
+    "display": "AstraF0",
+    "family": "neural",
+    "release": "KdaiP/AstraF0 main f1b4d62",
+    "operating_point": "provider default threshold 0.06 (>), period_weight=0.0; confidence linearly aligned to 16 ms",
+    "source": "local upstream snapshot; weights astraf0.pt",
+    "evaluated": true
+  }
+}

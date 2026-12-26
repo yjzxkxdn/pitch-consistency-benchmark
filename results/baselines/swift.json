@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.1.0",
+  "tracker": "swift",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 33.884,
+  "timestamp_utc": "2026-12-26T16:57:37.035591+00:00",
+  "npz_sha256": "2007a71d4b9c3ac7e7ab38d3147cac1bea62d61b9ed243782cc5ccd754911820",
+  "metadata": {
+    "id": "swift",
+    "display": "SwiftF0",
+    "family": "lightweight neural",
+    "release": "swift-f0 0.3.0 (ONNX Runtime 1.32.0)",
+    "operating_point": "official pitch-benchmark v2.1 SwiftF0 adapter: SAMPLE_RATE 16 kHz, ONNX CPU threads=1, default aligned-confidence threshold 0.50; linear confidence alignment",
+    "source": "swift_f0.SwiftF0 CPU detect with the package's bundled model.onnx",
+    "evaluated": true
+  }
+}

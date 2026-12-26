@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.0.0",
+  "tracker": "shs",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 10.788,
+  "timestamp_utc": "2026-12-26T15:33:58.381083+00:00",
+  "npz_sha256": "d1773e97b4a26723a2beb1e884f6a5c4a8a36659af0de7dc0ae6a51f78b8d39c",
+  "metadata": {
+    "id": "shs",
+    "display": "SHS",
+    "family": "signal processing",
+    "release": "official pitch-benchmark v2.1 wrapper",
+    "operating_point": "official default threshold 0.50 on aligned strength",
+    "source": "parselmouth Sound.to_pitch_shs, 16 kHz, 32.7-1200 Hz",
+    "evaluated": true
+  }
+}

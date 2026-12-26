@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.0.0",
+  "tracker": "praat",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 10.788,
+  "timestamp_utc": "2026-12-26T15:33:48.087418+00:00",
+  "npz_sha256": "99804b6e7171849cf7038b451595921f1818a8a00a47d083fa71e2129988031b",
+  "metadata": {
+    "id": "praat",
+    "display": "Praat",
+    "family": "signal processing",
+    "release": "official pitch-benchmark v2.1 wrapper",
+    "operating_point": "official default threshold 0.60; Praat autocorrelation defaults",
+    "source": "parselmouth Sound.to_pitch, 16 kHz, floor 32.7 Hz, ceiling 1200 Hz",
+    "evaluated": true
+  }
+}
