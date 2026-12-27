@@ -312,6 +312,81 @@ class RMVPEGPUTracker(BaseTracker):
         return _canonical_clip(ap, voiced)
 
 
+class TorchCREPEGPUTracker(BaseTracker):
+    """Official pitch-benchmark TorchCREPE full model with CUDA inference.
+
+    Preserves the official torchcrepe 0.0.24 ``full`` weights, 16 kHz input,
+    256-sample hop, 256-frame batches, Viterbi decoder, fmin/fmax handling,
+    periodicity definition, linear confidence alignment and default threshold
+    0.525.  Only the device passed to ``torchcrepe.predict`` changes from CPU
+    to CUDA (float32); the adapter is otherwise the official wrapper semantics.
+    """
+
+    name = "torchcrepe"
+    _device = None
+    _weights_sha256 = "133225604dedd2e4005f8bbd1bd0a2ec073ba8b7a6cd31ff6d5edbbfa3539986"
+
+    def _load(self):
+        if TorchCREPEGPUTracker._device is None:
+            import hashlib
+            import torch
+            import torchcrepe
+            if not torch.cuda.is_available():
+                raise RuntimeError("TorchCREPE GPU run requested but torch.cuda is unavailable")
+            asset = Path(torchcrepe.__file__).resolve().parent / "assets" / "full.pth"
+            h = hashlib.sha256()
+            with asset.open("rb") as f:
+                for block in iter(lambda: f.read(8 * 1024 * 1024), b""):
+                    h.update(block)
+            if h.hexdigest() != self._weights_sha256:
+                raise RuntimeError(f"TorchCREPE full.pth digest mismatch: {h.hexdigest()}")
+            device = torch.device(os.environ.get("PCB_TORCHCREPE_DEVICE", "cuda"))
+            if torchcrepe.infer.__dict__.get("capacity") != "full" or not hasattr(torchcrepe.infer, "model"):
+                torchcrepe.load.model(str(device), "full")
+            else:
+                torchcrepe.infer.model = torchcrepe.infer.model.to(device)
+            torchcrepe.infer.model.eval()
+            TorchCREPEGPUTracker._device = device
+        return TorchCREPEGPUTracker._device
+
+    def extract(self, audio: np.ndarray, sr: int = config.SR) -> PitchTrack:
+        import torch
+        import torchcrepe
+        _ensure_official_on_path()
+        from resampling import frame_times, resample_to_grid
+        device = self._load()
+        if int(sr) != config.SR:
+            raise ValueError("official TorchCREPE wrapper is configured for 16 kHz")
+        x = np.ascontiguousarray(audio, dtype=np.float32)
+        at = torch.from_numpy(x).unsqueeze(0)
+        with torch.inference_mode():
+            pitch_t, period_t = torchcrepe.predict(
+                at, config.SR, config.HOP, config.FMIN, config.FMAX,
+                model="full", return_periodicity=True,
+                decoder=torchcrepe.decode.viterbi, device=str(device),
+                batch_size=256, pad=True,
+            )
+        pitch = pitch_t.squeeze(0).cpu().numpy().astype(np.float64, copy=True)
+        periodicity = period_t.squeeze(0).cpu().numpy().astype(np.float64, copy=True)
+        # Official ContinuousPitchAlgorithm._sanity_check.
+        unusable = ~(np.isfinite(pitch) & np.isfinite(periodicity))
+        pitch[unusable] = 0.0
+        periodicity[unusable] = 0.0
+        native_voiced = (periodicity > 0) & (pitch > 0)
+        pitch[~native_voiced] = 0.0
+        periodicity[~native_voiced] = 0.0
+        pitch[native_voiced] = np.clip(pitch[native_voiced], config.FMIN, config.FMAX)
+        periodicity = np.clip(periodicity, 0.0, 1.0)
+        hop16k = int(config.HOP * torchcrepe.SAMPLE_RATE / config.SR)
+        times = frame_times(len(pitch), hop16k, torchcrepe.SAMPLE_RATE)
+        n_out = len(x) // config.HOP
+        target = np.arange(n_out, dtype=np.float64) * config.GRID_S
+        ap, ac = resample_to_grid(pitch, periodicity, times, target, voicing_kind="linear")
+        # Official TorchCREPE default threshold = 0.525, applied as confidence >= threshold.
+        voiced = (ac >= 0.525) & (ap > 0)
+        return _canonical_clip(ap, voiced)
+
+
 
 class NebulaTracker(BaseTracker):
     name = "nebula"
@@ -419,6 +494,11 @@ TRACKER_METADATA: dict[str, TrackerMeta] = {
         "lj1995 RMVPE rmvpe.pt (SHA-256 6d62215f...c4ec193)",
         "official pitch-benchmark v2.1 RMVPE adapter: E2E0 DeepU-Net+BiGRU, 10 ms native frames, band mask 32.7-1200 Hz, local weighted-average cents decoder, official default aligned-periodicity threshold 0.425 (>=), linear alignment; CUDA float32 forward pass and mel frontend on GPU",
         "algorithms.rmvpe.E2E0 loaded from the official checkpoint on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126)"),
+    "torchcrepe": TrackerMeta(
+        "torchcrepe", "TorchCREPE (CUDA GPU)", "neural",
+        "torchcrepe 0.0.24 bundled full.pth (SHA-256 13322560...3539986)",
+        "official pitch-benchmark v2.1 TorchCREPE adapter: full-capacity CREPE model, 16 kHz, 16 ms hop, batch_size 256, Viterbi decoder, 32.7-1200 Hz, default aligned-periodicity threshold 0.525; CUDA float32 inference, linear confidence alignment",
+        "torchcrepe.predict(device='cuda:0', batch_size=256, pad=True) on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126); official wrapper semantics with inference moved from CPU to GPU"),
     "swift": TrackerMeta(
         "swift", "SwiftF0", "lightweight neural",
         "swift-f0 0.3.0 (ONNX Runtime 1.32.0)",
@@ -431,7 +511,7 @@ TRACKER_METADATA: dict[str, TrackerMeta] = {
     "dio": TrackerMeta(
         "dio", "DIO", "signal processing", "official pitch-benchmark v2.1 wrapper",
         "official default threshold 0.475; WORLD DIO + StoneMask",
-        "pyworld, frame_period 16 ms, floor 32.7 Hz, ceiling 1200 Hz", evaluated=False),
+        "pyworld DIO + StoneMask, frame_period 16 ms, floor 32.7 Hz, ceiling 1200 Hz"),
     "rapt": TrackerMeta(
         "rapt", "RAPT", "signal processing", "official pitch-benchmark v2.1 wrapper",
         "official default threshold 0.325; voice_bias mapped to -0.6..0.7",
@@ -446,7 +526,8 @@ TRACKER_METADATA: dict[str, TrackerMeta] = {
         "parselmouth Sound.to_pitch_shs, 16 kHz, 32.7-1200 Hz"),
     "harvest": TrackerMeta(
         "harvest", "Harvest", "signal processing", "official pitch-benchmark v2.1 wrapper",
-        "official wrapper default; WORLD Harvest", "pyworld", evaluated=False),
+        "official pitch-benchmark v2.1 wrapper: WORLD Harvest, frame_period 16 ms, floor 32.7 Hz, ceiling 1200 Hz; binary voicing with nearest-neighbour alignment",
+        "pyworld.harvest on CPU, 16 kHz mono; no threshold tuning"),
     "pyin": TrackerMeta(
         "pyin", "pYIN", "signal processing", "official pitch-benchmark v2.1 wrapper",
         "official default threshold 0.025; librosa.pyin defaults",
@@ -457,7 +538,7 @@ EVALUATED_TRACKERS: tuple[str, ...] = tuple(k for k, v in TRACKER_METADATA.items
 
 _CUSTOM: dict[str, Callable[[], BaseTracker]] = {
     "astra": AstraTracker, "nebula": NebulaTracker, "fcpe": FCPEGPUTracker,
-    "rmvpe": RMVPEGPUTracker,
+    "rmvpe": RMVPEGPUTracker, "torchcrepe": TorchCREPEGPUTracker,
 }
 
 

@@ -126,7 +126,7 @@ def make_figures(summary: dict, tables_dir: Path, fig_dir: Path) -> dict[str, st
     # ---- Figure 1: geometric equivariance curves -------------------------
     rate_conditions = [c for c in summary["conditions"] if c["kind"] == "rate"]
     cps = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9",
-           "#7F7F7F", "#8C564B"]
+           "#7F7F7F", "#8C564B", "#B22222", "#4B0082", "#00838F", "#9ACD32"]
     fig, axes = plt.subplots(2, 1, figsize=(8.4, 7.4), sharex=True,
                              constrained_layout=True)
     for idx, metric, ylabel in [
@@ -214,7 +214,7 @@ def make_figures(summary: dict, tables_dir: Path, fig_dir: Path) -> dict[str, st
 # Markdown tables / report
 # ---------------------------------------------------------------------------
 def _num_word(n: int) -> str:
-    return {6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(int(n), str(n))
+    return {6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}.get(int(n), str(n))
 
 
 def _leaderboard(summary: dict) -> tuple[list[list[str]], list[str]]:

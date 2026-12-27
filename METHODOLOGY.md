@@ -45,7 +45,7 @@ pitch-benchmark v2.1.
 | Co-headline score | PCB = 0.5 × GEI + 0.5 × ISI |
 | Uncertainty | paired clip-cluster bootstrap, 20,000 draws, common random numbers across trackers/conditions |
 | Pairwise testing | single-step max-\|t\| studentized bootstrap, FWER α = 0.05 |
-| Trackers evaluated | AstraF0, Nebula (Rust AVX), FCPE (CUDA GPU), SwiftF0, Praat, RAPT, SWIPE, SHS (8) |
+| Trackers evaluated | AstraF0, Nebula (Rust AVX), FCPE (CUDA GPU), RMVPE (CUDA GPU), TorchCREPE (CUDA GPU), SwiftF0, Praat, DIO, RAPT, SWIPE, SHS, Harvest (12) |
 
 The full machine-readable design is embedded under `design` in
 `data/source_manifest.json`, alongside the source manifest.  `environment.json`
@@ -68,21 +68,26 @@ same paired order for every condition.
 ## 4. Trackers and operating points
 
 All trackers run at fixed default operating points published before scoring.
-FCPE runs on CUDA GPU in float32; all other evaluated trackers run on CPU.
-No confidence threshold, pitch range or hyperparameter is tuned against PCB.
-Neural trackers are independent models; they are not trained on the PCB
-protocol.  The evaluated set covers neural (AstraF0, FCPE, SwiftF0),
-probabilistic DSP (Nebula GMM/IF-SNR/Viterbi with Rust AVX), and classical
-time-domain / frequency-domain / autocorrelation estimators (RAPT, SWIPE,
-Praat, SHS).
+FCPE, RMVPE and TorchCREPE run on CUDA GPU in float32; all other evaluated
+trackers run on CPU. No confidence threshold, pitch range or hyperparameter is
+tuned against PCB. Neural trackers are independent models; they are not
+trained on the PCB protocol. The evaluated set covers neural (AstraF0, FCPE,
+RMVPE, TorchCREPE, SwiftF0), probabilistic DSP (Nebula GMM/IF-SNR/Viterbi with
+Rust AVX), WORLD analysis-by-synthesis estimators (DIO, Harvest), and
+classical time-domain / frequency-domain / autocorrelation estimators (RAPT,
+SWIPE, Praat, SHS).
 
 | Tracker | Version / artefact | Fixed operating point |
 |---|---|---|
 | AstraF0 | local upstream commit `f1b4d62`, `astraf0.pt` SHA-256 `439ea8…bf3c1` | provider README defaults: confidence threshold 0.06 (`>`), period refinement weight 0; raw model run at threshold 0 for linear confidence alignment then 0.06 gate; one Torch thread |
 | Nebula | user-provided Rust AVX `nebula.dll`, SHA-256 `42c372…77490`, GPL-3.0-or-later | native binary voiced/unvoiced output (`Hz>0`) at recommended 5 ms hop; no confidence; DLL internal threads unchanged |
 | FCPE (CUDA GPU) | `torchfcpe` 0.0.4 bundled `fcpe_c_v001.pt` (43,363,260 B, SHA-256 in `environment.json`) | official pitch-benchmark v2.1 FCPE adapter semantics: `local_argmax` decoder, band mask 32.7–1200 Hz, linear confidence alignment, default threshold 0.50; model and mel front-end on CUDA GPU in float32, one worker. Verified against the official CPU adapter on one reference clip (identical voiced mask; ≤0.12 cent maximum numeric difference). |
+| RMVPE (CUDA GPU) | official pitch-benchmark v2.1 `E2E0` architecture; `rmvpe.pt` 181,184,272 B, SHA-256 `6d62215f…c4ec193` in `environment.json` | official adapter semantics: 10 ms native clock, band mask 32.7–1200 Hz, local weighted-average cents decoder, linear pitch/periodicity alignment, default aligned-periodicity threshold 0.425 (`>=`); model and mel front end on CUDA GPU in float32. |
+| TorchCREPE (CUDA GPU) | `torchcrepe` 0.0.24 bundled full-capacity CREPE `full.pth` (88,991,291 B, SHA-256 in `environment.json`) | official pitch-benchmark v2.1 TorchCREPE adapter semantics: full model, 16 kHz, hop 256, batch size 256, Viterbi decoding, 32.7–1200 Hz limits, default aligned-periodicity threshold 0.525 (`>=`), linear alignment; prediction on CUDA GPU in float32 (PyTorch port of CREPE, not the TensorFlow `crepe` package). On one reference clip GPU and CPU agreed on all 269 voiced frames but differed by a median 7.90 cents (max 32.50 cents) due to backend floating-point rounding in pitch-bin decoding; see `environment.json`. |
 | SwiftF0 | `swift-f0` 0.3.0 bundled `model.onnx` (135,090 B), ONNX Runtime 1.32.0 | official pitch-benchmark v2.1 wrapper; native 16 kHz, frame period 16 ms, `threads=1`, linear confidence alignment, default threshold 0.50; CPU. |
 | Praat | official v2.1 wrapper, Parselmouth | official default threshold 0.60; autocorrelation method defaults |
+| DIO | official v2.1 wrapper, PyWORLD 0.3.5, CPU | DIO + StoneMask at the official default threshold 0.475, 16 ms frame period, 32.7–1200 Hz; binary voicing, official alignment |
+| Harvest | official v2.1 wrapper, PyWORLD 0.3.5, CPU | WORLD Harvest defaults at 16 ms frame period, 32.7–1200 Hz; binary voicing aligned nearest-neighbour, pitch log-linearly between voiced neighbours |
 | RAPT | official v2.1 wrapper, PySPTK | official default threshold 0.325; voice-bias mapped to −0.6–0.7 |
 | SWIPE | official v2.1 wrapper, PySPTK | official default threshold 0.45; threshold mapped to 0.2–0.5 |
 | SHS | official v2.1 wrapper, Parselmouth | official base default threshold 0.50 on aligned strength |
@@ -283,10 +288,12 @@ rate-shift probes do not gain weight when resampling makes audio longer.
    scaling but non-natural (tempo/formant/vibrato coupled).  Reversal is also
    non-natural.  Neither replaces natural domain evaluation.
 4. Fixed defaults/ranges; alternate thresholds or GPU/streaming variants are
-   out of scope.  DIO, pYIN and Harvest adapters exist as optional but are not in
-   the published results because their CPU cost is much higher than the
-   evaluated trackers. FCPE is evaluated on GPU, not CPU, so its runtime
-   advantage over CPU-only classical algorithms is hardware-dependent.
+   out of scope. FCPE, RMVPE and TorchCREPE are evaluated on GPU, not CPU, so
+   their runtime advantage over CPU-only algorithms is hardware-dependent; DIO
+   and Harvest are evaluated with the official CPU pyworld wrappers. pYIN
+   remains an optional unevaluated adapter. TorchCREPE GPU results use the same
+   model and decoder options as the official CPU wrapper but are not bitwise
+   identical to CPU execution (see tracker table and `environment.json`).
 5. Unpublished trackers are excluded; no private artefacts, weights, or
    private baseline hashes are redistributed.
 6. Dataset audio and third-party models keep their own licenses; see

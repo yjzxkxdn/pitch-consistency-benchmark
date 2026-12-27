@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "Pitch Consistency Benchmark (PCB): annotation-free equivariance and interference-stability evaluation for monophonic F0 trackers"
 message: "If you use this benchmark, please cite it and the original pitch-benchmark dataset (lars76/pitch-benchmark v2.1)."
 type: software
-version: 1.2.0
+version: 1.3.0
 date-released: "2026-12-27"
 authors:
   - name: "Pitch Consistency Benchmark contributors"

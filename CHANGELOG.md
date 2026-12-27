@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.3.0] — 2026-12-27
+
+### Added
+- **TorchCREPE (CUDA GPU)**: the official pitch-benchmark v2.1 TorchCREPE
+  adapter with the full-capacity CREPE model bundled in `torchcrepe` 0.0.24,
+  16 kHz input, 16 ms hop, batch size 256, Viterbi decoding, 32.7–1200 Hz
+  limits and default aligned-periodicity threshold 0.525. The prediction
+  semantics are preserved; only inference execution is moved from CPU to CUDA
+  float32. This is the PyTorch TorchCREPE implementation of CREPE, not the
+  TensorFlow `crepe` package.
+- **DIO**: unmodified official pitch-benchmark v2.1 WORLD DIO + StoneMask
+  wrapper on CPU at its default threshold 0.475, with 16 ms frame period and
+  the shared 32.7–1200 Hz range; previously an optional unevaluated adapter.
+- **Harvest**: unmodified official pitch-benchmark v2.1 WORLD Harvest wrapper
+  on CPU at its default settings, 16 ms frame period and 32.7–1200 Hz;
+  binary voicing is aligned nearest-neighbour, pitch log-linearly between
+  voiced neighbours; previously optional and unevaluated.
+- Complete 30-cell results (clean control + 29 probes) × 251 clips for each of
+  the three trackers, zero clip errors, included in paired-bootstrap scoring,
+  dominance tables, report, figures and release archive.
+- Optional install extra `.[crepe]` (`torchcrepe>=0.0.24`); TorchCREPE's
+  bundled `full.pth` (88,991,291 B) is SHA-256 verified before loading. DIO
+  and Harvest use the already documented `pyworld` dependency.
+
+### Unchanged
+- Frozen PCB v1.0 protocol, source manifest digest, transforms, metrics,
+  bootstrap seed and all nine v1.2.0 tracker result cells. No threshold was
+  tuned against PCB. Audio and third-party weights remain outside the archive.
+
 ## [1.2.0] — 2026-12-27
 
 ### Added

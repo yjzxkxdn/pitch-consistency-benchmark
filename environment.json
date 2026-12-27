@@ -1,7 +1,7 @@
 {
   "schema": "pcb-environment-v1",
-  "benchmark_version": "1.2.0",
-  "captured_utc": "2026-12-26T17:45:36.324943+00:00",
+  "benchmark_version": "1.3.0",
+  "captured_utc": "2026-12-27T04:01:51.971233+00:00",
   "system": {
     "platform": "Windows-11-10.0.26300-SP0",
     "machine": "AMD64",
@@ -31,7 +31,8 @@
     "torchfcpe": "0.0.4",
     "swift-f0": "0.3.0",
     "onnxruntime": "1.32.0",
-    "rmvpe_adapter": "official pitch-benchmark v2.1 E2E0 architecture (in external upstream snapshot)"
+    "rmvpe_adapter": "official pitch-benchmark v2.1 E2E0 architecture (in external upstream snapshot)",
+    "torchcrepe": "0.0.24"
   },
   "artifacts": {
     "dataset_eval_tar": {
@@ -63,6 +64,11 @@
       "path": "rmvpe/rmvpe.pt (official lj1995 checkpoint; local external artefact; not redistributed)",
       "sha256": "6d62215f4306e3ca278246188607209f09af3dc77ed4232efdd069798c4ec193",
       "bytes": 181184272
+    },
+    "torchcrepe_bundled_full_weights": {
+      "path": "torchcrepe/assets/full.pth (bundled wheel artefact; not redistributed)",
+      "sha256": "133225604dedd2e4005f8bbd1bd0a2ec073ba8b7a6cd31ff6d5edbbfa3539986",
+      "bytes": 88991291
     }
   },
   "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
@@ -81,34 +87,44 @@
       "praat": 2,
       "rapt": 2,
       "shs": 2,
-      "rmvpe": 2
+      "rmvpe": 2,
+      "torchcrepe": 2,
+      "dio": 6,
+      "harvest": 16
     },
     "trackers_evaluated": [
       "astra",
       "nebula",
       "fcpe",
       "rmvpe",
+      "torchcrepe",
       "swift",
       "praat",
+      "dio",
       "rapt",
       "swipe",
-      "shs"
+      "shs",
+      "harvest"
     ],
     "trackers_optional_not_evaluated": [
-      "dio",
-      "harvest",
       "pyin"
     ],
-    "execution_note": "Isolated per-tracker worker pools; FCPE on CUDA GPU float32 one worker; RMVPE on CUDA GPU float32 with verified official checkpoint and two workers; SwiftF0 ONNX CPU one thread with two workers; all published cells have error_count=0 and 251 clips.",
+    "execution_note": "Frozen protocol; completed official cells for FCPE/RMVPE/DIO and existing CPU trackers. TorchCREPE CUDA used 2 concurrent GPU workers; two speech cells were rerun alone with --force after transient host-memory MemoryErrors during concurrent background work, after which all 30 cells reported zero errors. Harvest used unmodified official pyworld wrapper with durable clip-level checkpoints and bounded-memory worker pools (24 workers in final pass); output cells assembled with standard PCB schema and zero clip errors.",
     "new_tracker_run_wall": {
       "fcpe": "[pcb run finished] elapsed=223.9s failures=0",
       "swift": "[pcb run finished] elapsed=664.6s failures=0",
-      "rmvpe": "[pcb run finished] elapsed=406.8s failures=0 (2 workers)"
+      "rmvpe": "[pcb run finished] elapsed=406.8s failures=0 (2 workers)",
+      "dio": "[pcb run finished] elapsed=313.1s failures=0 (6 workers)",
+      "torchcrepe": "CUDA first pass elapsed=3036.6s (29 probes processed, 18 clip errors confined to speech_0 speech_m5 due concurrent memory pressure); targeted --force recovery elapsed=230.3s, failures=0; final QC all 30 cells zero errors.",
+      "harvest": "Official baseline 952.3s; durable clip-pool extraction wall=2351.3s in final resumed pass (24 workers, recycled pools); final QC 30 cells x251 clips zero errors."
     },
     "new_tracker_baseline_elapsed_s": {
       "fcpe": 18.283,
       "swift": 33.884,
-      "rmvpe": 32.558
+      "rmvpe": 32.558,
+      "dio": 28.812,
+      "torchcrepe": 228.755,
+      "harvest": 952.312
     },
     "rmvpe_run_workers": 2,
     "new_tracker_probe_cell_elapsed_s": {
@@ -117,10 +133,43 @@
       "max": 37.852,
       "sum": 781.171,
       "note": "Includes probe rendering/alignment overhead and inference; measured by pcb run --trackers rmvpe --workers 2."
-    }
+    },
+    "new_tracker_probe_timing_v130": {
+      "dio": {
+        "probe_cells": 29,
+        "elapsed_sum_s": 1582.137,
+        "median_s": 53.297,
+        "min_s": 29.74,
+        "max_s": 67.541,
+        "clean_elapsed_s": 28.812,
+        "clip_rows": 7530,
+        "baseline_elapsed_s": 28.812
+      },
+      "torchcrepe": {
+        "probe_cells": 29,
+        "elapsed_sum_s": 7358.815,
+        "median_s": 262.747,
+        "min_s": 164.294,
+        "max_s": 349.057,
+        "clean_elapsed_s": 228.755,
+        "clip_rows": 7530,
+        "baseline_elapsed_s": 228.755
+      },
+      "harvest": {
+        "probe_cells": 29,
+        "elapsed_sum_s": 105357.583,
+        "median_s": 3850.548,
+        "min_s": 1452.78,
+        "max_s": 5362.582,
+        "clean_elapsed_s": 952.312,
+        "clip_rows": 7530,
+        "baseline_elapsed_s": 952.312
+      }
+    },
+    "notes_timing": "DIO/TorchCREPE elapsed_s are official runner cell wall times (two Torch workers concurrently; two cells rerun). Harvest elapsed_s is the sum of per-clip task compute times from durable checkpoint, not wall time; final pass extraction wall 2351.3s plus separately measured baseline. Timing is hardware/load dependent and not part of any score."
   },
   "final_results": {
-    "trackers": 9,
+    "trackers": 12,
     "probe_cells_per_tracker": 29,
     "clean_control_cells_per_tracker": 1,
     "source_clips": 251,
@@ -146,6 +195,17 @@
       "voiced_mask_identical": true,
       "max_cent_difference": 0.009456246829596594,
       "median_cent_difference": 0.0005534957559141715
+    },
+    "torchcrepe_gpu_smoke_reference_cpu_comparison": {
+      "clip": "Vocadito/0000006",
+      "frames": 321,
+      "voiced_mask_identical": true,
+      "cpu_voiced_frames": 269,
+      "gpu_voiced_frames": 269,
+      "median_abs_cent_difference": 7.895773581134908,
+      "max_abs_cent_difference": 32.50125210958966,
+      "mean_abs_cent_difference": 9.393195690393487,
+      "note": "Offline parity check only; published GPU run uses CUDA float32 throughout. Tiny backend rounding can change Viterbi bin decisions."
     }
   }
 }

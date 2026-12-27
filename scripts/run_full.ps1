@@ -25,6 +25,9 @@ if ($LASTEXITCODE -ne 0) { throw "manifest step failed" }
 $plan = @(
     @{ Tracker = "fcpe";   Workers = 1 },   # CUDA GPU (FP32), one worker
     @{ Tracker = "rmvpe";  Workers = 2 },   # CUDA GPU (FP32), official checkpoint
+    @{ Tracker = "torchcrepe"; Workers = 2 }, # CUDA GPU (FP32), full-capacity CREPE
+    @{ Tracker = "dio";    Workers = 6 },   # WORLD DIO + StoneMask, CPU
+    @{ Tracker = "harvest"; Workers = 16 }, # WORLD Harvest, CPU
     @{ Tracker = "swift";  Workers = 2 },   # ONNX Runtime CPU, one ONNX thread
     @{ Tracker = "nebula"; Workers = 6 },
     @{ Tracker = "swipe";  Workers = 2 },

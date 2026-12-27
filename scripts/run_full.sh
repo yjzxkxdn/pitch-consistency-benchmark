@@ -18,6 +18,9 @@ run_one() {
 }
 run_one fcpe 1      # CUDA GPU (FP32), one worker
 run_one rmvpe 2     # CUDA GPU (FP32), official RMVPE checkpoint
+run_one torchcrepe 2 # CUDA GPU (FP32), full-capacity TorchCREPE
+run_one dio 6       # WORLD DIO + StoneMask, CPU
+run_one harvest 16  # WORLD Harvest, CPU
 run_one swift 2     # ONNX Runtime CPU, one ONNX thread
 run_one nebula 6
 run_one swipe 2

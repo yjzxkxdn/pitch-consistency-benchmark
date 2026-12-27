@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.3.0",
+  "tracker": "dio",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 28.812,
+  "timestamp_utc": "2026-12-26T18:23:21.909054+00:00",
+  "npz_sha256": "eb3534585d7f15d08f1a076ce092b46e18fee31659e899928a5e7fa5f5f7f3a1",
+  "metadata": {
+    "id": "dio",
+    "display": "DIO",
+    "family": "signal processing",
+    "release": "official pitch-benchmark v2.1 wrapper",
+    "operating_point": "official default threshold 0.475; WORLD DIO + StoneMask",
+    "source": "pyworld DIO + StoneMask, frame_period 16 ms, floor 32.7 Hz, ceiling 1200 Hz",
+    "evaluated": true
+  }
+}

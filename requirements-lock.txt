@@ -12,6 +12,7 @@ torchaudio==2.6.0+cu126
 torchfcpe==0.0.4
 swift-f0==0.3.0
 onnxruntime==1.32.0
+torchcrepe==0.0.24
 # RMVPE uses the existing torch/torchaudio/librosa stack through the official
 # pitch-benchmark v2.1 E2E0 implementation; its checkpoint is an external artefact.
 # Classical trackers / optional adapters

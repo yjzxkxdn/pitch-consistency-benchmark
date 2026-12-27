@@ -1,0 +1,20 @@
+{
+  "schema": "pcb-baseline-v1",
+  "benchmark_version": "1.3.0",
+  "tracker": "harvest",
+  "manifest_digest": "9291909b5586f2f580835009aa671e9ecec2f5eee93efc613cd042cad945e361",
+  "status": "ok",
+  "clip_count": 251,
+  "elapsed_s": 952.312,
+  "timestamp_utc": "2026-12-26T18:38:45.459831+00:00",
+  "npz_sha256": "f987f67aee6dbc74c81c336c5327ec30cb9deb14e6787660a25693c31aad21e3",
+  "metadata": {
+    "id": "harvest",
+    "display": "Harvest",
+    "family": "signal processing",
+    "release": "official pitch-benchmark v2.1 wrapper",
+    "operating_point": "official pitch-benchmark v2.1 wrapper: WORLD Harvest, frame_period 16 ms, floor 32.7 Hz, ceiling 1200 Hz; binary voicing with nearest-neighbour alignment",
+    "source": "pyworld.harvest on CPU, 16 kHz mono; no threshold tuning",
+    "evaluated": true
+  }
+}

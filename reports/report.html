@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Pitch Consistency Benchmark v1.2.0 — Report</title><style>
+<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Pitch Consistency Benchmark v1.3.0 — Report</title><style>
 :root { --fg:#1b1f24; --muted:#57606a; --bg:#ffffff; --accent:#0b5cad; --border:#d0d7de; --soft:#f6f8fa; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -22,13 +22,13 @@ img { max-width:100%; height:auto; display:block; margin:1rem auto .3rem; border
 a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
 .meta { color:var(--muted); font-size:.88rem; margin-bottom:1rem; }
 @media print { .wrap { max-width: none; } table { display:table; font-size:.72rem; } img { page-break-inside:avoid; } }
-</style></head><body><div class='wrap'><h1 id="pitch-consistency-benchmark-report-v120">Pitch Consistency Benchmark — Report (v1.2.0)</h1>
-<p><em>Generated 2026-12-26 17:49 UTC from the frozen result cells in <code>results/</code>.</em></p>
+</style></head><body><div class='wrap'><h1 id="pitch-consistency-benchmark-report-v130">Pitch Consistency Benchmark — Report (v1.3.0)</h1>
+<p><em>Generated 2026-12-27 04:02 UTC from the frozen result cells in <code>results/</code>.</em></p>
 <blockquote>
 <p><strong>What this benchmark measures.</strong> PCB measures <strong>consistency / equivariance</strong>, not pitch accuracy. It asks whether a tracker's own clean output is transported according to known physical laws when the audio is directly resampled or reversed, and whether that output stays stable when noise, competing speech or instrumental music is added. No reference pitch labels are used for scoring. The benchmark reuses only the official clean test audio of lars76/pitch-benchmark v2.1. An extractor that is stably wrong (for example, all-unvoiced or constant) can look consistent; clean voiced coverage is reported separately and degenerate no-output trackers are flagged, but PCB is a complement to, not a replacement for, an annotated accuracy benchmark.</p>
 </blockquote>
 <h2 id="abstract">Abstract</h2>
-<p>We introduce an annotation-free <strong>metamorphic consistency benchmark</strong> built on the 251 clean test clips (10 corpora, 27.3 min, 16 kHz mono) of pitch-benchmark v2.1. Direct band-limited resampling (six symmetric playback-rate shifts) and time reversal probe mathematical equivariance of a tracker's own F0 trajectory; additive white/pink noise, competing speech and instrumental accompaniment at five target-to-background ratios probe stability under interference. Nine publicly available trackers covering neural, probabilistic and classical signal-processing families are evaluated at fixed provider/default operating points. The co-headline <strong>PCB Score</strong> is the balanced mean of the Geometric Equivariance Index (GEI) and the Interference Stability Index (ISI), with paired clip-cluster bootstrap 95% confidence intervals (20,000 replicates) and multiple-comparison-adjusted pairwise dominance.</p>
+<p>We introduce an annotation-free <strong>metamorphic consistency benchmark</strong> built on the 251 clean test clips (10 corpora, 27.3 min, 16 kHz mono) of pitch-benchmark v2.1. Direct band-limited resampling (six symmetric playback-rate shifts) and time reversal probe mathematical equivariance of a tracker's own F0 trajectory; additive white/pink noise, competing speech and instrumental accompaniment at five target-to-background ratios probe stability under interference. Twelve publicly available trackers covering neural, probabilistic and classical signal-processing families are evaluated at fixed provider/default operating points. The co-headline <strong>PCB Score</strong> is the balanced mean of the Geometric Equivariance Index (GEI) and the Interference Stability Index (ISI), with paired clip-cluster bootstrap 95% confidence intervals (20,000 replicates) and multiple-comparison-adjusted pairwise dominance.</p>
 <h2 id="results-at-a-glance">Results at a glance</h2>
 <table>
 <thead>
@@ -153,6 +153,19 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 </tr>
 <tr>
 <td>9</td>
+<td style="text-align: right;">Harvest</td>
+<td style="text-align: right;">71.60 [70.71, 72.44]</td>
+<td style="text-align: right;">85.85 [85.04, 86.63]</td>
+<td style="text-align: right;">57.35 [56.21, 58.44]</td>
+<td style="text-align: right;">85.4</td>
+<td style="text-align: right;">88.7</td>
+<td style="text-align: right;">57.1</td>
+<td style="text-align: right;">64.6</td>
+<td style="text-align: right;">50.6</td>
+<td style="text-align: right;">75.4</td>
+</tr>
+<tr>
+<td>10</td>
 <td style="text-align: right;">SWIPE</td>
 <td style="text-align: right;">70.85 [69.89, 71.72]</td>
 <td style="text-align: right;">85.02 [84.00, 85.95]</td>
@@ -164,6 +177,32 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">58.9</td>
 <td style="text-align: right;">64.8</td>
 </tr>
+<tr>
+<td>11</td>
+<td style="text-align: right;">TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">69.57 [65.90, 72.23]</td>
+<td style="text-align: right;">80.57 [76.43, 85.83]</td>
+<td style="text-align: right;">58.58 [54.41, 60.69]</td>
+<td style="text-align: right;">82.5</td>
+<td style="text-align: right;">78.7</td>
+<td style="text-align: right;">53.2</td>
+<td style="text-align: right;">67.3</td>
+<td style="text-align: right;">60.7</td>
+<td style="text-align: right;">42.9</td>
+</tr>
+<tr>
+<td>12</td>
+<td style="text-align: right;">DIO</td>
+<td style="text-align: right;">68.81 [67.91, 69.69]</td>
+<td style="text-align: right;">87.07 [86.28, 87.85]</td>
+<td style="text-align: right;">50.55 [49.18, 51.88]</td>
+<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">45.0</td>
+<td style="text-align: right;">61.9</td>
+<td style="text-align: right;">50.3</td>
+<td style="text-align: right;">57.7</td>
+</tr>
 </tbody>
 </table>
 <p>All scores are percentages (higher is better). <strong>PCB = 0.5·GEI + 0.5·ISI</strong>; GEI averages the nine geometric probes (six rate shifts, reversal, two reversal×rate probes); ISI averages the 20 interference cells (4 interference types × 5 TBR levels). Rate/reversal/noise/speech/music columns are arithmetic means of their respective E2E@50 condition rates. CI: 95% percentile interval from paired clip-cluster bootstrap. <strong>Clean voiced coverage</strong> is the percentage of valid clean frames on which a tracker emits voiced pitch; it is an activity diagnostic, not an accuracy measure, and is not part of the score.</p>
@@ -174,49 +213,79 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <p><img alt="Interference stability curves" src="figures/fig2_interference_curves.png" /></p>
 <h2 id="key-observations">Key observations</h2>
 <ul>
-<li><strong>Headline.</strong> AstraF0 (91.93) &gt; RMVPE (CUDA GPU) (90.46) &gt; SwiftF0 (89.71) &gt; FCPE (CUDA GPU) (87.56) &gt; Nebula (Rust AVX) (80.54) &gt; Praat (78.83) &gt; SHS (77.62) &gt; RAPT (74.14) &gt; SWIPE (70.85) on the balanced PCB Score. The spread from best to worst is 21.1 percentage points.</li>
-<li>AstraF0 vs RMVPE (CUDA GPU): Δ = +1.46 pp; simultaneous interval [+0.94, +1.99] pp; <strong>AstraF0 beats RMVPE (CUDA GPU)</strong>.</li>
-<li>AstraF0 vs SwiftF0: Δ = +2.21 pp; simultaneous interval [+1.61, +2.81] pp; <strong>AstraF0 beats SwiftF0</strong>.</li>
-<li>AstraF0 vs FCPE (CUDA GPU): Δ = +4.36 pp; simultaneous interval [+3.35, +5.37] pp; <strong>AstraF0 beats FCPE (CUDA GPU)</strong>.</li>
-<li>AstraF0 vs Nebula (Rust AVX): Δ = +11.38 pp; simultaneous interval [+10.00, +12.76] pp; <strong>AstraF0 beats Nebula (Rust AVX)</strong>.</li>
-<li>AstraF0 vs Praat: Δ = +13.10 pp; simultaneous interval [+12.41, +13.79] pp; <strong>AstraF0 beats Praat</strong>.</li>
-<li>AstraF0 vs SHS: Δ = +14.31 pp; simultaneous interval [+13.14, +15.47] pp; <strong>AstraF0 beats SHS</strong>.</li>
-<li>AstraF0 vs RAPT: Δ = +17.78 pp; simultaneous interval [+16.84, +18.72] pp; <strong>AstraF0 beats RAPT</strong>.</li>
-<li>AstraF0 vs SWIPE: Δ = +21.08 pp; simultaneous interval [+19.75, +22.40] pp; <strong>AstraF0 beats SWIPE</strong>.</li>
-<li>RMVPE (CUDA GPU) vs SwiftF0: Δ = +0.75 pp; simultaneous interval [+0.02, +1.49] pp; <strong>RMVPE (CUDA GPU) beats SwiftF0</strong>.</li>
-<li>RMVPE (CUDA GPU) vs FCPE (CUDA GPU): Δ = +2.90 pp; simultaneous interval [+1.94, +3.86] pp; <strong>RMVPE (CUDA GPU) beats FCPE (CUDA GPU)</strong>.</li>
-<li>RMVPE (CUDA GPU) vs Nebula (Rust AVX): Δ = +9.92 pp; simultaneous interval [+8.51, +11.33] pp; <strong>RMVPE (CUDA GPU) beats Nebula (Rust AVX)</strong>.</li>
-<li>RMVPE (CUDA GPU) vs Praat: Δ = +11.64 pp; simultaneous interval [+10.81, +12.46] pp; <strong>RMVPE (CUDA GPU) beats Praat</strong>.</li>
-<li>RMVPE (CUDA GPU) vs SHS: Δ = +12.84 pp; simultaneous interval [+11.57, +14.12] pp; <strong>RMVPE (CUDA GPU) beats SHS</strong>.</li>
-<li>RMVPE (CUDA GPU) vs RAPT: Δ = +16.32 pp; simultaneous interval [+15.37, +17.27] pp; <strong>RMVPE (CUDA GPU) beats RAPT</strong>.</li>
-<li>RMVPE (CUDA GPU) vs SWIPE: Δ = +19.62 pp; simultaneous interval [+18.29, +20.94] pp; <strong>RMVPE (CUDA GPU) beats SWIPE</strong>.</li>
-<li>SwiftF0 vs FCPE (CUDA GPU): Δ = +2.15 pp; simultaneous interval [+1.27, +3.03] pp; <strong>SwiftF0 beats FCPE (CUDA GPU)</strong>.</li>
-<li>SwiftF0 vs Nebula (Rust AVX): Δ = +9.17 pp; simultaneous interval [+7.63, +10.71] pp; <strong>SwiftF0 beats Nebula (Rust AVX)</strong>.</li>
-<li>SwiftF0 vs Praat: Δ = +10.88 pp; simultaneous interval [+10.10, +11.67] pp; <strong>SwiftF0 beats Praat</strong>.</li>
-<li>SwiftF0 vs SHS: Δ = +12.09 pp; simultaneous interval [+10.88, +13.31] pp; <strong>SwiftF0 beats SHS</strong>.</li>
-<li>SwiftF0 vs RAPT: Δ = +15.57 pp; simultaneous interval [+14.53, +16.61] pp; <strong>SwiftF0 beats RAPT</strong>.</li>
-<li>SwiftF0 vs SWIPE: Δ = +18.86 pp; simultaneous interval [+17.50, +20.22] pp; <strong>SwiftF0 beats SWIPE</strong>.</li>
-<li>FCPE (CUDA GPU) vs Nebula (Rust AVX): Δ = +7.02 pp; simultaneous interval [+5.27, +8.77] pp; <strong>FCPE (CUDA GPU) beats Nebula (Rust AVX)</strong>.</li>
-<li>FCPE (CUDA GPU) vs Praat: Δ = +8.73 pp; simultaneous interval [+7.64, +9.83] pp; <strong>FCPE (CUDA GPU) beats Praat</strong>.</li>
-<li>FCPE (CUDA GPU) vs SHS: Δ = +9.94 pp; simultaneous interval [+8.46, +11.42] pp; <strong>FCPE (CUDA GPU) beats SHS</strong>.</li>
-<li>FCPE (CUDA GPU) vs RAPT: Δ = +13.42 pp; simultaneous interval [+12.30, +14.54] pp; <strong>FCPE (CUDA GPU) beats RAPT</strong>.</li>
-<li>FCPE (CUDA GPU) vs SWIPE: Δ = +16.71 pp; simultaneous interval [+15.26, +18.16] pp; <strong>FCPE (CUDA GPU) beats SWIPE</strong>.</li>
-<li>Nebula (Rust AVX) vs Praat: Δ = +1.71 pp; simultaneous interval [+0.25, +3.18] pp; <strong>Nebula (Rust AVX) beats Praat</strong>.</li>
-<li>Nebula (Rust AVX) vs SHS: Δ = +2.92 pp; simultaneous interval [+1.33, +4.51] pp; <strong>Nebula (Rust AVX) beats SHS</strong>.</li>
-<li>Nebula (Rust AVX) vs RAPT: Δ = +6.40 pp; simultaneous interval [+4.88, +7.92] pp; <strong>Nebula (Rust AVX) beats RAPT</strong>.</li>
-<li>Nebula (Rust AVX) vs SWIPE: Δ = +9.69 pp; simultaneous interval [+8.08, +11.31] pp; <strong>Nebula (Rust AVX) beats SWIPE</strong>.</li>
-<li>Praat vs SHS: Δ = +1.21 pp; simultaneous interval [+0.17, +2.25] pp; <strong>Praat beats SHS</strong>.</li>
-<li>Praat vs RAPT: Δ = +4.69 pp; simultaneous interval [+3.83, +5.55] pp; <strong>Praat beats RAPT</strong>.</li>
-<li>Praat vs SWIPE: Δ = +7.98 pp; simultaneous interval [+6.67, +9.29] pp; <strong>Praat beats SWIPE</strong>.</li>
-<li>SHS vs RAPT: Δ = +3.48 pp; simultaneous interval [+2.18, +4.78] pp; <strong>SHS beats RAPT</strong>.</li>
-<li>SHS vs SWIPE: Δ = +6.77 pp; simultaneous interval [+5.43, +8.12] pp; <strong>SHS beats SWIPE</strong>.</li>
-<li>RAPT vs SWIPE: Δ = +3.29 pp; simultaneous interval [+1.96, +4.63] pp; <strong>RAPT beats SWIPE</strong>.</li>
-<li><strong>Geometric equivariance</strong>: best SwiftF0 (97.1% E2E@50); lowest SWIPE (85.0%).</li>
-<li><strong>Time reversal</strong>: best SwiftF0 (99.1% E2E@50); lowest RAPT (89.4%).</li>
-<li><strong>Noise stability</strong>: best AstraF0 (95.1% E2E@50); lowest SWIPE (50.6%).</li>
-<li><strong>Competing-speech stability</strong>: best SwiftF0 (84.3% E2E@50); lowest SWIPE (66.7%).</li>
-<li><strong>Instrumental-accompaniment stability</strong>: best AstraF0 (85.6% E2E@50); lowest Praat (51.8%).</li>
-<li><strong>Interference stability</strong>: best AstraF0 (87.4% E2E@50); lowest SWIPE (56.7%).</li>
+<li><strong>Headline.</strong> AstraF0 (91.93) &gt; RMVPE (CUDA GPU) (90.46) &gt; SwiftF0 (89.71) &gt; FCPE (CUDA GPU) (87.56) &gt; Nebula (Rust AVX) (80.54) &gt; Praat (78.83) &gt; SHS (77.62) &gt; RAPT (74.14) &gt; Harvest (71.60) &gt; SWIPE (70.85) &gt; TorchCREPE (CUDA GPU) (69.57) &gt; DIO (68.81) on the balanced PCB Score. The spread from best to worst is 23.1 percentage points.</li>
+<li>AstraF0 vs RMVPE (CUDA GPU): Δ = +1.46 pp; simultaneous interval [+0.91, +2.01] pp; <strong>AstraF0 beats RMVPE (CUDA GPU)</strong>.</li>
+<li>AstraF0 vs SwiftF0: Δ = +2.21 pp; simultaneous interval [+1.58, +2.85] pp; <strong>AstraF0 beats SwiftF0</strong>.</li>
+<li>AstraF0 vs FCPE (CUDA GPU): Δ = +4.36 pp; simultaneous interval [+3.30, +5.43] pp; <strong>AstraF0 beats FCPE (CUDA GPU)</strong>.</li>
+<li>AstraF0 vs Nebula (Rust AVX): Δ = +11.38 pp; simultaneous interval [+9.93, +12.84] pp; <strong>AstraF0 beats Nebula (Rust AVX)</strong>.</li>
+<li>AstraF0 vs Praat: Δ = +13.10 pp; simultaneous interval [+12.37, +13.83] pp; <strong>AstraF0 beats Praat</strong>.</li>
+<li>AstraF0 vs SHS: Δ = +14.31 pp; simultaneous interval [+13.08, +15.53] pp; <strong>AstraF0 beats SHS</strong>.</li>
+<li>AstraF0 vs RAPT: Δ = +17.78 pp; simultaneous interval [+16.79, +18.78] pp; <strong>AstraF0 beats RAPT</strong>.</li>
+<li>AstraF0 vs Harvest: Δ = +20.33 pp; simultaneous interval [+19.00, +21.65] pp; <strong>AstraF0 beats Harvest</strong>.</li>
+<li>AstraF0 vs SWIPE: Δ = +21.08 pp; simultaneous interval [+19.68, +22.48] pp; <strong>AstraF0 beats SWIPE</strong>.</li>
+<li>AstraF0 vs TorchCREPE (CUDA GPU): Δ = +22.36 pp; simultaneous interval [+17.32, +27.39] pp; <strong>AstraF0 beats TorchCREPE (CUDA GPU)</strong>.</li>
+<li>AstraF0 vs DIO: Δ = +23.12 pp; simultaneous interval [+21.72, +24.52] pp; <strong>AstraF0 beats DIO</strong>.</li>
+<li>RMVPE (CUDA GPU) vs SwiftF0: Δ = +0.75 pp; simultaneous interval [-0.02, +1.53] pp; not resolved.</li>
+<li>RMVPE (CUDA GPU) vs FCPE (CUDA GPU): Δ = +2.90 pp; simultaneous interval [+1.88, +3.92] pp; <strong>RMVPE (CUDA GPU) beats FCPE (CUDA GPU)</strong>.</li>
+<li>RMVPE (CUDA GPU) vs Nebula (Rust AVX): Δ = +9.92 pp; simultaneous interval [+8.43, +11.41] pp; <strong>RMVPE (CUDA GPU) beats Nebula (Rust AVX)</strong>.</li>
+<li>RMVPE (CUDA GPU) vs Praat: Δ = +11.64 pp; simultaneous interval [+10.77, +12.50] pp; <strong>RMVPE (CUDA GPU) beats Praat</strong>.</li>
+<li>RMVPE (CUDA GPU) vs SHS: Δ = +12.84 pp; simultaneous interval [+11.50, +14.19] pp; <strong>RMVPE (CUDA GPU) beats SHS</strong>.</li>
+<li>RMVPE (CUDA GPU) vs RAPT: Δ = +16.32 pp; simultaneous interval [+15.32, +17.33] pp; <strong>RMVPE (CUDA GPU) beats RAPT</strong>.</li>
+<li>RMVPE (CUDA GPU) vs Harvest: Δ = +18.86 pp; simultaneous interval [+17.44, +20.29] pp; <strong>RMVPE (CUDA GPU) beats Harvest</strong>.</li>
+<li>RMVPE (CUDA GPU) vs SWIPE: Δ = +19.62 pp; simultaneous interval [+18.22, +21.01] pp; <strong>RMVPE (CUDA GPU) beats SWIPE</strong>.</li>
+<li>RMVPE (CUDA GPU) vs TorchCREPE (CUDA GPU): Δ = +20.89 pp; simultaneous interval [+15.89, +25.90] pp; <strong>RMVPE (CUDA GPU) beats TorchCREPE (CUDA GPU)</strong>.</li>
+<li>RMVPE (CUDA GPU) vs DIO: Δ = +21.65 pp; simultaneous interval [+20.15, +23.16] pp; <strong>RMVPE (CUDA GPU) beats DIO</strong>.</li>
+<li>SwiftF0 vs FCPE (CUDA GPU): Δ = +2.15 pp; simultaneous interval [+1.22, +3.08] pp; <strong>SwiftF0 beats FCPE (CUDA GPU)</strong>.</li>
+<li>SwiftF0 vs Nebula (Rust AVX): Δ = +9.17 pp; simultaneous interval [+7.54, +10.80] pp; <strong>SwiftF0 beats Nebula (Rust AVX)</strong>.</li>
+<li>SwiftF0 vs Praat: Δ = +10.88 pp; simultaneous interval [+10.06, +11.71] pp; <strong>SwiftF0 beats Praat</strong>.</li>
+<li>SwiftF0 vs SHS: Δ = +12.09 pp; simultaneous interval [+10.81, +13.37] pp; <strong>SwiftF0 beats SHS</strong>.</li>
+<li>SwiftF0 vs RAPT: Δ = +15.57 pp; simultaneous interval [+14.47, +16.67] pp; <strong>SwiftF0 beats RAPT</strong>.</li>
+<li>SwiftF0 vs Harvest: Δ = +18.11 pp; simultaneous interval [+16.80, +19.42] pp; <strong>SwiftF0 beats Harvest</strong>.</li>
+<li>SwiftF0 vs SWIPE: Δ = +18.86 pp; simultaneous interval [+17.43, +20.30] pp; <strong>SwiftF0 beats SWIPE</strong>.</li>
+<li>SwiftF0 vs TorchCREPE (CUDA GPU): Δ = +20.14 pp; simultaneous interval [+15.10, +25.18] pp; <strong>SwiftF0 beats TorchCREPE (CUDA GPU)</strong>.</li>
+<li>SwiftF0 vs DIO: Δ = +20.90 pp; simultaneous interval [+19.51, +22.30] pp; <strong>SwiftF0 beats DIO</strong>.</li>
+<li>FCPE (CUDA GPU) vs Nebula (Rust AVX): Δ = +7.02 pp; simultaneous interval [+5.17, +8.87] pp; <strong>FCPE (CUDA GPU) beats Nebula (Rust AVX)</strong>.</li>
+<li>FCPE (CUDA GPU) vs Praat: Δ = +8.73 pp; simultaneous interval [+7.58, +9.89] pp; <strong>FCPE (CUDA GPU) beats Praat</strong>.</li>
+<li>FCPE (CUDA GPU) vs SHS: Δ = +9.94 pp; simultaneous interval [+8.38, +11.51] pp; <strong>FCPE (CUDA GPU) beats SHS</strong>.</li>
+<li>FCPE (CUDA GPU) vs RAPT: Δ = +13.42 pp; simultaneous interval [+12.24, +14.60] pp; <strong>FCPE (CUDA GPU) beats RAPT</strong>.</li>
+<li>FCPE (CUDA GPU) vs Harvest: Δ = +15.96 pp; simultaneous interval [+14.44, +17.49] pp; <strong>FCPE (CUDA GPU) beats Harvest</strong>.</li>
+<li>FCPE (CUDA GPU) vs SWIPE: Δ = +16.71 pp; simultaneous interval [+15.18, +18.24] pp; <strong>FCPE (CUDA GPU) beats SWIPE</strong>.</li>
+<li>FCPE (CUDA GPU) vs TorchCREPE (CUDA GPU): Δ = +17.99 pp; simultaneous interval [+12.97, +23.01] pp; <strong>FCPE (CUDA GPU) beats TorchCREPE (CUDA GPU)</strong>.</li>
+<li>FCPE (CUDA GPU) vs DIO: Δ = +18.75 pp; simultaneous interval [+17.01, +20.49] pp; <strong>FCPE (CUDA GPU) beats DIO</strong>.</li>
+<li>Nebula (Rust AVX) vs Praat: Δ = +1.71 pp; simultaneous interval [+0.17, +3.26] pp; <strong>Nebula (Rust AVX) beats Praat</strong>.</li>
+<li>Nebula (Rust AVX) vs SHS: Δ = +2.92 pp; simultaneous interval [+1.24, +4.60] pp; <strong>Nebula (Rust AVX) beats SHS</strong>.</li>
+<li>Nebula (Rust AVX) vs RAPT: Δ = +6.40 pp; simultaneous interval [+4.80, +8.00] pp; <strong>Nebula (Rust AVX) beats RAPT</strong>.</li>
+<li>Nebula (Rust AVX) vs Harvest: Δ = +8.94 pp; simultaneous interval [+7.31, +10.58] pp; <strong>Nebula (Rust AVX) beats Harvest</strong>.</li>
+<li>Nebula (Rust AVX) vs SWIPE: Δ = +9.69 pp; simultaneous interval [+7.99, +11.40] pp; <strong>Nebula (Rust AVX) beats SWIPE</strong>.</li>
+<li>Nebula (Rust AVX) vs TorchCREPE (CUDA GPU): Δ = +10.97 pp; simultaneous interval [+5.66, +16.29] pp; <strong>Nebula (Rust AVX) beats TorchCREPE (CUDA GPU)</strong>.</li>
+<li>Nebula (Rust AVX) vs DIO: Δ = +11.73 pp; simultaneous interval [+9.99, +13.48] pp; <strong>Nebula (Rust AVX) beats DIO</strong>.</li>
+<li>Praat vs SHS: Δ = +1.21 pp; simultaneous interval [+0.11, +2.31] pp; <strong>Praat beats SHS</strong>.</li>
+<li>Praat vs RAPT: Δ = +4.69 pp; simultaneous interval [+3.78, +5.59] pp; <strong>Praat beats RAPT</strong>.</li>
+<li>Praat vs Harvest: Δ = +7.23 pp; simultaneous interval [+5.85, +8.61] pp; <strong>Praat beats Harvest</strong>.</li>
+<li>Praat vs SWIPE: Δ = +7.98 pp; simultaneous interval [+6.60, +9.36] pp; <strong>Praat beats SWIPE</strong>.</li>
+<li>Praat vs TorchCREPE (CUDA GPU): Δ = +9.26 pp; simultaneous interval [+4.32, +14.20] pp; <strong>Praat beats TorchCREPE (CUDA GPU)</strong>.</li>
+<li>Praat vs DIO: Δ = +10.02 pp; simultaneous interval [+8.50, +11.54] pp; <strong>Praat beats DIO</strong>.</li>
+<li>SHS vs RAPT: Δ = +3.48 pp; simultaneous interval [+2.11, +4.85] pp; <strong>SHS beats RAPT</strong>.</li>
+<li>SHS vs Harvest: Δ = +6.02 pp; simultaneous interval [+4.69, +7.36] pp; <strong>SHS beats Harvest</strong>.</li>
+<li>SHS vs SWIPE: Δ = +6.77 pp; simultaneous interval [+5.35, +8.19] pp; <strong>SHS beats SWIPE</strong>.</li>
+<li>SHS vs TorchCREPE (CUDA GPU): Δ = +8.05 pp; simultaneous interval [+3.15, +12.95] pp; <strong>SHS beats TorchCREPE (CUDA GPU)</strong>.</li>
+<li>SHS vs DIO: Δ = +8.81 pp; simultaneous interval [+7.31, +10.32] pp; <strong>SHS beats DIO</strong>.</li>
+<li>RAPT vs Harvest: Δ = +2.54 pp; simultaneous interval [+1.11, +3.97] pp; <strong>RAPT beats Harvest</strong>.</li>
+<li>RAPT vs SWIPE: Δ = +3.29 pp; simultaneous interval [+1.89, +4.70] pp; <strong>RAPT beats SWIPE</strong>.</li>
+<li>RAPT vs TorchCREPE (CUDA GPU): Δ = +4.57 pp; simultaneous interval [-0.41, +9.55] pp; not resolved.</li>
+<li>RAPT vs DIO: Δ = +5.33 pp; simultaneous interval [+3.72, +6.95] pp; <strong>RAPT beats DIO</strong>.</li>
+<li>Harvest vs SWIPE: Δ = +0.75 pp; simultaneous interval [-0.71, +2.21] pp; not resolved.</li>
+<li>Harvest vs TorchCREPE (CUDA GPU): Δ = +2.03 pp; simultaneous interval [-3.20, +7.26] pp; not resolved.</li>
+<li>Harvest vs DIO: Δ = +2.79 pp; simultaneous interval [+1.27, +4.31] pp; <strong>Harvest beats DIO</strong>.</li>
+<li>SWIPE vs TorchCREPE (CUDA GPU): Δ = +1.28 pp; simultaneous interval [-3.67, +6.22] pp; not resolved.</li>
+<li>SWIPE vs DIO: Δ = +2.04 pp; simultaneous interval [+0.48, +3.60] pp; <strong>SWIPE beats DIO</strong>.</li>
+<li>TorchCREPE (CUDA GPU) vs DIO: Δ = +0.76 pp; simultaneous interval [-4.39, +5.91] pp; not resolved.</li>
+<li><strong>Geometric equivariance</strong>: best SwiftF0 (97.1% E2E@50); lowest TorchCREPE (CUDA GPU) (80.6%).</li>
+<li><strong>Time reversal</strong>: best SwiftF0 (99.1% E2E@50); lowest TorchCREPE (CUDA GPU) (78.7%).</li>
+<li><strong>Noise stability</strong>: best AstraF0 (95.1% E2E@50); lowest DIO (45.0%).</li>
+<li><strong>Competing-speech stability</strong>: best SwiftF0 (84.3% E2E@50); lowest DIO (61.9%).</li>
+<li><strong>Instrumental-accompaniment stability</strong>: best AstraF0 (85.6% E2E@50); lowest DIO (50.3%).</li>
+<li><strong>Interference stability</strong>: best AstraF0 (87.4% E2E@50); lowest DIO (50.5%).</li>
 </ul>
 <h3 id="what-the-curves-show">What the curves show</h3>
 <ul>
@@ -228,9 +297,12 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <li><strong>Praat</strong>: rate-shift E2E@50 ranges 94.8–97.0% (all six shifts); reversal 99.1%; noise avg 61.6%, speech 70.3%, music 51.8%. Clean voiced coverage 59.3%.</li>
 <li><strong>SHS</strong>: rate-shift E2E@50 ranges 88.5–91.6% (all six shifts); reversal 97.7%; noise avg 62.2%, speech 73.7%, music 61.0%. Clean voiced coverage 63.0%.</li>
 <li><strong>RAPT</strong>: rate-shift E2E@50 ranges 87.3–90.2% (all six shifts); reversal 89.4%; noise avg 57.3%, speech 69.8%, music 52.6%. Clean voiced coverage 59.0%.</li>
+<li><strong>Harvest</strong>: rate-shift E2E@50 ranges 82.3–87.1% (all six shifts); reversal 88.7%; noise avg 57.1%, speech 64.6%, music 50.6%. Clean voiced coverage 75.4%.</li>
 <li><strong>SWIPE</strong>: rate-shift E2E@50 ranges 84.1–85.4% (all six shifts); reversal 90.1%; noise avg 50.6%, speech 66.7%, music 58.9%. Clean voiced coverage 64.8%.</li>
+<li><strong>TorchCREPE (CUDA GPU)</strong>: rate-shift E2E@50 ranges 69.1–90.4% (all six shifts); reversal 78.7%; noise avg 53.2%, speech 67.3%, music 60.7%. Clean voiced coverage 42.9%.</li>
+<li><strong>DIO</strong>: rate-shift E2E@50 ranges 80.6–89.0% (all six shifts); reversal 94.5%; noise avg 45.0%, speech 61.9%, music 50.3%. Clean voiced coverage 57.7%.</li>
 </ul>
-<p>At the lowest target-to-background ratio (-5 dB), mean E2E@50 across trackers by interference family: White noise 48.3%, Pink noise 44.6%, Competing speech 50.4%, Instrumental accompaniment 33.2%.</p>
+<p>At the lowest target-to-background ratio (-5 dB), mean E2E@50 across trackers by interference family: White noise 40.6%, Pink noise 35.2%, Competing speech 48.2%, Instrumental accompaniment 29.5%.</p>
 <h2 id="1-geometric-equivariance">1. Geometric equivariance</h2>
 <p>Direct resampling by playback factor $r=2^{s/12}$ defines $y(t)=x(rt)$: every frequency and F0 scales by $r$, duration by $1/r$, and the expected tracked trajectory is $f_y(t/r)\approx r f_x(t)$ on the clean frame times $t$. Time reversal defines $y[n]=x[N-1-n]$ with $f_y(t)\approx f_x(T_{\rm rev}-t)$ and unchanged frequency. Frames within 100 ms of either edge are excluded. Residual $\delta=1200\log_2(f_{\rm aug}/(r f_{\rm clean}))$ is measured on jointly voiced frames; |δ|&lt;50 cents is a pitch-consistent frame. Rate shifts use rational polyphase approximations of $2^{s/12}$ (denominator ≤ 500); actual factors are recorded in each cell.</p>
 <h3 id="11-rate-curve-e2e50">1.1 Rate curve — E2E@50 (%)</h3>
@@ -329,6 +401,16 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">89.3</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">87.0</td>
+<td style="text-align: right;"><strong>87.1</strong></td>
+<td style="text-align: right;">86.8</td>
+<td style="text-align: right;">84.7</td>
+<td style="text-align: right;">84.4</td>
+<td style="text-align: right;">82.3</td>
+<td style="text-align: right;">85.4</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">84.1</td>
 <td style="text-align: right;">85.2</td>
@@ -337,6 +419,26 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">85.2</td>
 <td style="text-align: right;">84.7</td>
 <td style="text-align: right;">84.9</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">81.3</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;"><strong>90.4</strong></td>
+<td style="text-align: right;">89.4</td>
+<td style="text-align: right;">77.8</td>
+<td style="text-align: right;">69.1</td>
+<td style="text-align: right;">82.5</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">88.4</td>
+<td style="text-align: right;"><strong>89.0</strong></td>
+<td style="text-align: right;">88.4</td>
+<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">84.2</td>
+<td style="text-align: right;">80.6</td>
+<td style="text-align: right;">86.1</td>
 </tr>
 </tbody>
 </table>
@@ -400,10 +502,28 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">87.5</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>88.7</strong></td>
+<td style="text-align: right;">86.7</td>
+<td style="text-align: right;">85.0</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>90.1</strong></td>
 <td style="text-align: right;">84.0</td>
 <td style="text-align: right;">81.4</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>78.7</strong></td>
+<td style="text-align: right;">78.2</td>
+<td style="text-align: right;">72.9</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>94.5</strong></td>
+<td style="text-align: right;">88.6</td>
+<td style="text-align: right;">83.9</td>
 </tr>
 </tbody>
 </table>
@@ -503,6 +623,16 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;"><strong>94.05</strong></td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>92.32</strong></td>
+<td style="text-align: right;">91.70</td>
+<td style="text-align: right;">91.40</td>
+<td style="text-align: right;">89.43</td>
+<td style="text-align: right;">88.78</td>
+<td style="text-align: right;">86.51</td>
+<td style="text-align: right;">92.16</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">91.92</td>
 <td style="text-align: right;">92.06</td>
@@ -511,6 +641,26 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">91.62</td>
 <td style="text-align: right;">90.87</td>
 <td style="text-align: right;"><strong>95.17</strong></td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">99.83</td>
+<td style="text-align: right;"><strong>99.84</strong></td>
+<td style="text-align: right;">99.84</td>
+<td style="text-align: right;">99.71</td>
+<td style="text-align: right;">99.56</td>
+<td style="text-align: right;">99.59</td>
+<td style="text-align: right;">99.78</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">94.12</td>
+<td style="text-align: right;">93.63</td>
+<td style="text-align: right;">93.19</td>
+<td style="text-align: right;">93.04</td>
+<td style="text-align: right;">92.97</td>
+<td style="text-align: right;">92.61</td>
+<td style="text-align: right;"><strong>97.33</strong></td>
 </tr>
 </tbody>
 </table>
@@ -611,6 +761,16 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">95.0</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">94.6</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;"><strong>96.2</strong></td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">91.1</td>
 <td style="text-align: right;">92.2</td>
@@ -619,6 +779,26 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">92.9</td>
 <td style="text-align: right;">92.7</td>
 <td style="text-align: right;"><strong>94.5</strong></td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">81.5</td>
+<td style="text-align: right;">87.3</td>
+<td style="text-align: right;"><strong>90.6</strong></td>
+<td style="text-align: right;">89.7</td>
+<td style="text-align: right;">78.1</td>
+<td style="text-align: right;">69.4</td>
+<td style="text-align: right;">78.9</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">93.8</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">90.4</td>
+<td style="text-align: right;">86.7</td>
+<td style="text-align: right;"><strong>97.0</strong></td>
 </tr>
 </tbody>
 </table>
@@ -718,6 +898,16 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">93.0</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">84.1</td>
+<td style="text-align: right;">83.2</td>
+<td style="text-align: right;">86.7</td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;">82.8</td>
+<td style="text-align: right;">78.3</td>
+<td style="text-align: right;"><strong>87.1</strong></td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">85.0</td>
 <td style="text-align: right;">84.5</td>
@@ -726,6 +916,26 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">82.7</td>
 <td style="text-align: right;">79.8</td>
 <td style="text-align: right;"><strong>89.8</strong></td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">93.2</td>
+<td style="text-align: right;">94.4</td>
+<td style="text-align: right;">95.1</td>
+<td style="text-align: right;"><strong>95.3</strong></td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">94.1</td>
+<td style="text-align: right;">94.1</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">85.9</td>
+<td style="text-align: right;">88.8</td>
+<td style="text-align: right;">90.4</td>
+<td style="text-align: right;">92.3</td>
+<td style="text-align: right;">93.2</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;"><strong>95.5</strong></td>
 </tr>
 </tbody>
 </table>
@@ -825,6 +1035,16 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;"><strong>3.76</strong></td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">2.73</td>
+<td style="text-align: right;">3.14</td>
+<td style="text-align: right;">3.23</td>
+<td style="text-align: right;">4.20</td>
+<td style="text-align: right;">4.85</td>
+<td style="text-align: right;">6.31</td>
+<td style="text-align: right;"><strong>2.04</strong></td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">8.79</td>
 <td style="text-align: right;">11.80</td>
@@ -833,6 +1053,26 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">13.19</td>
 <td style="text-align: right;">11.80</td>
 <td style="text-align: right;"><strong>4.46</strong></td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">9.58</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">9.62</td>
+<td style="text-align: right;">11.39</td>
+<td style="text-align: right;">9.73</td>
+<td style="text-align: right;">9.62</td>
+<td style="text-align: right;"><strong>8.74</strong></td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;">4.02</td>
+<td style="text-align: right;">4.17</td>
+<td style="text-align: right;">4.50</td>
+<td style="text-align: right;">4.90</td>
+<td style="text-align: right;">5.09</td>
+<td style="text-align: right;"><strong>1.94</strong></td>
 </tr>
 </tbody>
 </table>
@@ -889,9 +1129,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">92.07</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>91.50</strong></td>
+<td style="text-align: right;">89.39</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>91.26</strong></td>
 <td style="text-align: right;">89.60</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>99.79</strong></td>
+<td style="text-align: right;">99.30</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>93.54</strong></td>
+<td style="text-align: right;">92.78</td>
 </tr>
 </tbody>
 </table>
@@ -946,9 +1201,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">1.67</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>0.35</strong></td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>0.90</strong></td>
 <td style="text-align: right;">1.56</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;"><strong>0.01</strong></td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>0.23</strong></td>
+<td style="text-align: right;">0.33</td>
 </tr>
 </tbody>
 </table>
@@ -1042,6 +1312,15 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">57.3</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>81.2</strong></td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">67.2</td>
+<td style="text-align: right;">52.7</td>
+<td style="text-align: right;">30.2</td>
+<td style="text-align: right;">57.1</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>85.8</strong></td>
 <td style="text-align: right;">74.0</td>
@@ -1049,6 +1328,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">38.8</td>
 <td style="text-align: right;">13.1</td>
 <td style="text-align: right;">50.6</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>94.5</strong></td>
+<td style="text-align: right;">79.8</td>
+<td style="text-align: right;">62.6</td>
+<td style="text-align: right;">37.9</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">53.2</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>89.1</strong></td>
+<td style="text-align: right;">77.9</td>
+<td style="text-align: right;">63.0</td>
+<td style="text-align: right;">38.0</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">45.0</td>
 </tr>
 </tbody>
 </table>
@@ -1139,6 +1436,15 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">57.3</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>79.1</strong></td>
+<td style="text-align: right;">71.2</td>
+<td style="text-align: right;">60.8</td>
+<td style="text-align: right;">39.8</td>
+<td style="text-align: right;">13.9</td>
+<td style="text-align: right;">57.1</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>84.9</strong></td>
 <td style="text-align: right;">68.9</td>
@@ -1146,6 +1452,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">24.3</td>
 <td style="text-align: right;">5.8</td>
 <td style="text-align: right;">50.6</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>92.4</strong></td>
+<td style="text-align: right;">72.8</td>
+<td style="text-align: right;">52.2</td>
+<td style="text-align: right;">24.3</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">53.2</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>81.7</strong></td>
+<td style="text-align: right;">51.4</td>
+<td style="text-align: right;">26.8</td>
+<td style="text-align: right;">7.8</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">45.0</td>
 </tr>
 </tbody>
 </table>
@@ -1236,6 +1560,15 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">69.8</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>82.5</strong></td>
+<td style="text-align: right;">73.5</td>
+<td style="text-align: right;">65.4</td>
+<td style="text-align: right;">55.0</td>
+<td style="text-align: right;">46.6</td>
+<td style="text-align: right;">64.6</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>84.3</strong></td>
 <td style="text-align: right;">74.5</td>
@@ -1243,6 +1576,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">57.9</td>
 <td style="text-align: right;">47.5</td>
 <td style="text-align: right;">66.7</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>93.7</strong></td>
+<td style="text-align: right;">84.9</td>
+<td style="text-align: right;">71.7</td>
+<td style="text-align: right;">49.1</td>
+<td style="text-align: right;">36.9</td>
+<td style="text-align: right;">67.3</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>88.0</strong></td>
+<td style="text-align: right;">71.7</td>
+<td style="text-align: right;">59.8</td>
+<td style="text-align: right;">49.5</td>
+<td style="text-align: right;">40.6</td>
+<td style="text-align: right;">61.9</td>
 </tr>
 </tbody>
 </table>
@@ -1333,6 +1684,15 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">52.6</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>77.5</strong></td>
+<td style="text-align: right;">65.4</td>
+<td style="text-align: right;">52.8</td>
+<td style="text-align: right;">36.1</td>
+<td style="text-align: right;">21.1</td>
+<td style="text-align: right;">50.6</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>85.1</strong></td>
 <td style="text-align: right;">73.2</td>
@@ -1340,6 +1700,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">45.1</td>
 <td style="text-align: right;">27.9</td>
 <td style="text-align: right;">58.9</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>92.6</strong></td>
+<td style="text-align: right;">82.4</td>
+<td style="text-align: right;">67.2</td>
+<td style="text-align: right;">43.4</td>
+<td style="text-align: right;">17.7</td>
+<td style="text-align: right;">60.7</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>85.7</strong></td>
+<td style="text-align: right;">67.7</td>
+<td style="text-align: right;">49.8</td>
+<td style="text-align: right;">31.5</td>
+<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">50.3</td>
 </tr>
 </tbody>
 </table>
@@ -1412,11 +1790,32 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">59.27</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">57.11</td>
+<td style="text-align: right;"><strong>64.59</strong></td>
+<td style="text-align: right;">50.58</td>
+<td style="text-align: right;">57.35</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">50.56</td>
 <td style="text-align: right;"><strong>66.71</strong></td>
 <td style="text-align: right;">58.88</td>
 <td style="text-align: right;">56.68</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">53.18</td>
+<td style="text-align: right;"><strong>67.27</strong></td>
+<td style="text-align: right;">60.66</td>
+<td style="text-align: right;">58.58</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">44.98</td>
+<td style="text-align: right;"><strong>61.92</strong></td>
+<td style="text-align: right;">50.31</td>
+<td style="text-align: right;">50.55</td>
 </tr>
 </tbody>
 </table>
@@ -1499,12 +1898,36 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">88.2</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>88.3</strong></td>
+<td style="text-align: right;">84.9</td>
+<td style="text-align: right;">82.3</td>
+<td style="text-align: right;">76.7</td>
+<td style="text-align: right;">63.6</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>97.5</strong></td>
 <td style="text-align: right;">96.5</td>
 <td style="text-align: right;">95.7</td>
 <td style="text-align: right;">93.6</td>
 <td style="text-align: right;">90.8</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;"><strong>100.0</strong></td>
+<td style="text-align: right;">99.9</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">82.9</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>96.9</strong></td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">90.4</td>
+<td style="text-align: right;">82.5</td>
+<td style="text-align: right;">70.5</td>
 </tr>
 </tbody>
 </table>
@@ -1586,12 +2009,36 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">87.3</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>86.1</strong></td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;">78.2</td>
+<td style="text-align: right;">68.8</td>
+<td style="text-align: right;">45.4</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>96.6</strong></td>
 <td style="text-align: right;">95.4</td>
 <td style="text-align: right;">93.5</td>
 <td style="text-align: right;">91.1</td>
 <td style="text-align: right;">84.1</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>100.0</strong></td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">99.7</td>
+<td style="text-align: right;">89.5</td>
+<td style="text-align: right;">62.1</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>95.9</strong></td>
+<td style="text-align: right;">92.1</td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">74.0</td>
+<td style="text-align: right;">37.9</td>
 </tr>
 </tbody>
 </table>
@@ -1673,12 +2120,36 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">52.6</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>85.0</strong></td>
+<td style="text-align: right;">77.2</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">59.5</td>
+<td style="text-align: right;">51.0</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>92.0</strong></td>
 <td style="text-align: right;">85.7</td>
 <td style="text-align: right;">81.2</td>
 <td style="text-align: right;">71.6</td>
 <td style="text-align: right;">62.1</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>99.5</strong></td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">85.9</td>
+<td style="text-align: right;">73.1</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>94.6</strong></td>
+<td style="text-align: right;">86.3</td>
+<td style="text-align: right;">78.8</td>
+<td style="text-align: right;">70.2</td>
+<td style="text-align: right;">60.6</td>
 </tr>
 </tbody>
 </table>
@@ -1760,12 +2231,36 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">18.1</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>80.5</strong></td>
+<td style="text-align: right;">69.9</td>
+<td style="text-align: right;">59.5</td>
+<td style="text-align: right;">43.9</td>
+<td style="text-align: right;">26.5</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>88.5</strong></td>
 <td style="text-align: right;">79.5</td>
 <td style="text-align: right;">70.2</td>
 <td style="text-align: right;">55.3</td>
 <td style="text-align: right;">37.5</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>99.3</strong></td>
+<td style="text-align: right;">97.9</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">76.4</td>
+<td style="text-align: right;">34.1</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>91.7</strong></td>
+<td style="text-align: right;">81.1</td>
+<td style="text-align: right;">68.6</td>
+<td style="text-align: right;">51.2</td>
+<td style="text-align: right;">32.4</td>
 </tr>
 </tbody>
 </table>
@@ -1857,6 +2352,15 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">54.6</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>91.6</strong></td>
+<td style="text-align: right;">88.1</td>
+<td style="text-align: right;">81.6</td>
+<td style="text-align: right;">68.6</td>
+<td style="text-align: right;">46.4</td>
+<td style="text-align: right;">75.2</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>88.0</strong></td>
 <td style="text-align: right;">76.5</td>
@@ -1864,6 +2368,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">41.1</td>
 <td style="text-align: right;">14.4</td>
 <td style="text-align: right;">56.3</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>94.5</strong></td>
+<td style="text-align: right;">79.8</td>
+<td style="text-align: right;">62.6</td>
+<td style="text-align: right;">38.0</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">56.8</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>91.9</strong></td>
+<td style="text-align: right;">82.9</td>
+<td style="text-align: right;">69.6</td>
+<td style="text-align: right;">45.9</td>
+<td style="text-align: right;">18.4</td>
+<td style="text-align: right;">61.7</td>
 </tr>
 </tbody>
 </table>
@@ -1954,6 +2476,15 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">65.1</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>91.5</strong></td>
+<td style="text-align: right;">86.8</td>
+<td style="text-align: right;">77.6</td>
+<td style="text-align: right;">57.7</td>
+<td style="text-align: right;">29.5</td>
+<td style="text-align: right;">68.6</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>87.8</strong></td>
 <td style="text-align: right;">72.2</td>
@@ -1961,6 +2492,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">26.7</td>
 <td style="text-align: right;">7.0</td>
 <td style="text-align: right;">49.5</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>92.5</strong></td>
+<td style="text-align: right;">72.9</td>
+<td style="text-align: right;">52.3</td>
+<td style="text-align: right;">24.4</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">49.7</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>85.1</strong></td>
+<td style="text-align: right;">55.9</td>
+<td style="text-align: right;">31.1</td>
+<td style="text-align: right;">10.2</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">36.8</td>
 </tr>
 </tbody>
 </table>
@@ -2051,6 +2600,15 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">95.2</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>96.8</strong></td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">93.2</td>
+<td style="text-align: right;">92.3</td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">93.7</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>91.3</strong></td>
 <td style="text-align: right;">86.3</td>
@@ -2058,6 +2616,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">80.6</td>
 <td style="text-align: right;">76.1</td>
 <td style="text-align: right;">83.9</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>94.2</strong></td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">75.9</td>
+<td style="text-align: right;">57.2</td>
+<td style="text-align: right;">50.9</td>
+<td style="text-align: right;">72.9</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>92.9</strong></td>
+<td style="text-align: right;">82.7</td>
+<td style="text-align: right;">75.5</td>
+<td style="text-align: right;">70.3</td>
+<td style="text-align: right;">66.7</td>
+<td style="text-align: right;">77.6</td>
 </tr>
 </tbody>
 </table>
@@ -2148,6 +2724,15 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">98.6</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;"><strong>96.2</strong></td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">88.9</td>
+<td style="text-align: right;">82.5</td>
+<td style="text-align: right;">79.7</td>
+<td style="text-align: right;">88.2</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;"><strong>96.1</strong></td>
 <td style="text-align: right;">91.8</td>
@@ -2155,6 +2740,24 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">81.2</td>
 <td style="text-align: right;">74.7</td>
 <td style="text-align: right;">86.7</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;"><strong>93.2</strong></td>
+<td style="text-align: right;">84.2</td>
+<td style="text-align: right;">71.5</td>
+<td style="text-align: right;">56.5</td>
+<td style="text-align: right;">47.4</td>
+<td style="text-align: right;">70.6</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;"><strong>93.3</strong></td>
+<td style="text-align: right;">83.2</td>
+<td style="text-align: right;">72.2</td>
+<td style="text-align: right;">60.7</td>
+<td style="text-align: right;">51.3</td>
+<td style="text-align: right;">72.1</td>
 </tr>
 </tbody>
 </table>
@@ -2237,11 +2840,35 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">100.0</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 wrapper: WORLD Harvest, frame_period 16 ms, floor 32.7 Hz, ceiling 1200 Hz; binary voicing with nearest-neighbour alignment</td>
+<td style="text-align: right;">75.4%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">signal processing</td>
 <td style="text-align: right;">official default threshold 0.45; threshold mapped to 0.2..0.5</td>
 <td style="text-align: right;">64.8%</td>
 <td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">neural</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 TorchCREPE adapter: full-capacity CREPE model, 16 kHz, 16 ms hop, batch_size 256, Viterbi decoder, 32.7-1200 Hz, default aligned-periodicity threshold 0.525; CUDA float32 inference, linear confidence alignment</td>
+<td style="text-align: right;">42.9%</td>
+<td style="text-align: right;">70.1%</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official default threshold 0.475; WORLD DIO + StoneMask</td>
+<td style="text-align: right;">57.7%</td>
+<td style="text-align: right;">99.2%</td>
 <td style="text-align: right;">100.0</td>
 </tr>
 </tbody>
@@ -2353,6 +2980,17 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">4.40</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">75.60</td>
+<td style="text-align: right;">85.6</td>
+<td style="text-align: right;">63.6</td>
+<td style="text-align: right;">80.9</td>
+<td style="text-align: right;">116.49</td>
+<td style="text-align: right;">996.9</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">1.64</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">85.71</td>
 <td style="text-align: right;">76.3</td>
@@ -2362,6 +3000,28 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">638.3</td>
 <td style="text-align: right;">–</td>
 <td style="text-align: right;">1.80</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">92.55</td>
+<td style="text-align: right;">68.2</td>
+<td style="text-align: right;">86.9</td>
+<td style="text-align: right;">82.0</td>
+<td style="text-align: right;">199.32</td>
+<td style="text-align: right;">311.8</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">0.28</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">82.03</td>
+<td style="text-align: right;">71.6</td>
+<td style="text-align: right;">83.8</td>
+<td style="text-align: right;">77.0</td>
+<td style="text-align: right;">140.49</td>
+<td style="text-align: right;">479.7</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">1.70</td>
 </tr>
 </tbody>
 </table>
@@ -2488,6 +3148,19 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">76.9</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">76.6</td>
+<td style="text-align: right;">64.7</td>
+<td style="text-align: right;"><strong>81.9</strong></td>
+<td style="text-align: right;">59.7</td>
+<td style="text-align: right;">69.2</td>
+<td style="text-align: right;">69.4</td>
+<td style="text-align: right;">72.5</td>
+<td style="text-align: right;">71.8</td>
+<td style="text-align: right;">73.4</td>
+<td style="text-align: right;">76.8</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">77.2</td>
 <td style="text-align: right;">59.7</td>
@@ -2499,6 +3172,32 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;"><strong>80.3</strong></td>
 <td style="text-align: right;">52.7</td>
 <td style="text-align: right;">74.1</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">68.9</td>
+<td style="text-align: right;">62.2</td>
+<td style="text-align: right;"><strong>86.9</strong></td>
+<td style="text-align: right;">45.4</td>
+<td style="text-align: right;">60.5</td>
+<td style="text-align: right;">57.4</td>
+<td style="text-align: right;">75.2</td>
+<td style="text-align: right;">78.6</td>
+<td style="text-align: right;">78.0</td>
+<td style="text-align: right;">82.6</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">73.4</td>
+<td style="text-align: right;">61.1</td>
+<td style="text-align: right;">73.4</td>
+<td style="text-align: right;">55.2</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;"><strong>73.8</strong></td>
+<td style="text-align: right;">71.9</td>
+<td style="text-align: right;">70.9</td>
+<td style="text-align: right;">67.8</td>
+<td style="text-align: right;">70.7</td>
 </tr>
 </tbody>
 </table>
@@ -2994,6 +3693,66 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">60.4</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">90.8</td>
+<td style="text-align: right;">62.4</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">79.6</td>
+<td style="text-align: right;">49.8</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">64.0</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">74.3</td>
+<td style="text-align: right;">45.1</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">81.0</td>
+<td style="text-align: right;">57.5</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">79.7</td>
+<td style="text-align: right;">59.1</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">87.5</td>
+<td style="text-align: right;">57.5</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">81.2</td>
+<td style="text-align: right;">62.4</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">93.2</td>
+<td style="text-align: right;">53.7</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">91.7</td>
+<td style="text-align: right;">62.0</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">APLAWD</td>
 <td style="text-align: right;">96.5</td>
@@ -3052,6 +3811,126 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">Vocadito</td>
 <td style="text-align: right;">88.8</td>
 <td style="text-align: right;">59.3</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">91.2</td>
+<td style="text-align: right;">46.7</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">68.6</td>
+<td style="text-align: right;">55.8</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">99.2</td>
+<td style="text-align: right;">74.6</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">45.4</td>
+<td style="text-align: right;">45.5</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">68.9</td>
+<td style="text-align: right;">52.1</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">50.8</td>
+<td style="text-align: right;">63.9</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">55.9</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">96.8</td>
+<td style="text-align: right;">60.4</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">94.9</td>
+<td style="text-align: right;">61.1</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">95.5</td>
+<td style="text-align: right;">69.8</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">APLAWD</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">53.3</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">AVID</td>
+<td style="text-align: right;">79.4</td>
+<td style="text-align: right;">42.8</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">Bach10Synth</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">48.8</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">FDA</td>
+<td style="text-align: right;">74.5</td>
+<td style="text-align: right;">36.0</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">KEELE</td>
+<td style="text-align: right;">83.5</td>
+<td style="text-align: right;">56.6</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">OSFGlottis</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;">60.4</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">SVD</td>
+<td style="text-align: right;">87.1</td>
+<td style="text-align: right;">56.6</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">SpeechSynth</td>
+<td style="text-align: right;">89.3</td>
+<td style="text-align: right;">52.5</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">URMP</td>
+<td style="text-align: right;">88.2</td>
+<td style="text-align: right;">47.4</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">Vocadito</td>
+<td style="text-align: right;">90.3</td>
+<td style="text-align: right;">51.2</td>
 </tr>
 </tbody>
 </table>
@@ -3115,10 +3994,28 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">58524</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">0.48%</td>
+<td style="text-align: right;">rate -4 st</td>
+<td style="text-align: right;">74772</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">3.24%</td>
 <td style="text-align: right;">rate +4 st</td>
 <td style="text-align: right;">64260</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">0.79%</td>
+<td style="text-align: right;">rate -4 st</td>
+<td style="text-align: right;">42536</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">0.18%</td>
+<td style="text-align: right;">rate +4 st</td>
+<td style="text-align: right;">57225</td>
 </tr>
 </tbody>
 </table>
@@ -3143,254 +4040,464 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <tr>
 <td>AstraF0 − RMVPE (CUDA GPU)</td>
 <td style="text-align: right;">+1.46</td>
-<td style="text-align: right;">[+0.94, +1.99]</td>
+<td style="text-align: right;">[+0.91, +2.01]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>AstraF0 − SwiftF0</td>
 <td style="text-align: right;">+2.21</td>
-<td style="text-align: right;">[+1.61, +2.81]</td>
+<td style="text-align: right;">[+1.58, +2.85]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>AstraF0 − FCPE (CUDA GPU)</td>
 <td style="text-align: right;">+4.36</td>
-<td style="text-align: right;">[+3.35, +5.37]</td>
+<td style="text-align: right;">[+3.30, +5.43]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>AstraF0 − Nebula (Rust AVX)</td>
 <td style="text-align: right;">+11.38</td>
-<td style="text-align: right;">[+10.00, +12.76]</td>
+<td style="text-align: right;">[+9.93, +12.84]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>AstraF0 − Praat</td>
 <td style="text-align: right;">+13.10</td>
-<td style="text-align: right;">[+12.41, +13.79]</td>
+<td style="text-align: right;">[+12.37, +13.83]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>AstraF0 − SHS</td>
 <td style="text-align: right;">+14.31</td>
-<td style="text-align: right;">[+13.14, +15.47]</td>
+<td style="text-align: right;">[+13.08, +15.53]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>AstraF0 − RAPT</td>
 <td style="text-align: right;">+17.78</td>
-<td style="text-align: right;">[+16.84, +18.72]</td>
+<td style="text-align: right;">[+16.79, +18.78]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − Harvest</td>
+<td style="text-align: right;">+20.33</td>
+<td style="text-align: right;">[+19.00, +21.65]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>AstraF0 − SWIPE</td>
 <td style="text-align: right;">+21.08</td>
-<td style="text-align: right;">[+19.75, +22.40]</td>
+<td style="text-align: right;">[+19.68, +22.48]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+22.36</td>
+<td style="text-align: right;">[+17.32, +27.39]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>AstraF0 − DIO</td>
+<td style="text-align: right;">+23.12</td>
+<td style="text-align: right;">[+21.72, +24.52]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>RMVPE (CUDA GPU) − SwiftF0</td>
 <td style="text-align: right;">+0.75</td>
-<td style="text-align: right;">[+0.02, +1.49]</td>
-<td>yes</td>
-<td>first better</td>
+<td style="text-align: right;">[-0.02, +1.53]</td>
+<td>no</td>
+<td>undetermined</td>
 </tr>
 <tr>
 <td>RMVPE (CUDA GPU) − FCPE (CUDA GPU)</td>
 <td style="text-align: right;">+2.90</td>
-<td style="text-align: right;">[+1.94, +3.86]</td>
+<td style="text-align: right;">[+1.88, +3.92]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>RMVPE (CUDA GPU) − Nebula (Rust AVX)</td>
 <td style="text-align: right;">+9.92</td>
-<td style="text-align: right;">[+8.51, +11.33]</td>
+<td style="text-align: right;">[+8.43, +11.41]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>RMVPE (CUDA GPU) − Praat</td>
 <td style="text-align: right;">+11.64</td>
-<td style="text-align: right;">[+10.81, +12.46]</td>
+<td style="text-align: right;">[+10.77, +12.50]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>RMVPE (CUDA GPU) − SHS</td>
 <td style="text-align: right;">+12.84</td>
-<td style="text-align: right;">[+11.57, +14.12]</td>
+<td style="text-align: right;">[+11.50, +14.19]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>RMVPE (CUDA GPU) − RAPT</td>
 <td style="text-align: right;">+16.32</td>
-<td style="text-align: right;">[+15.37, +17.27]</td>
+<td style="text-align: right;">[+15.32, +17.33]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>RMVPE (CUDA GPU) − Harvest</td>
+<td style="text-align: right;">+18.86</td>
+<td style="text-align: right;">[+17.44, +20.29]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>RMVPE (CUDA GPU) − SWIPE</td>
 <td style="text-align: right;">+19.62</td>
-<td style="text-align: right;">[+18.29, +20.94]</td>
+<td style="text-align: right;">[+18.22, +21.01]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>RMVPE (CUDA GPU) − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+20.89</td>
+<td style="text-align: right;">[+15.89, +25.90]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>RMVPE (CUDA GPU) − DIO</td>
+<td style="text-align: right;">+21.65</td>
+<td style="text-align: right;">[+20.15, +23.16]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>SwiftF0 − FCPE (CUDA GPU)</td>
 <td style="text-align: right;">+2.15</td>
-<td style="text-align: right;">[+1.27, +3.03]</td>
+<td style="text-align: right;">[+1.22, +3.08]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>SwiftF0 − Nebula (Rust AVX)</td>
 <td style="text-align: right;">+9.17</td>
-<td style="text-align: right;">[+7.63, +10.71]</td>
+<td style="text-align: right;">[+7.54, +10.80]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>SwiftF0 − Praat</td>
 <td style="text-align: right;">+10.88</td>
-<td style="text-align: right;">[+10.10, +11.67]</td>
+<td style="text-align: right;">[+10.06, +11.71]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>SwiftF0 − SHS</td>
 <td style="text-align: right;">+12.09</td>
-<td style="text-align: right;">[+10.88, +13.31]</td>
+<td style="text-align: right;">[+10.81, +13.37]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>SwiftF0 − RAPT</td>
 <td style="text-align: right;">+15.57</td>
-<td style="text-align: right;">[+14.53, +16.61]</td>
+<td style="text-align: right;">[+14.47, +16.67]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − Harvest</td>
+<td style="text-align: right;">+18.11</td>
+<td style="text-align: right;">[+16.80, +19.42]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>SwiftF0 − SWIPE</td>
 <td style="text-align: right;">+18.86</td>
-<td style="text-align: right;">[+17.50, +20.22]</td>
+<td style="text-align: right;">[+17.43, +20.30]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+20.14</td>
+<td style="text-align: right;">[+15.10, +25.18]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SwiftF0 − DIO</td>
+<td style="text-align: right;">+20.90</td>
+<td style="text-align: right;">[+19.51, +22.30]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>FCPE (CUDA GPU) − Nebula (Rust AVX)</td>
 <td style="text-align: right;">+7.02</td>
-<td style="text-align: right;">[+5.27, +8.77]</td>
+<td style="text-align: right;">[+5.17, +8.87]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>FCPE (CUDA GPU) − Praat</td>
 <td style="text-align: right;">+8.73</td>
-<td style="text-align: right;">[+7.64, +9.83]</td>
+<td style="text-align: right;">[+7.58, +9.89]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>FCPE (CUDA GPU) − SHS</td>
 <td style="text-align: right;">+9.94</td>
-<td style="text-align: right;">[+8.46, +11.42]</td>
+<td style="text-align: right;">[+8.38, +11.51]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>FCPE (CUDA GPU) − RAPT</td>
 <td style="text-align: right;">+13.42</td>
-<td style="text-align: right;">[+12.30, +14.54]</td>
+<td style="text-align: right;">[+12.24, +14.60]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU) − Harvest</td>
+<td style="text-align: right;">+15.96</td>
+<td style="text-align: right;">[+14.44, +17.49]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>FCPE (CUDA GPU) − SWIPE</td>
 <td style="text-align: right;">+16.71</td>
-<td style="text-align: right;">[+15.26, +18.16]</td>
+<td style="text-align: right;">[+15.18, +18.24]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU) − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+17.99</td>
+<td style="text-align: right;">[+12.97, +23.01]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>FCPE (CUDA GPU) − DIO</td>
+<td style="text-align: right;">+18.75</td>
+<td style="text-align: right;">[+17.01, +20.49]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>Nebula (Rust AVX) − Praat</td>
 <td style="text-align: right;">+1.71</td>
-<td style="text-align: right;">[+0.25, +3.18]</td>
+<td style="text-align: right;">[+0.17, +3.26]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>Nebula (Rust AVX) − SHS</td>
 <td style="text-align: right;">+2.92</td>
-<td style="text-align: right;">[+1.33, +4.51]</td>
+<td style="text-align: right;">[+1.24, +4.60]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>Nebula (Rust AVX) − RAPT</td>
 <td style="text-align: right;">+6.40</td>
-<td style="text-align: right;">[+4.88, +7.92]</td>
+<td style="text-align: right;">[+4.80, +8.00]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX) − Harvest</td>
+<td style="text-align: right;">+8.94</td>
+<td style="text-align: right;">[+7.31, +10.58]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>Nebula (Rust AVX) − SWIPE</td>
 <td style="text-align: right;">+9.69</td>
-<td style="text-align: right;">[+8.08, +11.31]</td>
+<td style="text-align: right;">[+7.99, +11.40]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX) − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+10.97</td>
+<td style="text-align: right;">[+5.66, +16.29]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Nebula (Rust AVX) − DIO</td>
+<td style="text-align: right;">+11.73</td>
+<td style="text-align: right;">[+9.99, +13.48]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>Praat − SHS</td>
 <td style="text-align: right;">+1.21</td>
-<td style="text-align: right;">[+0.17, +2.25]</td>
+<td style="text-align: right;">[+0.11, +2.31]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>Praat − RAPT</td>
 <td style="text-align: right;">+4.69</td>
-<td style="text-align: right;">[+3.83, +5.55]</td>
+<td style="text-align: right;">[+3.78, +5.59]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Praat − Harvest</td>
+<td style="text-align: right;">+7.23</td>
+<td style="text-align: right;">[+5.85, +8.61]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>Praat − SWIPE</td>
 <td style="text-align: right;">+7.98</td>
-<td style="text-align: right;">[+6.67, +9.29]</td>
+<td style="text-align: right;">[+6.60, +9.36]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Praat − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+9.26</td>
+<td style="text-align: right;">[+4.32, +14.20]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Praat − DIO</td>
+<td style="text-align: right;">+10.02</td>
+<td style="text-align: right;">[+8.50, +11.54]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>SHS − RAPT</td>
 <td style="text-align: right;">+3.48</td>
-<td style="text-align: right;">[+2.18, +4.78]</td>
+<td style="text-align: right;">[+2.11, +4.85]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SHS − Harvest</td>
+<td style="text-align: right;">+6.02</td>
+<td style="text-align: right;">[+4.69, +7.36]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>SHS − SWIPE</td>
 <td style="text-align: right;">+6.77</td>
-<td style="text-align: right;">[+5.43, +8.12]</td>
+<td style="text-align: right;">[+5.35, +8.19]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SHS − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+8.05</td>
+<td style="text-align: right;">[+3.15, +12.95]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SHS − DIO</td>
+<td style="text-align: right;">+8.81</td>
+<td style="text-align: right;">[+7.31, +10.32]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>RAPT − Harvest</td>
+<td style="text-align: right;">+2.54</td>
+<td style="text-align: right;">[+1.11, +3.97]</td>
 <td>yes</td>
 <td>first better</td>
 </tr>
 <tr>
 <td>RAPT − SWIPE</td>
 <td style="text-align: right;">+3.29</td>
-<td style="text-align: right;">[+1.96, +4.63]</td>
+<td style="text-align: right;">[+1.89, +4.70]</td>
 <td>yes</td>
 <td>first better</td>
+</tr>
+<tr>
+<td>RAPT − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+4.57</td>
+<td style="text-align: right;">[-0.41, +9.55]</td>
+<td>no</td>
+<td>undetermined</td>
+</tr>
+<tr>
+<td>RAPT − DIO</td>
+<td style="text-align: right;">+5.33</td>
+<td style="text-align: right;">[+3.72, +6.95]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>Harvest − SWIPE</td>
+<td style="text-align: right;">+0.75</td>
+<td style="text-align: right;">[-0.71, +2.21]</td>
+<td>no</td>
+<td>undetermined</td>
+</tr>
+<tr>
+<td>Harvest − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+2.03</td>
+<td style="text-align: right;">[-3.20, +7.26]</td>
+<td>no</td>
+<td>undetermined</td>
+</tr>
+<tr>
+<td>Harvest − DIO</td>
+<td style="text-align: right;">+2.79</td>
+<td style="text-align: right;">[+1.27, +4.31]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>SWIPE − TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">+1.28</td>
+<td style="text-align: right;">[-3.67, +6.22]</td>
+<td>no</td>
+<td>undetermined</td>
+</tr>
+<tr>
+<td>SWIPE − DIO</td>
+<td style="text-align: right;">+2.04</td>
+<td style="text-align: right;">[+0.48, +3.60]</td>
+<td>yes</td>
+<td>first better</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU) − DIO</td>
+<td style="text-align: right;">+0.76</td>
+<td style="text-align: right;">[-4.39, +5.91]</td>
+<td>no</td>
+<td>undetermined</td>
 </tr>
 </tbody>
 </table>
@@ -3407,57 +4514,75 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <tbody>
 <tr>
 <td>AstraF0</td>
-<td style="text-align: right;">8 / 0 / 0</td>
-<td style="text-align: right;">5 / 1 / 2</td>
-<td style="text-align: right;">8 / 0 / 0</td>
+<td style="text-align: right;">11 / 0 / 0</td>
+<td style="text-align: right;">7 / 1 / 3</td>
+<td style="text-align: right;">11 / 0 / 0</td>
 </tr>
 <tr>
 <td>RMVPE (CUDA GPU)</td>
-<td style="text-align: right;">7 / 1 / 0</td>
-<td style="text-align: right;">4 / 2 / 2</td>
-<td style="text-align: right;">7 / 1 / 0</td>
+<td style="text-align: right;">9 / 1 / 1</td>
+<td style="text-align: right;">7 / 1 / 3</td>
+<td style="text-align: right;">10 / 1 / 0</td>
 </tr>
 <tr>
 <td>SwiftF0</td>
-<td style="text-align: right;">6 / 2 / 0</td>
-<td style="text-align: right;">8 / 0 / 0</td>
-<td style="text-align: right;">6 / 2 / 0</td>
+<td style="text-align: right;">9 / 1 / 1</td>
+<td style="text-align: right;">11 / 0 / 0</td>
+<td style="text-align: right;">9 / 2 / 0</td>
 </tr>
 <tr>
 <td>FCPE (CUDA GPU)</td>
-<td style="text-align: right;">5 / 3 / 0</td>
-<td style="text-align: right;">4 / 1 / 3</td>
-<td style="text-align: right;">5 / 3 / 0</td>
+<td style="text-align: right;">8 / 3 / 0</td>
+<td style="text-align: right;">7 / 1 / 3</td>
+<td style="text-align: right;">8 / 3 / 0</td>
 </tr>
 <tr>
 <td>Nebula (Rust AVX)</td>
-<td style="text-align: right;">4 / 4 / 0</td>
-<td style="text-align: right;">3 / 5 / 0</td>
-<td style="text-align: right;">4 / 4 / 0</td>
+<td style="text-align: right;">7 / 4 / 0</td>
+<td style="text-align: right;">6 / 5 / 0</td>
+<td style="text-align: right;">7 / 4 / 0</td>
 </tr>
 <tr>
 <td>Praat</td>
-<td style="text-align: right;">3 / 5 / 0</td>
-<td style="text-align: right;">4 / 1 / 3</td>
-<td style="text-align: right;">2 / 6 / 0</td>
+<td style="text-align: right;">6 / 5 / 0</td>
+<td style="text-align: right;">7 / 1 / 3</td>
+<td style="text-align: right;">4 / 6 / 1</td>
 </tr>
 <tr>
 <td>SHS</td>
-<td style="text-align: right;">2 / 6 / 0</td>
-<td style="text-align: right;">2 / 6 / 0</td>
-<td style="text-align: right;">3 / 5 / 0</td>
+<td style="text-align: right;">5 / 6 / 0</td>
+<td style="text-align: right;">4 / 6 / 1</td>
+<td style="text-align: right;">6 / 5 / 0</td>
 </tr>
 <tr>
 <td>RAPT</td>
-<td style="text-align: right;">1 / 7 / 0</td>
-<td style="text-align: right;">1 / 7 / 0</td>
-<td style="text-align: right;">1 / 7 / 0</td>
+<td style="text-align: right;">3 / 7 / 1</td>
+<td style="text-align: right;">4 / 6 / 1</td>
+<td style="text-align: right;">3 / 7 / 1</td>
+</tr>
+<tr>
+<td>Harvest</td>
+<td style="text-align: right;">1 / 8 / 2</td>
+<td style="text-align: right;">0 / 8 / 3</td>
+<td style="text-align: right;">1 / 8 / 2</td>
 </tr>
 <tr>
 <td>SWIPE</td>
-<td style="text-align: right;">0 / 8 / 0</td>
-<td style="text-align: right;">0 / 8 / 0</td>
-<td style="text-align: right;">0 / 8 / 0</td>
+<td style="text-align: right;">1 / 8 / 2</td>
+<td style="text-align: right;">0 / 9 / 2</td>
+<td style="text-align: right;">1 / 8 / 2</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">0 / 7 / 4</td>
+<td style="text-align: right;">0 / 8 / 3</td>
+<td style="text-align: right;">1 / 6 / 4</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">0 / 10 / 1</td>
+<td style="text-align: right;">1 / 8 / 2</td>
+<td style="text-align: right;">0 / 11 / 0</td>
 </tr>
 </tbody>
 </table>
@@ -3610,11 +4735,32 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 <td style="text-align: right;">SPro/PySPTK RAPT at 16 kHz, 32.7-1200 Hz</td>
 </tr>
 <tr>
+<td>Harvest</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 wrapper</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 wrapper: WORLD Harvest, frame_period 16 ms, floor 32.7 Hz, ceiling 1200 Hz; binary voicing with nearest-neighbour alignment</td>
+<td style="text-align: right;">pyworld.harvest on CPU, 16 kHz mono; no threshold tuning</td>
+</tr>
+<tr>
 <td>SWIPE</td>
 <td style="text-align: right;">signal processing</td>
 <td style="text-align: right;">official pitch-benchmark v2.1 wrapper</td>
 <td style="text-align: right;">official default threshold 0.45; threshold mapped to 0.2..0.5</td>
 <td style="text-align: right;">SPro/PySPTK SWIPE at 16 kHz, 32.7-1200 Hz</td>
+</tr>
+<tr>
+<td>TorchCREPE (CUDA GPU)</td>
+<td style="text-align: right;">neural</td>
+<td style="text-align: right;">torchcrepe 0.0.24 bundled full.pth (SHA-256 13322560...3539986)</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 TorchCREPE adapter: full-capacity CREPE model, 16 kHz, 16 ms hop, batch_size 256, Viterbi decoder, 32.7-1200 Hz, default aligned-periodicity threshold 0.525; CUDA float32 inference, linear confidence alignment</td>
+<td style="text-align: right;">torchcrepe.predict(device='cuda:0', batch_size=256, pad=True) on NVIDIA GeForce RTX 3070 Laptop GPU (CUDA 12.6, PyTorch 2.6.0+cu126); official wrapper semantics with inference moved from CPU to GPU</td>
+</tr>
+<tr>
+<td>DIO</td>
+<td style="text-align: right;">signal processing</td>
+<td style="text-align: right;">official pitch-benchmark v2.1 wrapper</td>
+<td style="text-align: right;">official default threshold 0.475; WORLD DIO + StoneMask</td>
+<td style="text-align: right;">pyworld DIO + StoneMask, frame_period 16 ms, floor 32.7 Hz, ceiling 1200 Hz</td>
 </tr>
 </tbody>
 </table>
@@ -3681,7 +4827,7 @@ a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:under
 </ul>
 <h3 id="56-failure-handling-and-reproducibility">5.6 Failure handling and reproducibility</h3>
 <ul>
-<li>All 9 evaluated trackers completed all 30 cells (clean control + 29 probes) with zero clip errors; each of the 251 source clips is scored against its own clean baseline in every probe.</li>
+<li>All 12 evaluated trackers completed all 30 cells (clean control + 29 probes) with zero clip errors; each of the 251 source clips is scored against its own clean baseline in every probe.</li>
 <li>Result cells are written atomically as JSON; runs resume from completed cells. Commands are provided in <code>scripts/run_full.ps1</code> and <code>README.md</code>; Python/library versions are recorded in <code>environment.json</code>.</li>
 <li>Unit tests cover frequency scaling, exact reversal, deterministic unit-RMS noise beds, TBR calibration, metric algebra, analytic equivariance and zero-residual cases; results in <code>tests/</code>.</li>
 </ul>
@@ -3719,7 +4865,10 @@ python -m pytest -q tests
 <th style="text-align: right;">Praat</th>
 <th style="text-align: right;">SHS</th>
 <th style="text-align: right;">RAPT</th>
+<th style="text-align: right;">Harvest</th>
 <th style="text-align: right;">SWIPE</th>
+<th style="text-align: right;">TorchCREPE (CUDA GPU)</th>
+<th style="text-align: right;">DIO</th>
 </tr>
 </thead>
 <tbody>
@@ -3733,7 +4882,10 @@ python -m pytest -q tests
 <td style="text-align: right;">94.8</td>
 <td style="text-align: right;">89.7</td>
 <td style="text-align: right;">89.8</td>
+<td style="text-align: right;">87.0</td>
 <td style="text-align: right;">84.1</td>
+<td style="text-align: right;">81.3</td>
+<td style="text-align: right;">88.4</td>
 </tr>
 <tr>
 <td>rate -2 st</td>
@@ -3745,7 +4897,10 @@ python -m pytest -q tests
 <td style="text-align: right;">95.6</td>
 <td style="text-align: right;">89.6</td>
 <td style="text-align: right;">90.2</td>
+<td style="text-align: right;">87.1</td>
 <td style="text-align: right;">85.2</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;">89.0</td>
 </tr>
 <tr>
 <td>rate -1 st</td>
@@ -3757,7 +4912,10 @@ python -m pytest -q tests
 <td style="text-align: right;">96.7</td>
 <td style="text-align: right;">90.9</td>
 <td style="text-align: right;">90.2</td>
+<td style="text-align: right;">86.8</td>
 <td style="text-align: right;">85.4</td>
+<td style="text-align: right;">90.4</td>
+<td style="text-align: right;">88.4</td>
 </tr>
 <tr>
 <td>rate +1 st</td>
@@ -3769,7 +4927,10 @@ python -m pytest -q tests
 <td style="text-align: right;">97.0</td>
 <td style="text-align: right;">91.6</td>
 <td style="text-align: right;">89.5</td>
+<td style="text-align: right;">84.7</td>
 <td style="text-align: right;">85.2</td>
+<td style="text-align: right;">89.4</td>
+<td style="text-align: right;">86.1</td>
 </tr>
 <tr>
 <td>rate +2 st</td>
@@ -3781,7 +4942,10 @@ python -m pytest -q tests
 <td style="text-align: right;">96.6</td>
 <td style="text-align: right;">88.5</td>
 <td style="text-align: right;">88.8</td>
+<td style="text-align: right;">84.4</td>
 <td style="text-align: right;">85.2</td>
+<td style="text-align: right;">77.8</td>
+<td style="text-align: right;">84.2</td>
 </tr>
 <tr>
 <td>rate +4 st</td>
@@ -3793,7 +4957,10 @@ python -m pytest -q tests
 <td style="text-align: right;">95.6</td>
 <td style="text-align: right;">89.5</td>
 <td style="text-align: right;">87.3</td>
+<td style="text-align: right;">82.3</td>
 <td style="text-align: right;">84.7</td>
+<td style="text-align: right;">69.1</td>
+<td style="text-align: right;">80.6</td>
 </tr>
 <tr>
 <td>reversal</td>
@@ -3805,7 +4972,10 @@ python -m pytest -q tests
 <td style="text-align: right;">99.1</td>
 <td style="text-align: right;">97.7</td>
 <td style="text-align: right;">89.4</td>
+<td style="text-align: right;">88.7</td>
 <td style="text-align: right;">90.1</td>
+<td style="text-align: right;">78.7</td>
+<td style="text-align: right;">94.5</td>
 </tr>
 <tr>
 <td>reverse + -2 st</td>
@@ -3817,7 +4987,10 @@ python -m pytest -q tests
 <td style="text-align: right;">95.6</td>
 <td style="text-align: right;">89.1</td>
 <td style="text-align: right;">88.4</td>
+<td style="text-align: right;">86.7</td>
 <td style="text-align: right;">84.0</td>
+<td style="text-align: right;">78.2</td>
+<td style="text-align: right;">88.6</td>
 </tr>
 <tr>
 <td>reverse + +2 st</td>
@@ -3829,7 +5002,10 @@ python -m pytest -q tests
 <td style="text-align: right;">96.2</td>
 <td style="text-align: right;">88.0</td>
 <td style="text-align: right;">87.5</td>
+<td style="text-align: right;">85.0</td>
 <td style="text-align: right;">81.4</td>
+<td style="text-align: right;">72.9</td>
+<td style="text-align: right;">83.9</td>
 </tr>
 <tr>
 <td>White noise @ +20 dB TBR</td>
@@ -3841,7 +5017,10 @@ python -m pytest -q tests
 <td style="text-align: right;">96.8</td>
 <td style="text-align: right;">91.0</td>
 <td style="text-align: right;">94.1</td>
+<td style="text-align: right;">81.2</td>
 <td style="text-align: right;">85.8</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">89.1</td>
 </tr>
 <tr>
 <td>White noise @ +10 dB TBR</td>
@@ -3853,7 +5032,10 @@ python -m pytest -q tests
 <td style="text-align: right;">83.0</td>
 <td style="text-align: right;">80.1</td>
 <td style="text-align: right;">78.9</td>
+<td style="text-align: right;">75.0</td>
 <td style="text-align: right;">74.0</td>
+<td style="text-align: right;">79.8</td>
+<td style="text-align: right;">77.9</td>
 </tr>
 <tr>
 <td>White noise @ +5 dB TBR</td>
@@ -3865,7 +5047,10 @@ python -m pytest -q tests
 <td style="text-align: right;">63.5</td>
 <td style="text-align: right;">66.0</td>
 <td style="text-align: right;">60.3</td>
+<td style="text-align: right;">67.2</td>
 <td style="text-align: right;">59.3</td>
+<td style="text-align: right;">62.6</td>
+<td style="text-align: right;">63.0</td>
 </tr>
 <tr>
 <td>White noise @ +0 dB TBR</td>
@@ -3877,7 +5062,10 @@ python -m pytest -q tests
 <td style="text-align: right;">31.8</td>
 <td style="text-align: right;">41.0</td>
 <td style="text-align: right;">27.6</td>
+<td style="text-align: right;">52.7</td>
 <td style="text-align: right;">38.8</td>
+<td style="text-align: right;">37.9</td>
+<td style="text-align: right;">38.0</td>
 </tr>
 <tr>
 <td>White noise @ -5 dB TBR</td>
@@ -3889,7 +5077,10 @@ python -m pytest -q tests
 <td style="text-align: right;">5.1</td>
 <td style="text-align: right;">11.4</td>
 <td style="text-align: right;">2.5</td>
+<td style="text-align: right;">30.2</td>
 <td style="text-align: right;">13.1</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">13.2</td>
 </tr>
 <tr>
 <td>Pink noise @ +20 dB TBR</td>
@@ -3901,7 +5092,10 @@ python -m pytest -q tests
 <td style="text-align: right;">98.0</td>
 <td style="text-align: right;">91.7</td>
 <td style="text-align: right;">95.3</td>
+<td style="text-align: right;">79.1</td>
 <td style="text-align: right;">84.9</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">81.7</td>
 </tr>
 <tr>
 <td>Pink noise @ +10 dB TBR</td>
@@ -3913,7 +5107,10 @@ python -m pytest -q tests
 <td style="text-align: right;">88.9</td>
 <td style="text-align: right;">83.5</td>
 <td style="text-align: right;">84.4</td>
+<td style="text-align: right;">71.2</td>
 <td style="text-align: right;">68.9</td>
+<td style="text-align: right;">72.8</td>
+<td style="text-align: right;">51.4</td>
 </tr>
 <tr>
 <td>Pink noise @ +5 dB TBR</td>
@@ -3925,7 +5122,10 @@ python -m pytest -q tests
 <td style="text-align: right;">75.5</td>
 <td style="text-align: right;">73.6</td>
 <td style="text-align: right;">71.1</td>
+<td style="text-align: right;">60.8</td>
 <td style="text-align: right;">50.5</td>
+<td style="text-align: right;">52.2</td>
+<td style="text-align: right;">26.8</td>
 </tr>
 <tr>
 <td>Pink noise @ +0 dB TBR</td>
@@ -3937,7 +5137,10 @@ python -m pytest -q tests
 <td style="text-align: right;">53.0</td>
 <td style="text-align: right;">55.3</td>
 <td style="text-align: right;">45.9</td>
+<td style="text-align: right;">39.8</td>
 <td style="text-align: right;">24.3</td>
+<td style="text-align: right;">24.3</td>
+<td style="text-align: right;">7.8</td>
 </tr>
 <tr>
 <td>Pink noise @ -5 dB TBR</td>
@@ -3949,7 +5152,10 @@ python -m pytest -q tests
 <td style="text-align: right;">20.0</td>
 <td style="text-align: right;">28.1</td>
 <td style="text-align: right;">13.0</td>
+<td style="text-align: right;">13.9</td>
 <td style="text-align: right;">5.8</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">0.9</td>
 </tr>
 <tr>
 <td>Competing speech @ +20 dB TBR</td>
@@ -3961,7 +5167,10 @@ python -m pytest -q tests
 <td style="text-align: right;">95.7</td>
 <td style="text-align: right;">93.1</td>
 <td style="text-align: right;">94.4</td>
+<td style="text-align: right;">82.5</td>
 <td style="text-align: right;">84.3</td>
+<td style="text-align: right;">93.7</td>
+<td style="text-align: right;">88.0</td>
 </tr>
 <tr>
 <td>Competing speech @ +10 dB TBR</td>
@@ -3973,7 +5182,10 @@ python -m pytest -q tests
 <td style="text-align: right;">81.5</td>
 <td style="text-align: right;">84.3</td>
 <td style="text-align: right;">81.0</td>
+<td style="text-align: right;">73.5</td>
 <td style="text-align: right;">74.5</td>
+<td style="text-align: right;">84.9</td>
+<td style="text-align: right;">71.7</td>
 </tr>
 <tr>
 <td>Competing speech @ +5 dB TBR</td>
@@ -3985,7 +5197,10 @@ python -m pytest -q tests
 <td style="text-align: right;">70.9</td>
 <td style="text-align: right;">75.5</td>
 <td style="text-align: right;">69.4</td>
+<td style="text-align: right;">65.4</td>
 <td style="text-align: right;">69.3</td>
+<td style="text-align: right;">71.7</td>
+<td style="text-align: right;">59.8</td>
 </tr>
 <tr>
 <td>Competing speech @ +0 dB TBR</td>
@@ -3997,7 +5212,10 @@ python -m pytest -q tests
 <td style="text-align: right;">57.1</td>
 <td style="text-align: right;">63.5</td>
 <td style="text-align: right;">57.1</td>
+<td style="text-align: right;">55.0</td>
 <td style="text-align: right;">57.9</td>
+<td style="text-align: right;">49.1</td>
+<td style="text-align: right;">49.5</td>
 </tr>
 <tr>
 <td>Competing speech @ -5 dB TBR</td>
@@ -4009,7 +5227,10 @@ python -m pytest -q tests
 <td style="text-align: right;">46.2</td>
 <td style="text-align: right;">52.1</td>
 <td style="text-align: right;">47.3</td>
+<td style="text-align: right;">46.6</td>
 <td style="text-align: right;">47.5</td>
+<td style="text-align: right;">36.9</td>
+<td style="text-align: right;">40.6</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +20 dB TBR</td>
@@ -4021,7 +5242,10 @@ python -m pytest -q tests
 <td style="text-align: right;">93.8</td>
 <td style="text-align: right;">90.2</td>
 <td style="text-align: right;">91.8</td>
+<td style="text-align: right;">77.5</td>
 <td style="text-align: right;">85.1</td>
+<td style="text-align: right;">92.6</td>
+<td style="text-align: right;">85.7</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +10 dB TBR</td>
@@ -4033,7 +5257,10 @@ python -m pytest -q tests
 <td style="text-align: right;">70.0</td>
 <td style="text-align: right;">79.6</td>
 <td style="text-align: right;">69.9</td>
+<td style="text-align: right;">65.4</td>
 <td style="text-align: right;">73.2</td>
+<td style="text-align: right;">82.4</td>
+<td style="text-align: right;">67.7</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +5 dB TBR</td>
@@ -4045,7 +5272,10 @@ python -m pytest -q tests
 <td style="text-align: right;">49.4</td>
 <td style="text-align: right;">66.3</td>
 <td style="text-align: right;">51.2</td>
+<td style="text-align: right;">52.8</td>
 <td style="text-align: right;">63.0</td>
+<td style="text-align: right;">67.2</td>
+<td style="text-align: right;">49.8</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +0 dB TBR</td>
@@ -4057,7 +5287,10 @@ python -m pytest -q tests
 <td style="text-align: right;">29.8</td>
 <td style="text-align: right;">45.4</td>
 <td style="text-align: right;">32.1</td>
+<td style="text-align: right;">36.1</td>
 <td style="text-align: right;">45.1</td>
+<td style="text-align: right;">43.4</td>
+<td style="text-align: right;">31.5</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ -5 dB TBR</td>
@@ -4069,7 +5302,10 @@ python -m pytest -q tests
 <td style="text-align: right;">16.2</td>
 <td style="text-align: right;">23.4</td>
 <td style="text-align: right;">17.9</td>
+<td style="text-align: right;">21.1</td>
 <td style="text-align: right;">27.9</td>
+<td style="text-align: right;">17.7</td>
+<td style="text-align: right;">16.8</td>
 </tr>
 </tbody>
 </table>
@@ -4086,7 +5322,10 @@ python -m pytest -q tests
 <th style="text-align: right;">Praat</th>
 <th style="text-align: right;">SHS</th>
 <th style="text-align: right;">RAPT</th>
+<th style="text-align: right;">Harvest</th>
 <th style="text-align: right;">SWIPE</th>
+<th style="text-align: right;">TorchCREPE (CUDA GPU)</th>
+<th style="text-align: right;">DIO</th>
 </tr>
 </thead>
 <tbody>
@@ -4095,72 +5334,90 @@ python -m pytest -q tests
 <td style="text-align: right;">99.04</td>
 <td style="text-align: right;">99.32</td>
 <td style="text-align: right;">99.13</td>
-<td style="text-align: right;"><strong>99.44</strong></td>
+<td style="text-align: right;">99.44</td>
 <td style="text-align: right;">96.51</td>
 <td style="text-align: right;">98.13</td>
 <td style="text-align: right;">95.29</td>
 <td style="text-align: right;">92.12</td>
+<td style="text-align: right;">92.32</td>
 <td style="text-align: right;">91.92</td>
+<td style="text-align: right;"><strong>99.83</strong></td>
+<td style="text-align: right;">94.12</td>
 </tr>
 <tr>
 <td>rate -2 st</td>
 <td style="text-align: right;">98.98</td>
 <td style="text-align: right;">99.48</td>
 <td style="text-align: right;">99.21</td>
-<td style="text-align: right;"><strong>99.59</strong></td>
+<td style="text-align: right;">99.59</td>
 <td style="text-align: right;">96.52</td>
 <td style="text-align: right;">98.64</td>
 <td style="text-align: right;">95.40</td>
 <td style="text-align: right;">92.17</td>
+<td style="text-align: right;">91.70</td>
 <td style="text-align: right;">92.06</td>
+<td style="text-align: right;"><strong>99.84</strong></td>
+<td style="text-align: right;">93.63</td>
 </tr>
 <tr>
 <td>rate -1 st</td>
 <td style="text-align: right;">99.17</td>
 <td style="text-align: right;">99.62</td>
 <td style="text-align: right;">99.18</td>
-<td style="text-align: right;"><strong>99.62</strong></td>
+<td style="text-align: right;">99.62</td>
 <td style="text-align: right;">96.94</td>
 <td style="text-align: right;">98.88</td>
 <td style="text-align: right;">95.91</td>
 <td style="text-align: right;">92.29</td>
+<td style="text-align: right;">91.40</td>
 <td style="text-align: right;">92.45</td>
+<td style="text-align: right;"><strong>99.84</strong></td>
+<td style="text-align: right;">93.19</td>
 </tr>
 <tr>
 <td>rate +1 st</td>
 <td style="text-align: right;">99.16</td>
 <td style="text-align: right;">99.41</td>
 <td style="text-align: right;">99.09</td>
-<td style="text-align: right;"><strong>99.50</strong></td>
+<td style="text-align: right;">99.50</td>
 <td style="text-align: right;">96.70</td>
 <td style="text-align: right;">98.78</td>
 <td style="text-align: right;">96.35</td>
 <td style="text-align: right;">91.68</td>
+<td style="text-align: right;">89.43</td>
 <td style="text-align: right;">92.36</td>
+<td style="text-align: right;"><strong>99.71</strong></td>
+<td style="text-align: right;">93.04</td>
 </tr>
 <tr>
 <td>rate +2 st</td>
 <td style="text-align: right;">99.07</td>
 <td style="text-align: right;">99.35</td>
 <td style="text-align: right;">99.08</td>
-<td style="text-align: right;"><strong>99.38</strong></td>
+<td style="text-align: right;">99.38</td>
 <td style="text-align: right;">96.26</td>
 <td style="text-align: right;">98.58</td>
 <td style="text-align: right;">95.66</td>
 <td style="text-align: right;">91.31</td>
+<td style="text-align: right;">88.78</td>
 <td style="text-align: right;">91.62</td>
+<td style="text-align: right;"><strong>99.56</strong></td>
+<td style="text-align: right;">92.97</td>
 </tr>
 <tr>
 <td>rate +4 st</td>
 <td style="text-align: right;">98.67</td>
 <td style="text-align: right;">98.63</td>
 <td style="text-align: right;">98.63</td>
-<td style="text-align: right;"><strong>99.00</strong></td>
+<td style="text-align: right;">99.00</td>
 <td style="text-align: right;">96.12</td>
 <td style="text-align: right;">97.75</td>
 <td style="text-align: right;">95.63</td>
 <td style="text-align: right;">90.35</td>
+<td style="text-align: right;">86.51</td>
 <td style="text-align: right;">90.87</td>
+<td style="text-align: right;"><strong>99.59</strong></td>
+<td style="text-align: right;">92.61</td>
 </tr>
 <tr>
 <td>reversal</td>
@@ -4172,35 +5429,44 @@ python -m pytest -q tests
 <td style="text-align: right;"><strong>99.83</strong></td>
 <td style="text-align: right;">98.95</td>
 <td style="text-align: right;">94.05</td>
+<td style="text-align: right;">92.16</td>
 <td style="text-align: right;">95.17</td>
+<td style="text-align: right;">99.78</td>
+<td style="text-align: right;">97.33</td>
 </tr>
 <tr>
 <td>reverse + -2 st</td>
 <td style="text-align: right;">95.85</td>
 <td style="text-align: right;">98.93</td>
-<td style="text-align: right;"><strong>99.20</strong></td>
+<td style="text-align: right;">99.20</td>
 <td style="text-align: right;">99.19</td>
 <td style="text-align: right;">96.58</td>
 <td style="text-align: right;">98.71</td>
 <td style="text-align: right;">95.05</td>
 <td style="text-align: right;">92.59</td>
+<td style="text-align: right;">91.50</td>
 <td style="text-align: right;">91.26</td>
+<td style="text-align: right;"><strong>99.79</strong></td>
+<td style="text-align: right;">93.54</td>
 </tr>
 <tr>
 <td>reverse + +2 st</td>
 <td style="text-align: right;">95.91</td>
 <td style="text-align: right;">98.66</td>
 <td style="text-align: right;">98.93</td>
-<td style="text-align: right;"><strong>98.99</strong></td>
+<td style="text-align: right;">98.99</td>
 <td style="text-align: right;">96.29</td>
 <td style="text-align: right;">98.59</td>
 <td style="text-align: right;">95.47</td>
 <td style="text-align: right;">92.07</td>
+<td style="text-align: right;">89.39</td>
 <td style="text-align: right;">89.60</td>
+<td style="text-align: right;"><strong>99.30</strong></td>
+<td style="text-align: right;">92.78</td>
 </tr>
 <tr>
 <td>White noise @ +20 dB TBR</td>
-<td style="text-align: right;"><strong>99.79</strong></td>
+<td style="text-align: right;">99.79</td>
 <td style="text-align: right;">99.70</td>
 <td style="text-align: right;">99.65</td>
 <td style="text-align: right;">99.55</td>
@@ -4208,19 +5474,25 @@ python -m pytest -q tests
 <td style="text-align: right;">99.48</td>
 <td style="text-align: right;">99.67</td>
 <td style="text-align: right;">98.34</td>
+<td style="text-align: right;">88.29</td>
 <td style="text-align: right;">97.47</td>
+<td style="text-align: right;"><strong>99.99</strong></td>
+<td style="text-align: right;">96.90</td>
 </tr>
 <tr>
 <td>White noise @ +10 dB TBR</td>
 <td style="text-align: right;">99.44</td>
-<td style="text-align: right;"><strong>99.52</strong></td>
+<td style="text-align: right;">99.52</td>
 <td style="text-align: right;">99.21</td>
 <td style="text-align: right;">99.29</td>
 <td style="text-align: right;">96.49</td>
 <td style="text-align: right;">99.47</td>
 <td style="text-align: right;">99.38</td>
 <td style="text-align: right;">96.59</td>
+<td style="text-align: right;">84.91</td>
 <td style="text-align: right;">96.47</td>
+<td style="text-align: right;"><strong>99.99</strong></td>
+<td style="text-align: right;">93.86</td>
 </tr>
 <tr>
 <td>White noise @ +5 dB TBR</td>
@@ -4229,10 +5501,13 @@ python -m pytest -q tests
 <td style="text-align: right;">98.67</td>
 <td style="text-align: right;">99.02</td>
 <td style="text-align: right;">95.82</td>
-<td style="text-align: right;"><strong>99.42</strong></td>
+<td style="text-align: right;">99.42</td>
 <td style="text-align: right;">99.26</td>
 <td style="text-align: right;">94.85</td>
+<td style="text-align: right;">82.35</td>
 <td style="text-align: right;">95.69</td>
+<td style="text-align: right;"><strong>99.92</strong></td>
+<td style="text-align: right;">90.45</td>
 </tr>
 <tr>
 <td>White noise @ +0 dB TBR</td>
@@ -4242,9 +5517,12 @@ python -m pytest -q tests
 <td style="text-align: right;">98.65</td>
 <td style="text-align: right;">94.48</td>
 <td style="text-align: right;">98.80</td>
-<td style="text-align: right;"><strong>99.11</strong></td>
+<td style="text-align: right;">99.11</td>
 <td style="text-align: right;">92.90</td>
+<td style="text-align: right;">76.73</td>
 <td style="text-align: right;">93.64</td>
+<td style="text-align: right;"><strong>99.81</strong></td>
+<td style="text-align: right;">82.49</td>
 </tr>
 <tr>
 <td>White noise @ -5 dB TBR</td>
@@ -4256,19 +5534,25 @@ python -m pytest -q tests
 <td style="text-align: right;">95.28</td>
 <td style="text-align: right;"><strong>97.65</strong></td>
 <td style="text-align: right;">88.22</td>
+<td style="text-align: right;">63.57</td>
 <td style="text-align: right;">90.79</td>
+<td style="text-align: right;">82.87</td>
+<td style="text-align: right;">70.49</td>
 </tr>
 <tr>
 <td>Pink noise @ +20 dB TBR</td>
 <td style="text-align: right;">99.62</td>
-<td style="text-align: right;"><strong>99.67</strong></td>
+<td style="text-align: right;">99.67</td>
 <td style="text-align: right;">99.58</td>
 <td style="text-align: right;">99.47</td>
 <td style="text-align: right;">97.59</td>
 <td style="text-align: right;">99.56</td>
 <td style="text-align: right;">99.09</td>
 <td style="text-align: right;">98.08</td>
+<td style="text-align: right;">86.15</td>
 <td style="text-align: right;">96.62</td>
+<td style="text-align: right;"><strong>99.98</strong></td>
+<td style="text-align: right;">95.90</td>
 </tr>
 <tr>
 <td>Pink noise @ +10 dB TBR</td>
@@ -4277,10 +5561,13 @@ python -m pytest -q tests
 <td style="text-align: right;">99.01</td>
 <td style="text-align: right;">99.11</td>
 <td style="text-align: right;">95.83</td>
-<td style="text-align: right;"><strong>99.24</strong></td>
+<td style="text-align: right;">99.24</td>
 <td style="text-align: right;">97.67</td>
 <td style="text-align: right;">96.03</td>
+<td style="text-align: right;">81.70</td>
 <td style="text-align: right;">95.40</td>
+<td style="text-align: right;"><strong>99.83</strong></td>
+<td style="text-align: right;">92.05</td>
 </tr>
 <tr>
 <td>Pink noise @ +5 dB TBR</td>
@@ -4289,10 +5576,13 @@ python -m pytest -q tests
 <td style="text-align: right;">98.48</td>
 <td style="text-align: right;">98.72</td>
 <td style="text-align: right;">93.86</td>
-<td style="text-align: right;"><strong>98.88</strong></td>
+<td style="text-align: right;">98.88</td>
 <td style="text-align: right;">95.98</td>
 <td style="text-align: right;">94.46</td>
+<td style="text-align: right;">78.17</td>
 <td style="text-align: right;">93.46</td>
+<td style="text-align: right;"><strong>99.73</strong></td>
+<td style="text-align: right;">86.43</td>
 </tr>
 <tr>
 <td>Pink noise @ +0 dB TBR</td>
@@ -4304,7 +5594,10 @@ python -m pytest -q tests
 <td style="text-align: right;"><strong>98.74</strong></td>
 <td style="text-align: right;">91.62</td>
 <td style="text-align: right;">90.13</td>
+<td style="text-align: right;">68.80</td>
 <td style="text-align: right;">91.08</td>
+<td style="text-align: right;">89.51</td>
+<td style="text-align: right;">73.98</td>
 </tr>
 <tr>
 <td>Pink noise @ -5 dB TBR</td>
@@ -4316,11 +5609,14 @@ python -m pytest -q tests
 <td style="text-align: right;">96.64</td>
 <td style="text-align: right;">81.99</td>
 <td style="text-align: right;">87.32</td>
+<td style="text-align: right;">45.36</td>
 <td style="text-align: right;">84.14</td>
+<td style="text-align: right;">62.08</td>
+<td style="text-align: right;">37.87</td>
 </tr>
 <tr>
 <td>Competing speech @ +20 dB TBR</td>
-<td style="text-align: right;"><strong>99.28</strong></td>
+<td style="text-align: right;">99.28</td>
 <td style="text-align: right;">98.32</td>
 <td style="text-align: right;">98.79</td>
 <td style="text-align: right;">98.97</td>
@@ -4328,43 +5624,55 @@ python -m pytest -q tests
 <td style="text-align: right;">97.15</td>
 <td style="text-align: right;">96.56</td>
 <td style="text-align: right;">95.44</td>
+<td style="text-align: right;">85.03</td>
 <td style="text-align: right;">92.01</td>
+<td style="text-align: right;"><strong>99.55</strong></td>
+<td style="text-align: right;">94.56</td>
 </tr>
 <tr>
 <td>Competing speech @ +10 dB TBR</td>
 <td style="text-align: right;">94.13</td>
 <td style="text-align: right;">92.04</td>
 <td style="text-align: right;">93.42</td>
-<td style="text-align: right;"><strong>95.01</strong></td>
+<td style="text-align: right;">95.01</td>
 <td style="text-align: right;">83.17</td>
 <td style="text-align: right;">87.10</td>
 <td style="text-align: right;">91.14</td>
 <td style="text-align: right;">82.82</td>
+<td style="text-align: right;">77.24</td>
 <td style="text-align: right;">85.74</td>
+<td style="text-align: right;"><strong>98.27</strong></td>
+<td style="text-align: right;">86.30</td>
 </tr>
 <tr>
 <td>Competing speech @ +5 dB TBR</td>
 <td style="text-align: right;">83.95</td>
 <td style="text-align: right;">85.04</td>
 <td style="text-align: right;">88.49</td>
-<td style="text-align: right;"><strong>89.79</strong></td>
+<td style="text-align: right;">89.79</td>
 <td style="text-align: right;">76.77</td>
 <td style="text-align: right;">79.46</td>
 <td style="text-align: right;">84.39</td>
 <td style="text-align: right;">71.90</td>
+<td style="text-align: right;">70.00</td>
 <td style="text-align: right;">81.20</td>
+<td style="text-align: right;"><strong>94.52</strong></td>
+<td style="text-align: right;">78.78</td>
 </tr>
 <tr>
 <td>Competing speech @ +0 dB TBR</td>
 <td style="text-align: right;">65.98</td>
 <td style="text-align: right;">74.25</td>
-<td style="text-align: right;"><strong>81.55</strong></td>
+<td style="text-align: right;">81.55</td>
 <td style="text-align: right;">80.19</td>
 <td style="text-align: right;">68.96</td>
 <td style="text-align: right;">68.00</td>
 <td style="text-align: right;">74.24</td>
 <td style="text-align: right;">60.93</td>
+<td style="text-align: right;">59.54</td>
 <td style="text-align: right;">71.60</td>
+<td style="text-align: right;"><strong>85.94</strong></td>
+<td style="text-align: right;">70.16</td>
 </tr>
 <tr>
 <td>Competing speech @ -5 dB TBR</td>
@@ -4376,7 +5684,10 @@ python -m pytest -q tests
 <td style="text-align: right;">58.48</td>
 <td style="text-align: right;">63.17</td>
 <td style="text-align: right;">52.64</td>
+<td style="text-align: right;">50.98</td>
 <td style="text-align: right;">62.07</td>
+<td style="text-align: right;">73.07</td>
+<td style="text-align: right;">60.55</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +20 dB TBR</td>
@@ -4388,7 +5699,10 @@ python -m pytest -q tests
 <td style="text-align: right;">95.38</td>
 <td style="text-align: right;">93.46</td>
 <td style="text-align: right;">93.02</td>
+<td style="text-align: right;">80.52</td>
 <td style="text-align: right;">88.45</td>
+<td style="text-align: right;">99.32</td>
+<td style="text-align: right;">91.68</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +10 dB TBR</td>
@@ -4400,7 +5714,10 @@ python -m pytest -q tests
 <td style="text-align: right;">74.63</td>
 <td style="text-align: right;">85.76</td>
 <td style="text-align: right;">71.03</td>
+<td style="text-align: right;">69.88</td>
 <td style="text-align: right;">79.45</td>
+<td style="text-align: right;">97.93</td>
+<td style="text-align: right;">81.10</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +5 dB TBR</td>
@@ -4412,7 +5729,10 @@ python -m pytest -q tests
 <td style="text-align: right;">54.70</td>
 <td style="text-align: right;">74.98</td>
 <td style="text-align: right;">52.02</td>
+<td style="text-align: right;">59.53</td>
 <td style="text-align: right;">70.22</td>
+<td style="text-align: right;">93.97</td>
+<td style="text-align: right;">68.58</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +0 dB TBR</td>
@@ -4424,7 +5744,10 @@ python -m pytest -q tests
 <td style="text-align: right;">33.81</td>
 <td style="text-align: right;">55.19</td>
 <td style="text-align: right;">32.61</td>
+<td style="text-align: right;">43.91</td>
 <td style="text-align: right;">55.33</td>
+<td style="text-align: right;">76.43</td>
+<td style="text-align: right;">51.17</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ -5 dB TBR</td>
@@ -4436,7 +5759,10 @@ python -m pytest -q tests
 <td style="text-align: right;">18.20</td>
 <td style="text-align: right;">29.65</td>
 <td style="text-align: right;">18.07</td>
+<td style="text-align: right;">26.48</td>
 <td style="text-align: right;">37.49</td>
+<td style="text-align: right;">34.12</td>
+<td style="text-align: right;">32.43</td>
 </tr>
 </tbody>
 </table>
@@ -4453,7 +5779,10 @@ python -m pytest -q tests
 <th style="text-align: right;">Praat</th>
 <th style="text-align: right;">SHS</th>
 <th style="text-align: right;">RAPT</th>
+<th style="text-align: right;">Harvest</th>
 <th style="text-align: right;">SWIPE</th>
+<th style="text-align: right;">TorchCREPE (CUDA GPU)</th>
+<th style="text-align: right;">DIO</th>
 </tr>
 </thead>
 <tbody>
@@ -4467,7 +5796,10 @@ python -m pytest -q tests
 <td style="text-align: right;">96.6</td>
 <td style="text-align: right;">94.1</td>
 <td style="text-align: right;">97.4</td>
+<td style="text-align: right;">94.1</td>
 <td style="text-align: right;">91.1</td>
+<td style="text-align: right;">81.5</td>
+<td style="text-align: right;">93.8</td>
 </tr>
 <tr>
 <td>rate -2 st</td>
@@ -4479,7 +5811,10 @@ python -m pytest -q tests
 <td style="text-align: right;">96.9</td>
 <td style="text-align: right;">93.8</td>
 <td style="text-align: right;">97.8</td>
+<td style="text-align: right;">94.8</td>
 <td style="text-align: right;">92.2</td>
+<td style="text-align: right;">87.3</td>
+<td style="text-align: right;">95.0</td>
 </tr>
 <tr>
 <td>rate -1 st</td>
@@ -4491,7 +5826,10 @@ python -m pytest -q tests
 <td style="text-align: right;">97.8</td>
 <td style="text-align: right;">94.7</td>
 <td style="text-align: right;">97.7</td>
+<td style="text-align: right;">94.8</td>
 <td style="text-align: right;">92.0</td>
+<td style="text-align: right;">90.6</td>
+<td style="text-align: right;">94.8</td>
 </tr>
 <tr>
 <td>rate +1 st</td>
@@ -4503,7 +5841,10 @@ python -m pytest -q tests
 <td style="text-align: right;">98.2</td>
 <td style="text-align: right;">95.0</td>
 <td style="text-align: right;">97.5</td>
+<td style="text-align: right;">94.6</td>
 <td style="text-align: right;">92.0</td>
+<td style="text-align: right;">89.7</td>
+<td style="text-align: right;">92.4</td>
 </tr>
 <tr>
 <td>rate +2 st</td>
@@ -4515,7 +5856,10 @@ python -m pytest -q tests
 <td style="text-align: right;">97.9</td>
 <td style="text-align: right;">92.4</td>
 <td style="text-align: right;">97.3</td>
+<td style="text-align: right;">94.9</td>
 <td style="text-align: right;">92.9</td>
+<td style="text-align: right;">78.1</td>
+<td style="text-align: right;">90.4</td>
 </tr>
 <tr>
 <td>rate +4 st</td>
@@ -4527,7 +5871,10 @@ python -m pytest -q tests
 <td style="text-align: right;">97.8</td>
 <td style="text-align: right;">93.5</td>
 <td style="text-align: right;">96.6</td>
+<td style="text-align: right;">94.9</td>
 <td style="text-align: right;">92.7</td>
+<td style="text-align: right;">69.4</td>
+<td style="text-align: right;">86.7</td>
 </tr>
 <tr>
 <td>reversal</td>
@@ -4539,7 +5886,10 @@ python -m pytest -q tests
 <td style="text-align: right;">99.2</td>
 <td style="text-align: right;">98.7</td>
 <td style="text-align: right;">95.0</td>
+<td style="text-align: right;">96.2</td>
 <td style="text-align: right;">94.5</td>
+<td style="text-align: right;">78.9</td>
+<td style="text-align: right;">97.0</td>
 </tr>
 <tr>
 <td>reverse + -2 st</td>
@@ -4551,7 +5901,10 @@ python -m pytest -q tests
 <td style="text-align: right;">96.9</td>
 <td style="text-align: right;">93.7</td>
 <td style="text-align: right;">95.5</td>
+<td style="text-align: right;">94.6</td>
 <td style="text-align: right;">91.7</td>
+<td style="text-align: right;">78.4</td>
+<td style="text-align: right;">94.7</td>
 </tr>
 <tr>
 <td>reverse + +2 st</td>
@@ -4563,7 +5916,10 @@ python -m pytest -q tests
 <td style="text-align: right;">97.6</td>
 <td style="text-align: right;">92.0</td>
 <td style="text-align: right;">94.9</td>
+<td style="text-align: right;">94.9</td>
 <td style="text-align: right;">90.1</td>
+<td style="text-align: right;">73.3</td>
+<td style="text-align: right;">90.2</td>
 </tr>
 <tr>
 <td>White noise @ +20 dB TBR</td>
@@ -4575,7 +5931,10 @@ python -m pytest -q tests
 <td style="text-align: right;">97.3</td>
 <td style="text-align: right;">91.3</td>
 <td style="text-align: right;">95.7</td>
+<td style="text-align: right;">91.6</td>
 <td style="text-align: right;">88.0</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">91.9</td>
 </tr>
 <tr>
 <td>White noise @ +10 dB TBR</td>
@@ -4587,7 +5946,10 @@ python -m pytest -q tests
 <td style="text-align: right;">83.5</td>
 <td style="text-align: right;">80.6</td>
 <td style="text-align: right;">81.7</td>
+<td style="text-align: right;">88.1</td>
 <td style="text-align: right;">76.5</td>
+<td style="text-align: right;">79.8</td>
+<td style="text-align: right;">82.9</td>
 </tr>
 <tr>
 <td>White noise @ +5 dB TBR</td>
@@ -4599,7 +5961,10 @@ python -m pytest -q tests
 <td style="text-align: right;">63.9</td>
 <td style="text-align: right;">66.5</td>
 <td style="text-align: right;">63.6</td>
+<td style="text-align: right;">81.6</td>
 <td style="text-align: right;">61.7</td>
+<td style="text-align: right;">62.6</td>
+<td style="text-align: right;">69.6</td>
 </tr>
 <tr>
 <td>White noise @ +0 dB TBR</td>
@@ -4611,7 +5976,10 @@ python -m pytest -q tests
 <td style="text-align: right;">32.2</td>
 <td style="text-align: right;">41.4</td>
 <td style="text-align: right;">29.5</td>
+<td style="text-align: right;">68.6</td>
 <td style="text-align: right;">41.1</td>
+<td style="text-align: right;">38.0</td>
+<td style="text-align: right;">45.9</td>
 </tr>
 <tr>
 <td>White noise @ -5 dB TBR</td>
@@ -4623,7 +5991,10 @@ python -m pytest -q tests
 <td style="text-align: right;">5.3</td>
 <td style="text-align: right;">11.7</td>
 <td style="text-align: right;">2.6</td>
+<td style="text-align: right;">46.4</td>
 <td style="text-align: right;">14.4</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">18.4</td>
 </tr>
 <tr>
 <td>Pink noise @ +20 dB TBR</td>
@@ -4635,7 +6006,10 @@ python -m pytest -q tests
 <td style="text-align: right;">98.4</td>
 <td style="text-align: right;">92.6</td>
 <td style="text-align: right;">97.2</td>
+<td style="text-align: right;">91.5</td>
 <td style="text-align: right;">87.8</td>
+<td style="text-align: right;">92.5</td>
+<td style="text-align: right;">85.1</td>
 </tr>
 <tr>
 <td>Pink noise @ +10 dB TBR</td>
@@ -4647,7 +6021,10 @@ python -m pytest -q tests
 <td style="text-align: right;">89.5</td>
 <td style="text-align: right;">85.5</td>
 <td style="text-align: right;">87.9</td>
+<td style="text-align: right;">86.8</td>
 <td style="text-align: right;">72.2</td>
+<td style="text-align: right;">72.9</td>
+<td style="text-align: right;">55.9</td>
 </tr>
 <tr>
 <td>Pink noise @ +5 dB TBR</td>
@@ -4659,7 +6036,10 @@ python -m pytest -q tests
 <td style="text-align: right;">76.3</td>
 <td style="text-align: right;">76.6</td>
 <td style="text-align: right;">75.2</td>
+<td style="text-align: right;">77.6</td>
 <td style="text-align: right;">53.8</td>
+<td style="text-align: right;">52.3</td>
+<td style="text-align: right;">31.1</td>
 </tr>
 <tr>
 <td>Pink noise @ +0 dB TBR</td>
@@ -4671,7 +6051,10 @@ python -m pytest -q tests
 <td style="text-align: right;">53.7</td>
 <td style="text-align: right;">60.2</td>
 <td style="text-align: right;">50.7</td>
+<td style="text-align: right;">57.7</td>
 <td style="text-align: right;">26.7</td>
+<td style="text-align: right;">24.4</td>
+<td style="text-align: right;">10.2</td>
 </tr>
 <tr>
 <td>Pink noise @ -5 dB TBR</td>
@@ -4683,7 +6066,10 @@ python -m pytest -q tests
 <td style="text-align: right;">20.7</td>
 <td style="text-align: right;">33.9</td>
 <td style="text-align: right;">14.7</td>
+<td style="text-align: right;">29.5</td>
 <td style="text-align: right;">7.0</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">1.7</td>
 </tr>
 <tr>
 <td>Competing speech @ +20 dB TBR</td>
@@ -4695,7 +6081,10 @@ python -m pytest -q tests
 <td style="text-align: right;">98.5</td>
 <td style="text-align: right;">96.3</td>
 <td style="text-align: right;">98.9</td>
+<td style="text-align: right;">96.8</td>
 <td style="text-align: right;">91.3</td>
+<td style="text-align: right;">94.2</td>
+<td style="text-align: right;">92.9</td>
 </tr>
 <tr>
 <td>Competing speech @ +10 dB TBR</td>
@@ -4707,7 +6096,10 @@ python -m pytest -q tests
 <td style="text-align: right;">93.6</td>
 <td style="text-align: right;">92.3</td>
 <td style="text-align: right;">97.8</td>
+<td style="text-align: right;">95.0</td>
 <td style="text-align: right;">86.3</td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">82.7</td>
 </tr>
 <tr>
 <td>Competing speech @ +5 dB TBR</td>
@@ -4719,7 +6111,10 @@ python -m pytest -q tests
 <td style="text-align: right;">89.2</td>
 <td style="text-align: right;">89.3</td>
 <td style="text-align: right;">96.6</td>
+<td style="text-align: right;">93.2</td>
 <td style="text-align: right;">85.2</td>
+<td style="text-align: right;">75.9</td>
+<td style="text-align: right;">75.5</td>
 </tr>
 <tr>
 <td>Competing speech @ +0 dB TBR</td>
@@ -4731,7 +6126,10 @@ python -m pytest -q tests
 <td style="text-align: right;">83.7</td>
 <td style="text-align: right;">85.2</td>
 <td style="text-align: right;">93.5</td>
+<td style="text-align: right;">92.3</td>
 <td style="text-align: right;">80.6</td>
+<td style="text-align: right;">57.2</td>
+<td style="text-align: right;">70.3</td>
 </tr>
 <tr>
 <td>Competing speech @ -5 dB TBR</td>
@@ -4743,7 +6141,10 @@ python -m pytest -q tests
 <td style="text-align: right;">78.2</td>
 <td style="text-align: right;">82.0</td>
 <td style="text-align: right;">89.3</td>
+<td style="text-align: right;">91.2</td>
 <td style="text-align: right;">76.1</td>
+<td style="text-align: right;">50.9</td>
+<td style="text-align: right;">66.7</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +20 dB TBR</td>
@@ -4755,7 +6156,10 @@ python -m pytest -q tests
 <td style="text-align: right;">98.3</td>
 <td style="text-align: right;">96.5</td>
 <td style="text-align: right;">98.7</td>
+<td style="text-align: right;">96.2</td>
 <td style="text-align: right;">96.1</td>
+<td style="text-align: right;">93.2</td>
+<td style="text-align: right;">93.3</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +10 dB TBR</td>
@@ -4767,7 +6171,10 @@ python -m pytest -q tests
 <td style="text-align: right;">94.1</td>
 <td style="text-align: right;">92.7</td>
 <td style="text-align: right;"><strong>98.5</strong></td>
+<td style="text-align: right;">93.6</td>
 <td style="text-align: right;">91.8</td>
+<td style="text-align: right;">84.2</td>
+<td style="text-align: right;">83.2</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +5 dB TBR</td>
@@ -4779,7 +6186,10 @@ python -m pytest -q tests
 <td style="text-align: right;">91.1</td>
 <td style="text-align: right;">88.3</td>
 <td style="text-align: right;"><strong>98.6</strong></td>
+<td style="text-align: right;">88.9</td>
 <td style="text-align: right;">89.6</td>
+<td style="text-align: right;">71.5</td>
+<td style="text-align: right;">72.2</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ +0 dB TBR</td>
@@ -4791,7 +6201,10 @@ python -m pytest -q tests
 <td style="text-align: right;">89.5</td>
 <td style="text-align: right;">82.1</td>
 <td style="text-align: right;"><strong>98.5</strong></td>
+<td style="text-align: right;">82.5</td>
 <td style="text-align: right;">81.2</td>
+<td style="text-align: right;">56.5</td>
+<td style="text-align: right;">60.7</td>
 </tr>
 <tr>
 <td>Instrumental accompaniment @ -5 dB TBR</td>
@@ -4803,7 +6216,10 @@ python -m pytest -q tests
 <td style="text-align: right;">89.6</td>
 <td style="text-align: right;">79.1</td>
 <td style="text-align: right;"><strong>98.7</strong></td>
+<td style="text-align: right;">79.7</td>
 <td style="text-align: right;">74.7</td>
+<td style="text-align: right;">47.4</td>
+<td style="text-align: right;">51.3</td>
 </tr>
 </tbody>
 </table></div></body></html>
